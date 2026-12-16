@@ -1,3 +1,12 @@
+import 'package:baraka30/services/interface_text.dart';
+import '../widgets/recovery.dart';
+import '../services/app_errors.dart';
+import 'study_downloads.dart';
+import 'offline_books_panel.dart';
+import 'hadith_library.dart';
+import 'seerah.dart';
+import 'recitation_downloads_screen.dart';
+import '../services/resource_manifest.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/foundation.dart';
@@ -15,13 +24,13 @@ class DownloadsScreen extends StatefulWidget {
   static const String reciterKeyPref = 'offline_reciter_key';
   static const String useDownloadedTranslationPref =
       'use_downloaded_translation';
-  static const String useDownloadedAudioPref = 'use_downloaded_audio';
 
   @override
   State<DownloadsScreen> createState() => _DownloadsScreenState();
 }
 
-class _DownloadsScreenState extends State<DownloadsScreen> {
+class _DownloadsScreenState extends State<DownloadsScreen>
+    with RecoverableLoad {
   final OfflineQuranService _service = OfflineQuranService();
   late final List<Surah> _surahList;
   final bool _isWeb = kIsWeb;
@@ -30,14 +39,13 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
   final Set<int> _selectedJuz = <int>{};
   final Set<String> _selectedTranslations = <String>{};
 
-  bool _downloadTranslations = true;
-  bool _downloadAudio = false;
+  bool get _hasTranslations => approvedDigests.keys.any(
+    (id) => id.startsWith('translation/') && resourceAvailable(id),
+  );
   bool _useDownloadedTranslations = false;
-  bool _useDownloadedAudio = false;
   bool _isBusy = false;
 
   String _activeTranslationKey = OfflineQuranService.defaultTranslationKey;
-  String _activeReciterKey = OfflineQuranService.defaultReciterKey;
   DownloadScope _scope = DownloadScope.surah;
 
   String _status = '';
@@ -47,25 +55,28 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
   void initState() {
     super.initState();
     _surahList = Quran.getSurahAsList();
-    _loadPrefs();
+    if (!_isWeb && _hasTranslations) loadSafely(_loadPrefs);
+  }
+
+  @override
+  void dispose() {
+    _service.close();
+    super.dispose();
   }
 
   Future<void> _loadPrefs() async {
     final prefs = await SharedPreferences.getInstance();
+    if (!mounted) return;
     setState(() {
+      final selected = prefs.getString(DownloadsScreen.translationKeyPref);
       _activeTranslationKey =
-          prefs.getString(DownloadsScreen.translationKeyPref) ??
+          OfflineQuranService.translationOptions
+              .where((option) => option.key == selected)
+              .firstOrNull
+              ?.key ??
           OfflineQuranService.defaultTranslationKey;
-      _activeReciterKey =
-          prefs.getString(DownloadsScreen.reciterKeyPref) ??
-          OfflineQuranService.defaultReciterKey;
-      _useDownloadedTranslations = _isWeb
-          ? false
-          : (prefs.getBool(DownloadsScreen.useDownloadedTranslationPref) ??
-                false);
-      _useDownloadedAudio = _isWeb
-          ? false
-          : (prefs.getBool(DownloadsScreen.useDownloadedAudioPref) ?? false);
+      _useDownloadedTranslations =
+          prefs.getBool(DownloadsScreen.useDownloadedTranslationPref) ?? false;
     });
   }
 
@@ -75,14 +86,9 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
       DownloadsScreen.translationKeyPref,
       _activeTranslationKey,
     );
-    await prefs.setString(DownloadsScreen.reciterKeyPref, _activeReciterKey);
     await prefs.setBool(
       DownloadsScreen.useDownloadedTranslationPref,
       _useDownloadedTranslations,
-    );
-    await prefs.setBool(
-      DownloadsScreen.useDownloadedAudioPref,
-      _useDownloadedAudio,
     );
   }
 
@@ -103,8 +109,20 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
     return _selectedSurahs.toList()..sort();
   }
 
+  bool get _selectionAvailable {
+    final chapters = _getSelectedSurahs();
+    final translations = _selectedTranslations.isEmpty
+        ? {_activeTranslationKey}
+        : _selectedTranslations;
+    return chapters.every(
+      (chapter) => translations.every(
+        (key) => resourceAvailable('translation/$key/$chapter'),
+      ),
+    );
+  }
+
   Future<void> _startDownload() async {
-    if (_isBusy) {
+    if (_isBusy || !_selectionAvailable) {
       return;
     }
 
@@ -136,43 +154,13 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
     });
 
     try {
-      int totalSteps = 0;
-      if (_downloadTranslations) {
-        totalSteps += translations.length * surahs.length;
-      }
-      if (_downloadAudio) {
-        totalSteps += surahs.length;
-      }
-
-      int completedSteps = 0;
-
-      if (_downloadTranslations) {
-        for (final key in translations) {
-          for (final surah in surahs) {
-            setState(
-              () => _status = strings.downloadingTranslation(key, surah),
-            );
-            await _service.downloadTranslationSurah(key: key, surah: surah);
-            completedSteps++;
-            setState(() => _progress = completedSteps / totalSteps);
-          }
-        }
-      }
-
-      if (_downloadAudio) {
+      final totalSteps = translations.length * surahs.length;
+      var completedSteps = 0;
+      for (final key in translations) {
         for (final surah in surahs) {
-          final verseCount = _surahList
-              .firstWhere((s) => s.number == surah)
-              .verseCount;
-          setState(() => _status = strings.downloadingAudio(surah));
-          await _service.downloadAudioSurah(
-            reciterKey: _activeReciterKey,
-            surah: surah,
-            verseCount: verseCount,
-            onProgress: (value) {
-              setState(() => _progress = (completedSteps + value) / totalSteps);
-            },
-          );
+          setState(() => _status = strings.downloadingTranslation(key, surah));
+          await _service.downloadTranslationSurah(key: key, surah: surah);
+          if (!mounted) return;
           completedSteps++;
           setState(() => _progress = completedSteps / totalSteps);
         }
@@ -190,9 +178,16 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
       if (!mounted) {
         return;
       }
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(strings.downloadFailed('$error'))));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            AppProblem.from(
+              error,
+              fallback: AppProblem.download,
+            ).message(strings.language),
+          ),
+        ),
+      );
     } finally {
       if (mounted) {
         setState(() {
@@ -258,7 +253,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
               final selected = _selectedSurahs.contains(surah.number);
               return CheckboxListTile(
                 value: selected,
-                title: Text('${surah.number}. ${surah.nameEnglish}'),
+                title: Text('${surah.number}. ${surahTitle(context, surah)}'),
                 subtitle: Text(surah.name),
                 dense: true,
                 onChanged: (value) {
@@ -376,106 +371,172 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
     );
   }
 
-  Widget _buildReciterSelector() {
-    final strings = AppStrings.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          strings.audio(),
-          style: const TextStyle(fontWeight: FontWeight.w600),
-        ),
-        const SizedBox(height: 8),
-        DropdownButtonFormField<String>(
-          initialValue: _activeReciterKey,
-          decoration: InputDecoration(labelText: strings.reciter()),
-          items: OfflineQuranService.reciterOptions
-              .map(
-                (option) => DropdownMenuItem(
-                  value: option.key,
-                  child: Text(option.label),
-                ),
-              )
-              .toList(),
-          onChanged: (value) {
-            if (value == null) {
-              return;
-            }
-            setState(() => _activeReciterKey = value);
-          },
-        ),
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          title: Text(strings.useDownloadedAudio()),
-          value: _useDownloadedAudio,
-          onChanged: (value) => setState(() => _useDownloadedAudio = value),
-        ),
-      ],
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final strings = AppStrings.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(strings.offlineDownloads())),
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            if (_isWeb)
-              Card(
-                color: Colors.orange.withValues(alpha: 0.1),
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Text(strings.offlineNotAvailableWeb()),
-                ),
-              ),
-            _buildScopeSelector(),
-            const SizedBox(height: 16),
-            if (_scope == DownloadScope.surah) _buildSurahList(),
-            if (_scope == DownloadScope.juz) _buildJuzList(),
-            if (_scope == DownloadScope.all)
-              Text(
-                strings.allSurahsDownloaded(),
-                style: TextStyle(fontWeight: FontWeight.w600),
-              ),
-            const SizedBox(height: 16),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(strings.downloadTranslations()),
-              value: _downloadTranslations,
-              onChanged: _isWeb
-                  ? null
-                  : (value) => setState(() => _downloadTranslations = value),
+      body:
+          loadFailure ??
+          SafeArea(
+            child: ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                if (!_isWeb) ...[
+                  const OfflineBooksPanel(),
+                  for (final (title, caption, icon, screen) in [
+                    (
+                      'Tafsir',
+                      'Download, update and remove editions',
+                      Icons.collections_bookmark_outlined,
+                      const StudyDownloads(),
+                    ),
+                    (
+                      'Hadith',
+                      '16,674 records · 24.1 MB bundled',
+                      Icons.library_books_outlined,
+                      const HadithLibrary(),
+                    ),
+                    (
+                      'Seerah & Islamic history',
+                      '36 chapters · 72 studies · Arabic and Amharic summaries',
+                      Icons.history_edu,
+                      const Seerah(),
+                    ),
+                  ])
+                    Card(
+                      child: ListTile(
+                        leading: Icon(icon),
+                        title: Text(strings.language.localize(title)),
+                        subtitle: Text(strings.language.localize(caption)),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (_) => screen),
+                        ),
+                      ),
+                    ),
+                ],
+                if (_isWeb)
+                  Card(
+                    color: Theme.of(context).colorScheme.tertiaryContainer,
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Text(strings.offlineNotAvailableWeb()),
+                    ),
+                  ),
+                if (!_isWeb &&
+                    (kDebugMode ||
+                        approvedDigests.keys.any(
+                          (id) =>
+                              id.startsWith('audio/') && resourceAvailable(id),
+                        )))
+                  Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.headphones_outlined),
+                      title: Text(
+                        strings.language == AppLanguage.amharic
+                            ? 'የቁርአን ንባብ'
+                            : interfaceText(context, "Recitation downloads"),
+                      ),
+                      subtitle: Text(
+                        strings.language == AppLanguage.amharic
+                            ? 'ሱራ ወይም ጁዝ ያውርዱ'
+                            : interfaceText(
+                                context,
+                                "Save a Surah or Juz for offline listening",
+                              ),
+                      ),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const RecitationDownloadsScreen(),
+                        ),
+                      ),
+                    ),
+                  ),
+                if (!_isWeb && !_hasTranslations) ...[
+                  Card(
+                    child: ListTile(
+                      onTap: () => Navigator.pushNamed(context, '/quran'),
+                      leading: const Icon(Icons.offline_pin_outlined),
+                      title: Text(
+                        strings.language == AppLanguage.amharic
+                            ? 'የቁርአን ገጾች'
+                            : interfaceText(context, "Mushaf pages"),
+                      ),
+                      subtitle: Text(
+                        strings.language == AppLanguage.amharic
+                            ? '604 ገጾችን ያለ በይነመረብ ማንበብ ይችላሉ።'
+                            : interfaceText(
+                                context,
+                                "604 pages · 71.3 MB bundled. Bundled books update with the app.",
+                              ),
+                      ),
+                    ),
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.hourglass_empty),
+                    title: Text(
+                      strings.language == AppLanguage.amharic
+                          ? 'ትርጉም'
+                          : interfaceText(context, "Translations"),
+                    ),
+                    subtitle: Text(
+                      strings.language == AppLanguage.amharic
+                          ? 'ማረጋገጫ እስኪያገኙ ድረስ ማውረድ አይቻልም።'
+                          : interfaceText(
+                              context,
+                              "Downloads are waiting for independent review.",
+                            ),
+                    ),
+                  ),
+                ] else if (!_isWeb) ...[
+                  _buildScopeSelector(),
+                  const SizedBox(height: 16),
+                  if (_scope == DownloadScope.surah) _buildSurahList(),
+                  if (_scope == DownloadScope.juz) _buildJuzList(),
+                  if (_scope == DownloadScope.all)
+                    Text(
+                      strings.allSurahsDownloaded(),
+                      style: TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                  const SizedBox(height: 16),
+                  _buildTranslationSelector(),
+                  const SizedBox(height: 16),
+                  if (!_selectionAvailable)
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: const Icon(Icons.info_outline),
+                      title: Text(
+                        strings.language == AppLanguage.amharic
+                            ? 'የተመረጡት ፋይሎች ማረጋገጫ እስኪያገኙ ድረስ ማውረድ አይቻልም። የቁርአን ገጾችን ያለ በይነመረብ ማንበብ ይችላሉ።'
+                            : interfaceText(
+                                context,
+                                "These downloads are waiting for review. All 604 Mushaf pages are already available offline.",
+                              ),
+                      ),
+                    ),
+                  ElevatedButton.icon(
+                    onPressed: _isBusy || !_selectionAvailable
+                        ? null
+                        : _startDownload,
+                    icon: const Icon(Icons.download),
+                    label: Text(strings.startDownload()),
+                  ),
+                  if (_isBusy) ...[
+                    const SizedBox(height: 12),
+                    LinearProgressIndicator(
+                      value: _progress == 0 ? null : _progress,
+                    ),
+                    const SizedBox(height: 8),
+                    Text(_status),
+                  ],
+                ],
+              ],
             ),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(strings.downloadAudio()),
-              value: _downloadAudio,
-              onChanged: _isWeb
-                  ? null
-                  : (value) => setState(() => _downloadAudio = value),
-            ),
-            const SizedBox(height: 12),
-            if (_downloadTranslations) _buildTranslationSelector(),
-            const SizedBox(height: 12),
-            if (_downloadAudio) _buildReciterSelector(),
-            const SizedBox(height: 16),
-            ElevatedButton.icon(
-              onPressed: _isBusy || _isWeb ? null : _startDownload,
-              icon: const Icon(Icons.download),
-              label: Text(strings.startDownload()),
-            ),
-            if (_isBusy) ...[
-              const SizedBox(height: 12),
-              LinearProgressIndicator(value: _progress == 0 ? null : _progress),
-              const SizedBox(height: 8),
-              Text(_status),
-            ],
-          ],
-        ),
-      ),
+          ),
     );
   }
 }

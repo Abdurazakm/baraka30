@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Baraka30 · Seerah review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f2ea;color:#163735;font:16px/1.55 system-ui,sans-serif}
+header{background:#093b3b;color:white;padding:20px max(4vw,20px);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:3px solid #d7b36a}
+strong{font-size:20px}header small{color:#f5d799}nav{display:flex;gap:8px;flex-wrap:wrap}
+main{max-width:1240px;margin:24px auto;padding:0 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,360px);gap:32px}
+article,aside{border:1px solid #d5d8cd;background:#fffef9;border-radius:16px;padding:clamp(16px,3vw,36px)}
+aside{align-self:start;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+h1,h2{font-family:Georgia,serif;line-height:1.18;color:#143e3b}h1{font-size:clamp(30px,4vw,47px);margin:8px 0 20px}h2{margin:22px 0 6px}aside h2{margin-top:0}
+p{margin:.7em 0}article p{font:19px/1.63 Georgia,serif}article [lang=ar]{font:23px/1.95 serif}article [lang=am]{font:17px/1.8 system-ui}
+a{color:#056054}a:focus,button:focus,select:focus,textarea:focus{outline:3px solid #be8426}
+button,select,textarea,input,.import{font:inherit;border:1px solid #c5d1cc;background:white;color:#15483e;padding:9px;border-radius:8px;max-width:100%}
+button,.import{cursor:pointer;font-weight:600}button:disabled{opacity:.5;cursor:default}
+label{display:block;margin:14px 0 6px;font-weight:600}textarea,select,input,progress{width:100%}progress{accent-color:#167465}
+#refs,section{padding:15px 18px;background:#f4f4e9;border-radius:10px;margin-top:16px}
+small{color:#4b625c}#refs a{display:inline-block;margin:4px 10px 4px 0}#status{font-weight:600}
+@media(max-width:850px){main{display:block}aside{position:static;max-height:none;margin-top:18px}}
+@media print{header,nav,select,#status,button{display:none}main{display:block}aside{position:static;max-height:none}}
+</style>
+<header><div><strong>Baraka30</strong> &nbsp; <small>SEERAH &nbsp; / &nbsp; REVIEW COPY</small></div>
+<nav><button id="import">Open notes</button><input type="file" hidden id="file" accept=".json"><button id="save">Export notes</button></nav></header>
+<main><article>
+<select id="jump" aria-label="Choose chapter"></select><p><small id="period"></small></p><h1 id="title"></h1>
+<div id="body"></div><section id="refs"></section><div id="studies"></div><h2>Knowledge check</h2>
+<small>Each question shows its intended answer first. The app varies answer order.</small><div id="quiz"></div>
+<nav><button id="back">Previous chapter</button><button id="next">Next chapter</button></nav>
+</article>
+<aside><h2>Review notes</h2><progress id="bar" max="36" value="0"></progress><small id="count"></small>
+<p>Check the dates, sources, wording and quiz answers. Record specific corrections with an edition and page or reference. These notes do not authorize publication.</p>
+<label for="reviewer">Reviewer or initials</label><input id="reviewer" maxlength="120">
+<div id="fields"></div>
+<label for="note">Corrections and supporting evidence</label><textarea id="note" rows="6" maxlength="10000"></textarea>
+<p id="status" role="status"></p>
+<small>Work stays in this tab until you export. Use one file per reviewer. External references open only when selected and need a connection.</small>
+</aside></main>
+<script>
+'use strict';
+const chapters=/*CHAPTERS*/;
+const by=id=>document.getElementById(id);
+const names=['Historical claims and sources','English narrative and studies','Arabic summaries and quiz','Amharic summaries and quiz','Quiz accuracy'];
+const options=['Pending','Changes requested','Checked'];
+const empty=()=>chapters.map(c=>({number:c.number,digest:c.digest,checks:names.map(()=>0),note:''}));
+let notes=empty(),current=0,dirty=false;
+function add(parent,tag,label,lang='en'){
+ const e=document.createElement(tag);e.lang=lang;e.dir=lang==='ar'?'rtl':'ltr';e.textContent=label;parent.appendChild(e);return e
+}
+function summary(){
+ const n=notes.filter(n=>n.checks.every(v=>v===2)).length;
+ by('bar').value=n;by('count').textContent=n+' of 36 chapters checked in every category';
+ by('status').textContent=dirty?'Export to keep your changes.':'';
+}
+function changed(){dirty=true;summary()}
+function show(i){
+ current=i;const c=chapters[i],r=notes[i],s=c.study;
+ by('jump').selectedIndex=i;by('title').textContent=c.title;by('period').textContent=c.period;
+ for(const id of ['body','refs','studies','quiz'])by(id).replaceChildren();
+ for(const p of c.body)add(by('body'),'p',p);
+ add(by('refs'),'b','Sources for this chapter');add(by('refs'),'div',c.sources);
+ for(const [key,value] of Object.entries(c.references)){
+  const a=add(by('refs'),'a',key+' · local #'+value);a.target='_blank';a.rel='noopener noreferrer';a.href='https://sunnah.com/'+key;
+ }
+ add(by('studies'),'h2',s[0]);add(by('studies'),'p',s[1],'ar');add(by('studies'),'p',s[2],'am');
+ for(const n of [6,10]){
+  add(by('studies'),'h2',s[n]);add(by('studies'),'p',s[n+1]);add(by('studies'),'p',s[n+2],'ar');add(by('studies'),'p',s[n+3],'am');
+ }
+ for(const [lang,words] of [['en',s.slice(3,6)],['ar',c.quiz.slice(0,3)],['am',c.quiz.slice(3)]]){
+  const box=add(by('quiz'),'section','');add(box,'p',words[0],lang);add(box,'p','1. '+words[1]+'    2. '+words[2],lang)
+ }
+ by('note').value=r.note;names.forEach((n,j)=>by('cat'+j).selectedIndex=r.checks[j]);
+ by('back').disabled=i===0;by('next').disabled=i===chapters.length-1;summary();window.scrollTo(0,0)
+}
+chapters.forEach(c=>add(by('jump'),'option',c.number+' · '+c.title));
+names.forEach((n,j)=>{
+ const label=add(by('fields'),'label',n);label.htmlFor='cat'+j;
+ const sel=add(by('fields'),'select','');sel.id=label.htmlFor;options.forEach(o=>add(sel,'option',o));
+ sel.onchange=()=>{notes[current].checks[j]=sel.selectedIndex;changed()}
+});
+by('reviewer').oninput=changed;by('note').oninput=()=>{notes[current].note=by('note').value;changed()};
+by('jump').onchange=()=>show(by('jump').selectedIndex);by('next').onclick=()=>show(current+1);by('back').onclick=()=>show(current-1);
+by('save').onclick=()=>{
+ const data={format:'baraka30-seerah-review-1',reviewer:by('reviewer').value,date:new Date().toISOString(),categories:names,states:options,notes};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='Baraka30-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);dirty=false;summary()
+};
+by('import').onclick=()=>by('file').click();
+by('file').onchange=async()=>{
+ const f=by('file').files[0];by('file').value='';if(!f)return;
+ try{
+  if(f.size>2500000)throw Error();
+  const r=JSON.parse(await f.text());
+  if(r.format!=='baraka30-seerah-review-1'||typeof r.reviewer!=='string'||!Array.isArray(r.notes)||r.notes.length!==36)throw Error();
+  const incoming=empty();
+  r.notes.forEach((x,i)=>{
+   if(x.number!==i+1||x.digest!==chapters[i].digest||typeof x.note!=='string'||x.note.length>10000||!Array.isArray(x.checks)||x.checks.length!==names.length||!x.checks.every(v=>[0,1,2].includes(v)))throw Error();
+   incoming[i].checks=x.checks;incoming[i].note=x.note;
+  });
+  if(dirty&&!confirm('Replace the notes in this tab? Export first to keep your changes.'))return;
+  notes=incoming;by('reviewer').value=r.reviewer;dirty=false;show(current)
+ }catch(e){by('status').textContent='Cannot open the file. Check the format and edition.'}
+};
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};
+show(0);
+</script></html>

@@ -1,0 +1,138 @@
+Wake up|bed|wb_sunny|sunrise waking
+Getting dressed|checkroom|person|wear clothes
+New clothes|checkroom|auto_awesome|wear
+New outfit wishes|checkroom|favorite|clothes
+Undressing|checkroom|remove_circle|removing clothes
+Enter restroom|wash|login|wc bathroom toilet washroom
+Leave restroom|wash|logout|wc bathroom toilet washroom
+Before wudu|water_drop|pan_tool|ablution
+After wudu|water_drop|done|ablution
+Leave home|home|logout|house
+Enter home|home|login|house
+Walk to mosque|mosque|directions_walk|masjid
+Enter mosque|mosque|login|masjid
+Leave mosque|mosque|logout|masjid
+Hearing the Adhan|mosque|volume_up|azan athan call salah
+Start prayer|mat|pan_tool|salah istiftah
+Bowing|mat|south_east|ruku salah
+Rise from bowing|mat|north|ruku salah
+Prostration|mat|south|sujood sujud sajdah
+Between prostrations|mat|pause|sujood sitting
+Recitation prostration|mat|menu_book|sujud tilawah
+Tashahhud|mat|touch_app|sitting
+Blessings in prayer|mat|favorite|salawat
+Before ending prayer|mat|schedule|salam
+After Salah|beads|mosque|post prayer tasbih
+Istikhara|signpost|nightlight|decision
+Morning & evening|wb_twilight|nights_stay|daily dawn dusk protection sayyid istighfar
+Before sleep|bed|nightlight|bedtime sleeping
+Restless night|bed|schedule|sleep insomnia
+Fear at bedtime|bed|shield|sleep lonely
+Nightmares|bed|thunderstorm|bad dreams sleep
+Qunoot|mat|nightlight|qunut witr
+After Witr|beads|nightlight|prayer
+Anxiety & grief|favorite|cloud|worry sorrow stress
+Distress|waves|favorite|hardship anguish
+Facing an adversary|groups|shield|ruler
+Oppression|balance|shield|injustice
+Against an enemy|shield|person|protection
+Fear of harm|shield|groups|people protection
+Doubts|help_outline|favorite|faith
+Debt relief|account_balance_wallet|check_circle|loan money
+Distractions in prayer|mat|hearing|satan
+Difficulty|landscape|flag|hardship ease
+After a sin|favorite|refresh|repentance
+Whispers|hearing|shield|devil protection
+Disappointment|cloud|wb_sunny|failure
+New baby|child_friendly|favorite|newborn parents
+Protect children|child_care|shield|ruqyah
+Visit the sick|local_hospital|favorite|health healing
+Visiting rewards|local_hospital|star|sick
+Serious illness|bed|medical_services|health
+At life's end|record_voice_over|favorite|dying
+Tragedy|cloud|water_drop|loss
+Closing the eyes|visibility_off|nightlight|deceased
+Funeral prayer|mat|local_florist|janazah
+Child funeral prayer|mat|child_care|janazah
+Condolences|volunteer_activism|local_florist|bereavement
+Burial|landscape|south|grave
+After burial|landscape|local_florist|grave
+Visit graves|landscape|directions_walk|cemetery
+Wind|air|eco|weather
+Thunder|cloud|bolt|weather storm
+Praying for rain|cloud|pan_tool|weather
+During rain|cloud|water_drop|weather
+After rain|cloud|filter_vintage|weather
+When rain is heavy|cloud|umbrella|weather
+New moon|nightlight|visibility|crescent hilal
+Breaking the fast|meal|wb_twilight|iftar fasting dates
+Before eating|meal|restaurant|food hungry eat drinking milk suhoor
+After eating|meal|done|food hungry eat
+Dinner host|meal|groups|food guest
+Offered a drink|glass|volunteer_activism|milk water drinking
+Iftar hosts|meal|home|family fasting
+Declining food|meal|pan_tool|fasting
+Rudeness while fasting|chat|nightlight|fasting
+First dates|park|grass|fruit season
+Sneezing|masks|air|sneeze
+Reply to a sneeze|masks|reply|sneezing
+Wedding wishes|favorite|celebration|groom marriage
+Wedding night|favorite|nightlight|groom marriage
+Marital intimacy|favorite|lock|marriage
+Anger|local_fire_department|water_drop|calm
+Seeing misfortune|visibility|favorite|affliction
+In a gathering|groups|chat|assembly
+Leaving a gathering|groups|logout|assembly majlis
+Reply to forgiveness|chat|reply|forgive
+Thanking someone|volunteer_activism|star|kindness
+Protection from Dajjal|shield|visibility|false messiah
+Love for Allah|favorite|chat|friend
+Offered wealth|account_balance_wallet|redeem|money
+Thanking a lender|account_balance_wallet|favorite|debt loan
+Fear of shirk|shield|warning_amber|protection
+Reply to blessings|chat|auto_awesome|bless
+Bad omens|signpost|block|superstition
+Boarding a vehicle|car|login|travel ride
+Travel|car|landscape|journey road
+Enter a town|location_city|login|travel city
+Enter a market|storefront|shopping_bag|shopping
+Vehicle trouble|car|build|travel
+Saying goodbye|luggage|waving_hand|travel
+For a traveler|luggage|favorite|journey
+Praise on a journey|car|north_east|travel takbir
+Dawn on the road|car|wb_sunny|travel
+Rest stop|car|pause|travel layover
+Returning home|car|home|travel
+Good or bad news|newspaper|favorite|happy sad
+Sending blessings|menu_book|favorite|prophet salawat
+Greeting others|waving_hand|chat|salam peace
+Reply to greetings|waving_hand|reply|salam peace
+Rooster or donkey|agriculture|wb_sunny|animals
+Dogs at night|pets|nightlight|barking
+Hurtful words|chat|healing|speech
+Praising others|record_voice_over|star|praise
+Receiving praise|person|star|praise
+Talbiyah|luggage|mosque|hajj umrah
+Black Stone|diamond|touch_app|hajj tawaf
+Yemeni Corner|explore|diamond|hajj tawaf
+Safa & Marwah|landscape|swap_horiz|hajj umrah
+Day of Arafah|landscape|wb_sunny|arafat hajj
+Muzdalifah|landscape|nightlight|hajj
+Mina|view_column|landscape|hajj
+Surprise|auto_awesome|priority_high|startled
+Joy|wb_sunny|favorite|pleased
+Physical pain|healing|pan_tool|health ruqyah
+Evil eye|visibility|shield|hasad protection
+Feeling afraid|shield|nightlight|fear
+Sacrifice|grass|pets|animal
+Against evil plots|shield|bolt|devil protection
+Seeking forgiveness|favorite|water_drop|istighfar repentance
+Praise of Allah|beads|auto_awesome|tasbih tahmid takbir dhikr
+Counting on fingers|beads|pan_tool|tasbih
+Good manners|groups|favorite|community
+Morning|wb_sunny|grass|morning adhkar sunrise sayyid istighfar
+Evening|nightlight|star|evening adhkar sunset sayyid istighfar
+Drinking milk|glass|water_drop|drink milk food
+Steadfast hearts|favorite|anchor|guidance faith
+Well-being|favorite|health_and_safety|health protection
+Good character|mirror|favorite|mirror reflection appearance manners

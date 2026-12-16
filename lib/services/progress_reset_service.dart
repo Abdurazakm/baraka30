@@ -1,3 +1,4 @@
+import 'daily_checklist.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ProgressResetResult {
@@ -43,18 +44,19 @@ class ProgressResetService {
     bool dailyReset = false;
     bool monthlyReset = false;
 
+    final pages = ((rounds * totalQuranPages) / 150).ceil();
+    await DailyChecklist.prepare(prefs, today, pages);
     if (storedDate != today) {
       dailyReset = true;
-      await prefs.setString('quran_progress_date', today);
       await prefs.setStringList('quran_pages_read_today', <String>[]);
-      await _resetDailyChecklist(prefs, rounds, totalQuranPages);
+      await DailyChecklist.mirror(prefs, today, pages);
       await prefs.setString('last_reset_date', today);
+      await prefs.setString('quran_progress_date', today);
     }
-
     if (storedMonth != monthKey) {
       monthlyReset = true;
-      await prefs.setString('quran_progress_month', monthKey);
       await prefs.setStringList('quran_pages_read_month', <String>[]);
+      await prefs.setString('quran_progress_month', monthKey);
     }
 
     return ProgressResetResult(
@@ -63,26 +65,5 @@ class ProgressResetService {
       todayKey: today,
       monthKey: monthKey,
     );
-  }
-
-  static Future<void> _resetDailyChecklist(
-    SharedPreferences prefs,
-    int rounds,
-    int totalQuranPages,
-  ) async {
-    final pagesPerPrayer = ((rounds * totalQuranPages) / 30 / 5).ceil();
-    final List<String> tasks = [
-      'Fajr + Read $pagesPerPrayer Pages',
-      'Dhuhr + Read $pagesPerPrayer Pages',
-      'Asr + Read $pagesPerPrayer Pages',
-      'Maghrib + Read $pagesPerPrayer Pages',
-      'Isha + Read $pagesPerPrayer Pages',
-      'Taraweeh/Tahajjud',
-      'Morning/Evening Dhikr',
-    ];
-
-    for (final task in tasks) {
-      await prefs.setBool('task_$task', false);
-    }
   }
 }

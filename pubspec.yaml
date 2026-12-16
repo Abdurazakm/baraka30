@@ -1,8 +1,8 @@
 name: baraka30
-description: "A new Flutter project."
+description: "Baraka helps readers plan Quran reading, follow prayer times and practise daily Adhkar."
 publish_to: "none"
 
-version: 1.0.0+1
+version: 1.0.1+1005
 
 environment:
   sdk: ^3.10.7
@@ -11,16 +11,21 @@ dependencies:
   flutter:
     sdk: flutter
   adhan: ^2.0.0+1
-  intl: ^0.19.0
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.2
   cupertino_icons: ^1.0.8
   shared_preferences: ^2.3.2
+  shared_preferences_platform_interface: ^2.4.0
   flutter_local_notifications: ^17.2.3
   timezone: ^0.9.4
   flutter_timezone: ^3.0.1
-  quran_flutter: ^1.0.0
+  quran_flutter:
+    path: third_party/quran_flutter
   hijri: ^3.0.0
   audioplayers: ^6.1.0
   http: ^1.2.2
+  crypto: 3.0.7
   path_provider: ^2.1.4
   geolocator: ^13.0.1
 
@@ -32,26 +37,55 @@ dev_dependencies:
   flutter_native_splash: ^2.4.4
 
 flutter:
+  default-flavor: production
   uses-material-design: true
 
-  # ADD THIS SECTION:
   fonts:
+    - family: NotoNaskhArabic
+      fonts:
+        - asset: assets/fonts/NotoNaskhArabic.ttf
+    - family: Amiri
+      fonts:
+        - asset: assets/fonts/Amiri-Regular.ttf
     - family: Uthmanic
       fonts:
         - asset: assets/fonts/KFGQPC Uthmanic Script HAFS Regular.otf
 
   assets:
-    - assets/branding/
+    - assets/places/
+    - assets/data/
+    - assets/audio/adhkar/
+    - assets/audio/seerah/
+    - assets/images/adhkar/
+    - assets/fonts/Amiri-OFL.txt
+    - assets/fonts/NotoNaskhArabic-OFL.txt
+    - assets/branding/baraka_mark.png
+    - assets/onboarding/
+    - assets/madani/
 
 flutter_launcher_icons:
   android: true
   ios: true
-  image_path: assets/branding/baraka30_icon.png
+  image_path: assets/branding/baraka_icon.png
+  adaptive_icon_background: "#254FB3"
+  adaptive_icon_foreground: assets/branding/baraka_foreground.png
+  adaptive_icon_monochrome: assets/branding/baraka_foreground.png
+  # The foreground already includes the adaptive mask's safe area.
+  adaptive_icon_foreground_inset: 0
   remove_alpha_ios: true
+  web:
+    generate: true
+    background_color: "#254FB3"
+    theme_color: "#254FB3"
+  windows:
+    generate: true
+    icon_size: 256
+  macos:
+    generate: true
 
 flutter_native_splash:
-  color: "#0f5132"
-  image: assets/branding/baraka30_splash.png
+  color: "#254FB3"
+  image: assets/branding/baraka_splash.png
   android_12:
-    color: "#0f5132"
-    image: assets/branding/baraka30_splash.png
+    color: "#254FB3"
+    image: assets/branding/baraka_android12.png

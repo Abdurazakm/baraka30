@@ -1,0 +1,49 @@
+// Run from android with gradlew -I ../tool/android_inventory.gradle :app:inventoryRuntime
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+import org.gradle.api.artifacts.component.ProjectComponentIdentifier
+import org.gradle.api.artifacts.result.UnresolvedDependencyResult
+import groovy.json.JsonOutput
+import java.security.MessageDigest
+
+gradle.beforeProject { project ->
+    if (project.path == ':app') {
+        project.tasks.register('inventoryRuntime') {
+            doLast {
+                def report = [:]
+                ['debug','release'].each { variant ->
+                    def cfg = project.configurations.getByName('production'+variant.capitalize()+'RuntimeClasspath')
+                    def graph = cfg.incoming.resolutionResult
+                    def unresolved = graph.allDependencies.findAll { it instanceof UnresolvedDependencyResult }
+                    if (unresolved) throw new GradleException("Unresolved dependencies: " + unresolved*.requested)
+                    def modules = graph.allComponents.collect { it.id }.findAll { it instanceof ModuleComponentIdentifier }
+                    def plugins = graph.allComponents.collect { it.id }.findAll { it instanceof ProjectComponentIdentifier }
+                    def view = cfg.incoming.artifactView {
+                        componentFilter { id -> id instanceof ModuleComponentIdentifier }
+                        lenient true
+                    }.artifacts
+                    def files = view.artifacts.collect { artifact ->
+                        def digest = MessageDigest.getInstance('SHA-256')
+                        artifact.file.eachByte(65536) { buffer, count -> digest.update(buffer,0,count) }
+                        [module: artifact.id.componentIdentifier.displayName, name: artifact.file.name,
+                         sha256: digest.digest().encodeHex().toString()]
+                    }.sort { it.module + '/' + it.name }
+                    report[variant] = [modules:modules*.displayName.sort(), projects:plugins*.projectPath.sort(),
+                        artifacts:files, failures:view.failures.size()]
+                    println "${variant}: ${modules.size()} modules, ${files.size()} artifacts, ${view.failures.size()} failures"
+                    view.failures.each { println it.message }
+                }
+                def output = project.rootProject.file('../build/android-runtime.json')
+                output.parentFile.mkdirs()
+                def snapshot = JsonOutput.prettyPrint(JsonOutput.toJson(report))+'\n'
+                output.setText(snapshot,'UTF-8')
+                if (report.values().any { it.failures || !it.artifacts }) {
+                    throw new GradleException('Android runtime resolution incomplete')
+                }
+                def baseline = project.rootProject.file('../audit/android-runtime.json')
+                if (!baseline.exists() || baseline.getText('UTF-8').replace('\r\n','\n') != snapshot) {
+                    throw new GradleException('Android runtime changed. Review build/android-runtime.json')
+                }
+            }
+        }
+    }
+}

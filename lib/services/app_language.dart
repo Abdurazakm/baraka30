@@ -1,7 +1,10 @@
+import '../features/khatmah/store.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-enum AppLanguage { english, amharic }
+import 'language_catalog.dart';
+import 'app_errors.dart';
+export 'language_catalog.dart' show AppLanguage, InterfaceLanguage;
 
 class AppLanguageController extends ChangeNotifier {
   static const String prefKey = 'app_language_code';
@@ -12,7 +15,7 @@ class AppLanguageController extends ChangeNotifier {
   Future<void> load() async {
     final prefs = await SharedPreferences.getInstance();
     final code = prefs.getString(prefKey);
-    _language = _languageFromCode(code);
+    _language = InterfaceLanguage.fromCode(code);
     notifyListeners();
   }
 
@@ -20,31 +23,23 @@ class AppLanguageController extends ChangeNotifier {
     if (_language == language) {
       return;
     }
+    final prefs = await SharedPreferences.getInstance();
+    try {
+      if (!await prefs.setString(prefKey, _languageCode(language))) {
+        throw const SaveFailure();
+      }
+    } catch (_) {
+      await prefs.reload();
+      rethrow;
+    }
     _language = language;
     notifyListeners();
-
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(prefKey, _languageCode(language));
-  }
-
-  static AppLanguage _languageFromCode(String? code) {
-    switch (code) {
-      case 'am':
-        return AppLanguage.amharic;
-      case 'en':
-      default:
-        return AppLanguage.english;
+    if (prefs.containsKey(KhatmahStore.key)) {
+      await KhatmahStore(prefs).refresh();
     }
   }
 
-  static String _languageCode(AppLanguage language) {
-    switch (language) {
-      case AppLanguage.amharic:
-        return 'am';
-      case AppLanguage.english:
-        return 'en';
-    }
-  }
+  static String _languageCode(AppLanguage language) => language.code;
 }
 
 class AppLanguageScope extends InheritedNotifier<AppLanguageController> {
@@ -80,7 +75,9 @@ class AppStrings {
 
   String t(String key, {Map<String, String> vars = const {}}) {
     final value =
-        _strings[language]?[key] ?? _strings[AppLanguage.english]?[key] ?? key;
+        languageCatalog[language]?[key] ??
+        languageCatalog[AppLanguage.english]?[key] ??
+        key;
     var output = value;
     vars.forEach((k, v) {
       output = output.replaceAll('{$k}', v);
@@ -158,8 +155,12 @@ class AppStrings {
   String dailyReadingSchedule() => t('daily_reading_schedule');
   String dailyQuranTarget() => t('daily_quran_target');
   String monthlyQuranTarget() => t('monthly_quran_target');
-  String goalSetMessage(int value) =>
-      t('goal_set_message', vars: {'value': value.toString()});
+  String goalSetMessage(int value) => t(
+    'goal_set_message',
+    vars: {'value': value.toString(), 'plural': _roundEnding(value)},
+  );
+  String _roundEnding(int value) =>
+      language == AppLanguage.english && value != 1 ? 's' : '';
   String readDailyProgress(int read, String target) => t(
     'read_daily_progress',
     vars: {'read': read.toString(), 'target': target},
@@ -170,7 +171,7 @@ class AppStrings {
   );
   String roundLabel(int value) => t(
     'round_label',
-    vars: {'value': value.toString(), 'plural': value > 1 ? 's' : ''},
+    vars: {'value': value.toString(), 'plural': _roundEnding(value)},
   );
   String totalPagesLabel() => t('total_pages');
   String dailyGoalLabel() => t('daily_goal');
@@ -271,317 +272,3 @@ class AppStrings {
   String ayahLoading() => t('ayah_loading');
   String checking() => t('checking');
 }
-
-const Map<AppLanguage, Map<String, String>> _strings = {
-  AppLanguage.english: {
-    'app_title': 'Baraka30',
-    'nav_home': 'Home',
-    'nav_dhikr': 'Dhikr',
-    'nav_quran': 'Quran',
-    'nav_planner': 'Planner',
-    'language': 'Language',
-    'english': 'English',
-    'amharic': 'Amharic',
-    'cancel': 'Cancel',
-    'ok': 'OK',
-    'yes': 'Yes',
-    'no': 'No',
-    'ramadan_day': 'Ramadan Day {day}',
-    'hijri_date': '{month} {day}, {year} AH',
-    'last_ten_nights': 'LAST 10 NIGHTS',
-    'assalamu_alaikum': 'Assalamu Alaikum',
-    'hero_ramadan_message': 'Stay steady on Day {day} of Ramadan',
-    'hero_month_message': 'Keep your Quran rhythm in {month}',
-    'hero_read': 'Read',
-    'hero_dhikr': 'Dhikr',
-    'hero_dua': 'Dua',
-    'todays_inspiration': "Today's Inspiration",
-    'daily_checklist': 'Daily Checklist',
-    'daily_niyyah': 'DAILY NIYYAH',
-    'niyyah_text':
-        '“I intend to fast this day of Ramadan for the sake of Allah.”',
-    'fasting': 'FASTING',
-    'until_prayer': 'until {prayer}',
-    'local_time': 'Local Time',
-    'location_required_title': 'Accurate Prayer Times Need Location',
-    'location_required_message':
-        'Location is required for accurate prayer times.',
-    'location_service_off_message':
-        'Enable location services to calculate prayer times accurately.',
-    'location_denied_message':
-        'Location permission is required for accurate prayer times.',
-    'location_denied_forever_message':
-        'Location permission is permanently denied. Open settings to allow it for accurate prayer times.',
-    'location_unable_message':
-        'Unable to get accurate location right now. Please retry.',
-    'last_location_updated': 'Last updated location: {time}',
-    'retry': 'Retry',
-    'location_settings': 'Location Settings',
-    'app_settings': 'App Settings',
-    'sunnah_tip_morning':
-        'Sunnah: Use Miswak to keep your breath fresh while fasting.',
-    'sunnah_tip_evening': 'Sunnah: Break your fast with dates and water.',
-    'checklist_fajr': 'Fajr + Read {pages} Pages',
-    'checklist_dhuhr': 'Dhuhr + Read {pages} Pages',
-    'checklist_asr': 'Asr + Read {pages} Pages',
-    'checklist_maghrib': 'Maghrib + Read {pages} Pages',
-    'checklist_isha': 'Isha + Read {pages} Pages',
-    'checklist_taraweeh': 'Taraweeh/Tahajjud',
-    'checklist_dhikr': 'Morning/Evening Dhikr',
-    'ramadan_planner': 'Ramadan Planner',
-    'todays_progress': "Today's Progress",
-    'monthly_progress': 'Monthly Progress',
-    'quran_completion_goal': 'Quran Completion Goal',
-    'daily_reading_schedule': 'Daily Reading Schedule',
-    'daily_quran_target': 'Daily Quran Target',
-    'monthly_quran_target': 'Monthly Quran Target',
-    'goal_set_message': 'Goal set to {value} Round{s}!',
-    'read_daily_progress':
-        'Read {read} / {target} pages in Quran to fill this bar.',
-    'read_monthly_progress': 'Read {read} / {target} pages this month.',
-    'round_label': '{value} Round{s} (Khatam)',
-    'total_pages': 'Total Pages',
-    'daily_goal': 'Daily Goal',
-    'pages': 'Pages',
-    'tasbih': 'Tasbih',
-    'reset_counter': 'Reset Counter?',
-    'tap_circle': 'Tap anywhere on the circle',
-    'sets_completed': '{count} Sets of 33 Completed',
-    'custom_dhikr': 'Custom',
-    'offline_downloads': 'Offline Downloads',
-    'download_scope': 'Download Scope',
-    'scope_surah': 'Surah',
-    'scope_juz': 'Juz',
-    'scope_all': 'All',
-    'juz_label': 'Juz {juz}',
-    'vibration_on': 'Vibration: On',
-    'vibration_off': 'Vibration: Off',
-    'select_surahs': 'Select Surahs',
-    'select_juz': 'Select Juz',
-    'translations': 'Translations',
-    'default_translation': 'Default translation',
-    'use_downloaded_translations': 'Use downloaded translations',
-    'audio': 'Audio',
-    'reciter': 'Reciter',
-    'use_downloaded_audio': 'Use downloaded audio when available',
-    'offline_not_supported_web': 'Offline downloads are not supported on web.',
-    'select_at_least_one': 'Select at least one surah or juz.',
-    'starting_downloads': 'Starting downloads...',
-    'downloading_translation':
-        'Downloading translation {key} (Surah {surah})...',
-    'downloading_audio': 'Downloading audio (Surah {surah})...',
-    'downloads_complete': 'Downloads complete.',
-    'download_failed': 'Download failed: {error}',
-    'download_translations': 'Download translations',
-    'download_audio': 'Download audio',
-    'start_download': 'Start Download',
-    'all_surahs_downloaded': 'All surahs will be downloaded.',
-    'offline_not_available_web':
-        'Offline downloads are not available on Web. Use mobile or desktop builds for offline storage.',
-    'page_label': 'Page {page}',
-    'go_to_page': 'Go to Page',
-    'go_to_page_title': 'Go to Page',
-    'page_number_label': 'Page number',
-    'page_number_hint': '1 - 604',
-    'enter_page_error': 'Enter a number from 1 to 604',
-    'go_button': 'Go',
-    'page_not_found': 'Page not found',
-    'surah_index': 'Surah Index',
-    'go_to_bookmark': 'Go to Bookmark',
-    'no_bookmark_saved': 'No bookmark saved',
-    'toggle_translation': 'Toggle Translation',
-    'translation_language': 'Translation Language',
-    'play_audio': 'Play Audio',
-    'stop_audio': 'Stop Audio',
-    'highlight_verse': 'Highlight Verse',
-    'remove_highlight': 'Remove Highlight',
-    'show_translation': 'Show Translation',
-    'hide_translation': 'Hide Translation',
-    'play_continuously': 'Play Continuously from Here',
-    'play_continuously_short': 'Play Continuously',
-    'stop_continuous': 'Stop Continuous Play',
-    'stop_continuous_short': 'Stop Continuous',
-    'keep_playing_subtitle': 'Keeps playing next verses automatically',
-    'continuous_tap_play_on': 'Continuous Tap Play: On',
-    'continuous_tap_play_off': 'Continuous Tap Play: Off',
-    'jump_to_any_page': 'Jump to any page (1-604)',
-    'accidental_surah_opened_hint':
-        'Opened a new surah page. Tap to return to your reading.',
-    'return_to_previous_page_action': 'Back to reading',
-    'back_to_reading_page_label': 'Back to reading page (Pg {page})',
-    'go_to_reading': 'Go to Reading',
-    'translation_short': 'Translation',
-    'highlight_short': 'Highlight',
-    'unhighlight_short': 'Unhighlight',
-    'save_bookmark': 'Save Bookmark',
-    'remove_bookmark': 'Remove Bookmark',
-    'playing_verse':
-        'Playing verse audio... (long-press and choose Stop Audio)',
-    'continuous_playback_active':
-        'Continuous playback active... (long-press and choose Stop Continuous Play)',
-    'continuous_playback_finished': 'Continuous playback finished.',
-    'could_not_play_verse': 'Could not play this verse audio.',
-    'could_not_start_continuous': 'Could not start continuous audio.',
-    'could_not_continue': 'Could not continue playback.',
-    'tip_tap_verse':
-        'Tip: Tap verse to play • Long-press ayah marker for options',
-    'prayer_fajr': 'Fajr',
-    'prayer_dhuhr': 'Dhuhr',
-    'prayer_asr': 'Asr',
-    'prayer_maghrib': 'Maghrib',
-    'prayer_isha': 'Isha',
-    'ayah_of_day': 'Ayah of the Day',
-    'ayah_loading': "Loading today's ayah...",
-    'checking': 'Checking...',
-  },
-  AppLanguage.amharic: {
-    'app_title': 'Baraka30',
-    'nav_home': 'ቤት',
-    'nav_dhikr': 'ዝክር',
-    'nav_quran': 'ቁርአን',
-    'nav_planner': 'እቅድ',
-    'language': 'ቋንቋ',
-    'english': 'እንግሊዝኛ',
-    'amharic': 'አማርኛ',
-    'cancel': 'ተው',
-    'ok': 'እሺ',
-    'yes': 'አዎ',
-    'no': 'አይ',
-    'ramadan_day': 'የረመዳን ቀን {day}',
-    'hijri_date': '{month} {day}, {year} አህ',
-    'last_ten_nights': 'የመጨረሻ 10 ሌሊቶች',
-    'assalamu_alaikum': 'ሰላም እንዴት ነው',
-    'hero_ramadan_message': 'በረመዳን {day} ቀን በጽናት ቆዩ',
-    'hero_month_message': 'በ{month} የቁርአን ልምድዎን ይጠብቁ',
-    'hero_read': 'ንባብ',
-    'hero_dhikr': 'ዝክር',
-    'hero_dua': 'ዱዓ',
-    'todays_inspiration': 'ዛሬ መነሳሳት',
-    'daily_checklist': 'የዕለት ተዕለት ዝርዝር',
-    'daily_niyyah': 'የዕለት ነድያህ',
-    'niyyah_text': '“ይህን የረመዳን ቀን ለአላህ ስለማድረግ ለመጾም እቆማለሁ።”',
-    'fasting': 'ጾም',
-    'until_prayer': 'እስከ {prayer}',
-    'local_time': 'አካባቢ ሰዓት',
-    'location_required_title': 'ትክክለኛ የሶላት ጊዜ ለመሆን አካባቢ ያስፈልጋል',
-    'location_required_message': 'ትክክለኛ የሶላት ጊዜ ለማስረጃ አካባቢ ያስፈልጋል።',
-    'location_service_off_message': 'ትክክለኛ የሶላት ጊዜ ለማስረጃ የአካባቢ አገልግሎት አብራሩ።',
-    'location_denied_message': 'ትክክለኛ የሶላት ጊዜ ለማስረጃ የአካባቢ ፍቃድ ያስፈልጋል።',
-    'location_denied_forever_message':
-        'የአካባቢ ፍቃድ ለዘላቂ ተከልክሏል። ትክክለኛ የሶላት ጊዜ ለማግኘት ቅንብሮች ይክፈቱ።',
-    'location_unable_message': 'አሁን ትክክለኛ አካባቢ ማግኘት አልተቻለም። እባክዎ ደግመው ይሞክሩ።',
-    'last_location_updated': 'የመጨረሻ የአካባቢ ዝመና: {time}',
-    'retry': 'ደግመው ይሞክሩ',
-    'location_settings': 'የአካባቢ ቅንብሮች',
-    'app_settings': 'የመተግበሪያ ቅንብሮች',
-    'sunnah_tip_morning': 'ሱና፡ በጾም ወቅት የአፍዎን ጠረን ለመጠበቅ ሚስዋክ ይጠቀሙ።',
-    'sunnah_tip_evening': 'ሱና፡ ጾምዎን በዘንባባ እና በውሃ ያፍቱ።',
-    'checklist_fajr': 'ፈጅር + {pages} ገጾች አንብብ',
-    'checklist_dhuhr': 'ዙህር + {pages} ገጾች አንብብ',
-    'checklist_asr': 'አስር + {pages} ገጾች አንብብ',
-    'checklist_maghrib': 'መግሪብ + {pages} ገጾች አንብብ',
-    'checklist_isha': 'ኢሻ + {pages} ገጾች አንብብ',
-    'checklist_taraweeh': 'ተራዊህ/ተሐጅዱ',
-    'checklist_dhikr': 'የጠዋት/የማታ ዝክር',
-    'ramadan_planner': 'የረመዳን እቅድ',
-    'todays_progress': 'የዛሬ እድገት',
-    'monthly_progress': 'ወርሃዊ እድገት',
-    'quran_completion_goal': 'የቁርአን ማጠናቀቂያ ግብ',
-    'daily_reading_schedule': 'የዕለት ንባብ ሰሌዳ',
-    'daily_quran_target': 'የዕለት ቁርአን ግብ',
-    'monthly_quran_target': 'ወርሃዊ ቁርአን ግብ',
-    'goal_set_message': 'ግብ ተዘጋጅቷል፦ {value} ዙር{plural}!',
-    'read_daily_progress': 'ይህን መደርደሪያ ለመሙላት {read} / {target} ገጾች አንብብ።',
-    'read_monthly_progress': 'በዚህ ወር {read} / {target} ገጾች አንብብ።',
-    'round_label': '{value} ዙር{plural} (ከተም)',
-    'total_pages': 'ጠቅላላ ገጾች',
-    'daily_goal': 'ዕለታዊ ግብ',
-    'pages': 'ገጾች',
-    'tasbih': 'ጠስብህ',
-    'reset_counter': 'ቆጣሪውን ይጀምሩ?',
-    'tap_circle': 'በክብ ላይ ይንኩ',
-    'sets_completed': '{count} የ33 ስብስቦች ተጠናቀቁ',
-    'custom_dhikr': 'ራስህ ምርጫ',
-    'offline_downloads': 'የመስመር ውጭ ማውረድ',
-    'download_scope': 'የማውረድ ወሰን',
-    'scope_surah': 'ሱራ',
-    'scope_juz': 'ጁዝ',
-    'scope_all': 'ሁሉም',
-    'juz_label': 'ጁዝ {juz}',
-    'vibration_on': 'ንዝረት: በርቷል',
-    'vibration_off': 'ንዝረት: ጠፍቷል',
-    'select_surahs': 'ሱራዎችን ይምረጡ',
-    'select_juz': 'ጁዝ ይምረጡ',
-    'translations': 'ትርጉሞች',
-    'default_translation': 'ነባሪ ትርጉም',
-    'use_downloaded_translations': 'የወረዱ ትርጉሞችን ተጠቀም',
-    'audio': 'ድምጽ',
-    'reciter': 'ቃርኢ',
-    'use_downloaded_audio': 'የወረደ ድምጽ ሲኖር ተጠቀም',
-    'offline_not_supported_web': 'በድር ላይ የመስመር ውጭ ማውረድ አይቻልም።',
-    'select_at_least_one': 'ቢያንስ አንድ ሱራ ወይም ጁዝ ይምረጡ።',
-    'starting_downloads': 'ማውረድ ተጀምሯል...',
-    'downloading_translation': 'ትርጉም {key} በማውረድ ላይ (ሱራ {surah})...',
-    'downloading_audio': 'ድምጽ በማውረድ ላይ (ሱራ {surah})...',
-    'downloads_complete': 'ማውረድ ተጠናቀቀ።',
-    'download_failed': 'ማውረድ አልተሳካም፦ {error}',
-    'download_translations': 'ትርጉሞችን አውርድ',
-    'download_audio': 'ድምጽ አውርድ',
-    'start_download': 'ማውረድ ጀምር',
-    'all_surahs_downloaded': 'ሁሉም ሱራዎች ይወረዳሉ።',
-    'offline_not_available_web':
-        'በድር ላይ የመስመር ውጭ ማውረድ አይቻልም። ለመስመር ውጭ ማከማቻ የሞባይል ወይም ዴስክቶፕ ግንባታ ይጠቀሙ።',
-    'page_label': 'ገጽ {page}',
-    'go_to_page': 'ወደ ገጽ ሂድ',
-    'go_to_page_title': 'ወደ ገጽ ሂድ',
-    'page_number_label': 'የገጽ ቁጥር',
-    'page_number_hint': '1 - 604',
-    'enter_page_error': '1 እስከ 604 ያለ ቁጥር ያስገቡ',
-    'go_button': 'ሂድ',
-    'page_not_found': 'ገጽ አልተገኘም',
-    'surah_index': 'የሱራ ማውጫ',
-    'go_to_bookmark': 'ወደ ምልክት ሂድ',
-    'no_bookmark_saved': 'ምንም ምልክት የለም',
-    'toggle_translation': 'ትርጉም አሳይ/ደብቅ',
-    'translation_language': 'የትርጉም ቋንቋ',
-    'play_audio': 'ድምጽ አጫውት',
-    'stop_audio': 'ድምጽ አቁም',
-    'highlight_verse': 'አድምቅ',
-    'remove_highlight': 'አድምቅን አንሳ',
-    'show_translation': 'ትርጉም አሳይ',
-    'hide_translation': 'ትርጉም ደብቅ',
-    'play_continuously': 'ከዚህ ጀምሮ ቀጥታ አጫውት',
-    'play_continuously_short': 'ቀጥታ አጫውት',
-    'stop_continuous': 'ቀጥታ አቁም',
-    'stop_continuous_short': 'ቀጥታ አቁም',
-    'keep_playing_subtitle': 'ቀጣይ አያቶችን በራሱ ይቀጥላል',
-    'continuous_tap_play_on': 'በመንካት ቀጥታ ማጫወት: በርቷል',
-    'continuous_tap_play_off': 'በመንካት ቀጥታ ማጫወት: ጠፍቷል',
-    'jump_to_any_page': 'ወደ ማንኛውም ገጽ ይሂዱ (1-604)',
-    'accidental_surah_opened_hint': 'አዲስ የሱራ ገጽ ተከፍቷል። ወደ ንባብዎ ለመመለስ ይንኩ።',
-    'return_to_previous_page_action': 'ወደ ንባብ ተመለስ',
-    'back_to_reading_page_label': 'ወደ ንባብ ገጽ ተመለስ (ገጽ {page})',
-    'go_to_reading': 'ወደ ንባብ ሂድ',
-    'translation_short': 'ትርጉም',
-    'highlight_short': 'አድምቅ',
-    'unhighlight_short': 'አድምቅን አንሳ',
-    'save_bookmark': 'ምልክት አስቀምጥ',
-    'remove_bookmark': 'ምልክት አንሳ',
-    'playing_verse': 'የአያት ድምጽ በመጫወት ላይ... (ረዥም ጫን እና አቁም ምረጥ)',
-    'continuous_playback_active':
-        'ቀጥታ መቀጠል በመጫወት ላይ... (ረዥም ጫን እና ቀጥታ አቁም ምረጥ)',
-    'continuous_playback_finished': 'ቀጥታ መጫወት ተጠናቀቀ።',
-    'could_not_play_verse': 'የዚህ አያት ድምጽ ማጫወት አልተቻለም።',
-    'could_not_start_continuous': 'ቀጥታ ድምጽ መጀመር አልተቻለም።',
-    'could_not_continue': 'መቀጠል አልተቻለም።',
-    'tip_tap_verse': 'ጠቅ በማድረግ ድምጽ አጫውት • ለአማራጮች የአያት ምልክትን ረዥም ጫን',
-    'prayer_fajr': 'ፈጅር',
-    'prayer_dhuhr': 'ዙህር',
-    'prayer_asr': 'አስር',
-    'prayer_maghrib': 'መግሪብ',
-    'prayer_isha': 'ኢሻ',
-    'ayah_of_day': 'የዛሬ አያት',
-    'ayah_loading': 'የዛሬን አያት በመጫን ላይ...',
-    'checking': 'በመመርመር ላይ...',
-  },
-};

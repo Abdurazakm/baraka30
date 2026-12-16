@@ -1,11 +1,42 @@
+import 'package:baraka30/services/interface_text.dart';
+import '../widgets/recovery.dart';
+import 'hadith_library.dart';
+import 'seerah.dart';
+import '../services/study_lessons.dart' show studies;
+import '../widgets/passage_view.dart' show readingFeedback;
+import '../features/khatmah/dashboard.dart';
+import '../features/khatmah/journey.dart';
+import '../features/khatmah/schedule.dart';
+import '../widgets/app_tool.dart';
+import 'calendar_screen.dart';
+import 'more_screen.dart';
+import 'quran_screen.dart';
+import 'recitation_downloads_screen.dart';
+import 'study_downloads.dart';
+import 'routine_settings.dart';
+import '../features/adhkar/feelings.dart';
+import 'library_search.dart';
+import 'source_status.dart';
+import '../services/daily_checklist.dart';
+import '../services/notification_service.dart';
+import '../appearance.dart';
+import '../widgets/sky_panel.dart';
+import 'setup_screen.dart';
+import '../widgets/home_shortcuts.dart';
+import '../features/khatmah/store.dart';
+import 'azkar_screen.dart';
+import 'prayer_screen.dart';
+import 'prayer_alerts.dart';
+import 'qibla_screen.dart';
+import '../services/translation_review.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:adhan/adhan.dart';
-import 'package:flutter_timezone/flutter_timezone.dart';
-import 'package:hijri/hijri_calendar.dart';
+
+import '../services/baraka_calendar.dart';
 import 'package:quran_flutter/quran_flutter.dart';
-import 'package:geolocator/geolocator.dart';
+import '../services/prayer_location.dart';
 import 'dart:async';
 import 'dart:math';
 
@@ -18,10 +49,16 @@ import '../services/progress_reset_service.dart';
 
 // Widgets
 import '../widgets/ayah_card.dart';
-import '../widgets/checklist_item.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key, this.roundsGoalListenable});
+  const HomeScreen({
+    super.key,
+    this.roundsGoalListenable,
+    this.openTab,
+    this.openReader,
+  });
+  final ValueChanged<ReaderTool>? openReader;
+  final ValueChanged<int>? openTab;
 
   final ValueListenable<int>? roundsGoalListenable;
 
@@ -29,26 +66,12 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => HomeScreenState();
 }
 
-class HomeScreenState extends State<HomeScreen> {
-  static const String _lastLocationUpdatedPrefKey = 'last_location_updated_ms';
-  static const List<String> _hijriMonthNames = [
-    'Muharram',
-    'Safar',
-    'Rabi I',
-    'Rabi II',
-    'Jumada I',
-    'Jumada II',
-    'Rajab',
-    'Sha\'ban',
-    'Ramadan',
-    'Shawwal',
-    'Dhu al-Qi\'dah',
-    'Dhu al-Hijjah',
-  ];
+class HomeScreenState extends State<HomeScreen>
+    with WidgetsBindingObserver, RecoverableLoad {
   late SharedPreferences _prefs;
   bool _prefsReady = false;
   Timer? _timer;
-  Timer? _inspirationTimer;
+
   int _quranPagesPerPrayer = 4; // Dynamic based on Planner Goal
   int _lastRoundsGoal = 1;
   int? _dailyAyahSurah;
@@ -58,71 +81,70 @@ class HomeScreenState extends State<HomeScreen> {
 
   double? _lat;
   double? _lng;
-  bool _isRequestingLocation = false;
-  bool _isLocationServiceDisabled = false;
-  bool _isPermissionDeniedForever = false;
-  DateTime? _lastLocationUpdatedAt;
-  _LocationStatus _locationStatus = _LocationStatus.required;
+  PrayerLocation? _location;
 
   final List<_ChecklistEntry> _checklist = [];
 
   @override
   void initState() {
     super.initState();
-    _loadData();
-    // Refresh every minute to keep countdown and background colors accurate
-    _timer = Timer.periodic(const Duration(minutes: 1), (t) {
-      _refreshCalendarProgressIfNeeded();
-      if (mounted) {
-        setState(() {});
-      }
-    });
+    dailyChanges.addListener(_reloadChecklist);
+    locationChanges.addListener(_reloadPlace);
+    loadSafely(_loadData);
+    WidgetsBinding.instance.addObserver(this);
+    _tickAtMinute();
     widget.roundsGoalListenable?.addListener(_onRoundsGoalChanged);
     _inspirationController = PageController();
-    _startInspirationTimer();
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    dailyChanges.removeListener(_reloadChecklist);
+    locationChanges.removeListener(_reloadPlace);
+    _location?.removeListener(_reloadPlace);
     _timer?.cancel();
-    _inspirationTimer?.cancel();
+
     widget.roundsGoalListenable?.removeListener(_onRoundsGoalChanged);
     _inspirationController.dispose();
     super.dispose();
   }
 
-  void _startInspirationTimer() {
-    _inspirationTimer?.cancel();
-    _inspirationTimer = Timer.periodic(const Duration(seconds: 7), (_) {
-      if (!mounted) {
-        return;
-      }
-      final itemCount = 3;
-      if (itemCount <= 1 || !_inspirationController.hasClients) {
-        return;
-      }
-      _inspirationPage = (_inspirationPage + 1) % itemCount;
-      _inspirationController.animateToPage(
-        _inspirationPage,
-        duration: const Duration(milliseconds: 450),
-        curve: Curves.easeInOut,
-      );
-    });
+  void _tickAtMinute() {
+    _timer?.cancel();
+    final now = DateTime.now();
+    _timer = Timer(
+      Duration(milliseconds: 60000 - now.millisecondsSinceEpoch % 60000),
+      () {
+        if (!mounted) return;
+        _tickAtMinute();
+        _refreshNow();
+      },
+    );
+  }
+
+  Future<void> _refreshNow() async {
+    await _refreshCalendarProgressIfNeeded();
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _tickAtMinute();
+      _refreshNow();
+      _location?.refresh();
+    } else {
+      _timer?.cancel();
+    }
   }
 
   Future<void> _loadData() async {
     _prefs = await SharedPreferences.getInstance();
-    final lastLocationUpdatedMs = _prefs.getInt(_lastLocationUpdatedPrefKey);
-    if (lastLocationUpdatedMs != null) {
-      _lastLocationUpdatedAt = DateTime.fromMillisecondsSinceEpoch(
-        lastLocationUpdatedMs,
-      );
-    }
-    await _loadLocalTimeZone();
     // 1. Calculate Dynamic Quran Goal
     int rounds = _prefs.getInt('quran_rounds_goal') ?? 1;
     _lastRoundsGoal = rounds;
-    // (604 pages * rounds) / 30 days / 5 prayers
+    // Retain the original preference keys so saved checkmarks survive upgrades.
     _quranPagesPerPrayer = ((604 * rounds) / 30 / 5).ceil();
 
     await ProgressResetService.ensureCalendarProgressCurrent(
@@ -130,26 +152,16 @@ class HomeScreenState extends State<HomeScreen> {
       rounds: rounds,
     );
 
-    final today = ProgressResetService.formatDate(DateTime.now());
-
-    // 2. Initialize the dynamic checklist
     _updateChecklistItems();
-
-    if (_prefs.getString('last_reset_date') != today) {
-      for (var item in _checklist) {
-        final storageKey = _checklistStorageKey(item.id, _quranPagesPerPrayer);
-        await _prefs.setBool('task_$storageKey', false);
-      }
-      await _prefs.setString('last_reset_date', today);
-    } else {
-      for (var item in _checklist) {
-        final storageKey = _checklistStorageKey(item.id, _quranPagesPerPrayer);
-        item.checked = _prefs.getBool('task_$storageKey') ?? false;
-      }
-    }
+    _readChecklist();
     await _loadDailyAyah();
-    await _loadLocation();
-    setState(() => _prefsReady = true);
+    if (!mounted) return;
+    _prefsReady = true;
+    _location = PrayerLocation.of(_prefs)..addListener(_reloadPlace);
+    _reloadPlace();
+    if (_location!.status != LocationStatus.ready) {
+      unawaited(_location!.refresh());
+    }
   }
 
   Future<void> _refreshCalendarProgressIfNeeded() async {
@@ -166,160 +178,37 @@ class HomeScreenState extends State<HomeScreen> {
     if (result.dailyReset) {
       _quranPagesPerPrayer = ((604 * rounds) / 30 / 5).ceil();
       _updateChecklistItems();
-      for (var item in _checklist) {
-        final storageKey = _checklistStorageKey(item.id, _quranPagesPerPrayer);
-        item.checked = _prefs.getBool('task_$storageKey') ?? false;
-      }
+      _readChecklist();
       await _loadDailyAyah();
     }
   }
 
   Future<void> _showLanguageSheet() async {
     final controller = AppLanguageScope.of(context);
-    final strings = AppStrings.of(context);
-
     final selected = await showModalBottomSheet<AppLanguage>(
       context: context,
       showDragHandle: true,
-      builder: (context) {
-        return SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
+      useSafeArea: true,
+      builder: (ctx) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          children: [
+            for (final language in AppLanguage.values)
               ListTile(
-                title: Text(strings.english()),
-                trailing: controller.language == AppLanguage.english
-                    ? const Icon(Icons.check_circle, color: Colors.green)
-                    : null,
-                onTap: () => Navigator.pop(context, AppLanguage.english),
-              ),
-              ListTile(
-                title: Text(strings.amharic()),
-                trailing: controller.language == AppLanguage.amharic
-                    ? const Icon(Icons.check_circle, color: Colors.green)
-                    : null,
-                onTap: () => Navigator.pop(context, AppLanguage.amharic),
-              ),
-            ],
-          ),
-        );
-      },
-    );
+                title: Text(language.label),
 
+                trailing: controller.language == language
+                    ? const Icon(Icons.check_circle)
+                    : null,
+                onTap: () => Navigator.pop(ctx, language),
+              ),
+          ],
+        ),
+      ),
+    );
     if (selected != null) {
       await controller.setLanguage(selected);
     }
-  }
-
-  Future<void> _loadLocalTimeZone() async {
-    try {
-      await FlutterTimezone.getLocalTimezone();
-    } catch (_) {
-      // Keep default label when timezone is unavailable.
-    }
-  }
-
-  Future<void> _loadLocation() async {
-    if (_isRequestingLocation) {
-      return;
-    }
-
-    if (mounted) {
-      setState(() => _isRequestingLocation = true);
-    }
-
-    try {
-      final serviceEnabled = await Geolocator.isLocationServiceEnabled();
-      if (!serviceEnabled) {
-        if (mounted) {
-          setState(() {
-            _isLocationServiceDisabled = true;
-            _isPermissionDeniedForever = false;
-            _locationStatus = _LocationStatus.serviceOff;
-          });
-        }
-        return;
-      }
-
-      LocationPermission permission = await Geolocator.checkPermission();
-      if (permission == LocationPermission.denied) {
-        permission = await Geolocator.requestPermission();
-      }
-      if (permission == LocationPermission.denied ||
-          permission == LocationPermission.deniedForever) {
-        if (mounted) {
-          setState(() {
-            _isLocationServiceDisabled = false;
-            _isPermissionDeniedForever =
-                permission == LocationPermission.deniedForever;
-            _locationStatus = _isPermissionDeniedForever
-                ? _LocationStatus.deniedForever
-                : _LocationStatus.denied;
-          });
-        }
-        return;
-      }
-
-      Position current = await Geolocator.getCurrentPosition(
-        locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.high,
-          timeLimit: Duration(seconds: 20),
-        ),
-      );
-
-      if (current.accuracy > 100) {
-        current = await Geolocator.getCurrentPosition(
-          locationSettings: const LocationSettings(
-            accuracy: LocationAccuracy.best,
-            timeLimit: Duration(seconds: 20),
-          ),
-        );
-      }
-
-      await _updateLocation(current);
-      if (mounted) {
-        setState(() {
-          _isLocationServiceDisabled = false;
-          _isPermissionDeniedForever = false;
-          _locationStatus = _LocationStatus.ready;
-        });
-      }
-    } catch (_) {
-      if (mounted) {
-        setState(() {
-          _locationStatus = _LocationStatus.unable;
-        });
-      }
-    } finally {
-      if (mounted) {
-        setState(() => _isRequestingLocation = false);
-      }
-    }
-  }
-
-  Future<void> _updateLocation(Position position) async {
-    final lat = position.latitude;
-    final lng = position.longitude;
-    _lat = lat;
-    _lng = lng;
-    final updatedAt = DateTime.now();
-    _lastLocationUpdatedAt = updatedAt;
-    _locationStatus = _LocationStatus.ready;
-    await _prefs.setDouble('user_lat', lat);
-    await _prefs.setDouble('user_lng', lng);
-    await _prefs.setInt(
-      _lastLocationUpdatedPrefKey,
-      updatedAt.millisecondsSinceEpoch,
-    );
-    if (mounted) {
-      setState(() {});
-    }
-  }
-
-  String _formatLocationUpdatedAt(DateTime value) {
-    final date = _formatDate(value);
-    final time = _formatTime(value);
-    return '$date $time';
   }
 
   Future<void> _loadDailyAyah() async {
@@ -356,20 +245,8 @@ class HomeScreenState extends State<HomeScreen> {
         ? QuranLanguage.amharic
         : QuranLanguage.english;
 
-    String verseText;
-    try {
-      verseText = Quran.getVerse(
-        surahNumber: surah,
-        verseNumber: ayah,
-        language: quranLanguage,
-      ).text;
-    } catch (_) {
-      verseText = Quran.getVerse(
-        surahNumber: surah,
-        verseNumber: ayah,
-        language: QuranLanguage.english,
-      ).text;
-    }
+    final verseText = bundledMeaning(quranLanguage, surah, ayah);
+    if (verseText == null) return null;
 
     final localized = AppStrings.forLanguage(language);
     return DailyText(
@@ -381,7 +258,7 @@ class HomeScreenState extends State<HomeScreen> {
 
   void _onRoundsGoalChanged() {
     if (!_prefsReady) {
-      _loadData();
+      loadSafely(_loadData);
       return;
     }
 
@@ -415,10 +292,7 @@ class HomeScreenState extends State<HomeScreen> {
     _lastRoundsGoal = rounds;
     _quranPagesPerPrayer = ((604 * rounds) / 30 / 5).ceil();
     _updateChecklistItems();
-    for (var item in _checklist) {
-      final storageKey = _checklistStorageKey(item.id, _quranPagesPerPrayer);
-      item.checked = _prefs.getBool('task_$storageKey') ?? false;
-    }
+    _readChecklist();
     setState(() {});
   }
 
@@ -435,29 +309,18 @@ class HomeScreenState extends State<HomeScreen> {
     ]);
   }
 
-  String _checklistStorageKey(String id, int pagesPerPrayer) {
-    final english = AppStrings.forLanguage(AppLanguage.english);
-    switch (id) {
-      case 'fajr':
-        return english.checklistFajr(pagesPerPrayer);
-      case 'dhuhr':
-        return english.checklistDhuhr(pagesPerPrayer);
-      case 'asr':
-        return english.checklistAsr(pagesPerPrayer);
-      case 'maghrib':
-        return english.checklistMaghrib(pagesPerPrayer);
-      case 'isha':
-        return english.checklistIsha(pagesPerPrayer);
-      case 'taraweeh':
-        return english.checklistTaraweeh();
-      case 'dhikr':
-        return english.checklistDhikr();
-      default:
-        return id;
+  void _readChecklist() {
+    final day = ProgressResetService.formatDate(DateTime.now());
+    for (final item in _checklist) {
+      item.checked = DailyChecklist.checked(_prefs, day, item.id);
     }
   }
 
-  String _checklistLabel(String id, AppStrings strings, int pagesPerPrayer) {
+  String _checklistLabel(String id, AppStrings strings, int legacyTarget) {
+    final index = const ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'].indexOf(id);
+    final pagesPerPrayer = index < 0
+        ? legacyTarget
+        : KhatmahStore(_prefs).plan.on(DateTime.now()).quotas[index];
     switch (id) {
       case 'fajr':
         return strings.checklistFajr(pagesPerPrayer);
@@ -482,216 +345,995 @@ class HomeScreenState extends State<HomeScreen> {
     return ProgressResetService.formatDate(date);
   }
 
-  String _formatTime(DateTime time) {
-    final hour24 = time.hour;
-    final hour12 = (hour24 % 12 == 0 ? 12 : hour24 % 12).toString().padLeft(
-      2,
-      '0',
-    );
-    final minute = time.minute.toString().padLeft(2, '0');
-    final period = hour24 >= 12 ? 'PM' : 'AM';
-    return '$hour12:$minute $period';
+  // --- 2. ADHAN OFFLINE CALCULATION ---
+  void _reloadChecklist() {
+    if (mounted && _prefsReady) setState(_readChecklist);
   }
 
-  // --- 2. ADHAN OFFLINE CALCULATION ---
-  PrayerTimes? _getPrayerTimes() {
-    if (_lat == null || _lng == null) {
-      return null;
-    }
-    final myCoordinates = Coordinates(_lat!, _lng!);
-    final params = CalculationMethod.muslim_world_league.getParameters();
-    params.madhab = Madhab.shafi;
-    return PrayerTimes.today(myCoordinates, params);
+  void _reloadPlace() {
+    if (!_prefsReady || !mounted) return;
+    final place = selectedPlace(_prefs);
+    setState(() {
+      _lat = place?.latitude;
+      _lng = place?.longitude;
+    });
+  }
+
+  PrayerTimes? _getPrayerTimes(DateTime now, String? city) {
+    if (_lat == null || _lng == null) return null;
+    return calculate(
+      Coordinates(_lat!, _lng!),
+      prayerClock(now, city),
+      _prefs.getBool('prayer.hanafi') ?? false,
+      method: prayerMethod(_prefs),
+    );
   }
 
   // --- 3. TIMING & NEXT PRAYER LOGIC ---
   Widget _buildTimingSection(ThemeData theme) {
     final strings = AppStrings.of(context);
-    final times = _getPrayerTimes();
+    final now = DateTime.now();
+    final city = _prefs.getString('prayer.city');
+    final times = _getPrayerTimes(now, city);
     if (times == null) {
-      return _buildLocationRequiredCard(theme);
+      return _buildLocationRequiredCard();
     }
 
-    final now = DateTime.now().toLocal();
-    final fajr = times.fajr.toLocal();
-    final dhuhr = times.dhuhr.toLocal();
-    final asr = times.asr.toLocal();
-    final maghrib = times.maghrib.toLocal();
-    final isha = times.isha.toLocal();
+    final next = upcoming(
+      times,
+      now,
+      Coordinates(_lat!, _lng!),
+      _prefs.getBool('prayer.hanafi') ?? false,
+      method: prayerMethod(_prefs),
+      city: city,
+    );
+    if (next == null) return _buildLocationRequiredCard();
+    final nextName = _localizePrayerName(next.key.name, strings);
+    final minutes = (next.value.difference(now).inMilliseconds / 60000).ceil();
+    final wall = prayerClock(next.value, city);
+    final today = prayerClock(now, city);
+    final tomorrow = dayKey(wall) != dayKey(today);
+    final daylight = Daylight.from(times, prayerMethod(_prefs));
+    String t(String en, String am) => words(context, en, am);
+    final countdown = [
+      if (minutes >= 60) t('${minutes ~/ 60}h', '${minutes ~/ 60} ሰዓት'),
+      if (minutes % 60 != 0) t('${minutes % 60}m', '${minutes % 60} ደቂቃ'),
+    ].join(' ');
+    void allTimes() => _openTab(2);
 
-    bool isFasting = now.isAfter(fajr) && now.isBefore(maghrib);
-    final nextPrayer = times.nextPrayer();
-    final nextTime = times.timeForPrayer(nextPrayer)?.toLocal();
-    final String nextName = _localizePrayerName(nextPrayer.name, strings);
-    final diff = nextTime?.difference(now) ?? const Duration(hours: 0);
-
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surface.withValues(alpha: 0.9),
-        borderRadius: BorderRadius.circular(24),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 10,
-          ),
-        ],
-      ),
-      child: Column(
-        children: [
-          Row(
-            children: [
-              Icon(
-                isFasting ? Icons.wb_sunny : Icons.nightlight_round,
-                color: isFasting ? Colors.orange : Colors.amber,
-                size: 40,
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "${diff.inHours}h ${diff.inMinutes % 60}m",
-                      style: theme.textTheme.headlineMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
+    final scale = MediaQuery.textScalerOf(context).scale(14);
+    final entries = schedule(times).entries.toList();
+    final colors = theme.colorScheme;
+    return LayoutBuilder(
+      builder: (context, box) {
+        final compact = box.maxWidth < 316 || scale > 17;
+        final cityName =
+            city ??
+            (_location?.status == LocationStatus.ready
+                ? t('Current location', 'ያሉበት ቦታ')
+                : t('Last GPS location', 'የመጨረሻ GPS ቦታ'));
+        final sky = SkyPanel(
+          compact: compact,
+          phase: skyPhase(now, times, daylight),
+          dayFraction: daylight?.fraction(now),
+          child: Padding(
+            padding: EdgeInsetsDirectional.only(end: compact ? 0 : 96),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Semantics(
+                  button: true,
+                  child: InkWell(
+                    onTap: _selectPrayerCity,
+                    borderRadius: BorderRadius.circular(12),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: 48),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(
+                            Icons.location_on_outlined,
+                            size: 18,
+                            color: Color(0xffffdc9b),
+                          ),
+                          const SizedBox(width: 5),
+                          Flexible(
+                            child: Text(
+                              cityName,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                          const Icon(
+                            Icons.expand_more_rounded,
+                            size: 20,
+                            color: Colors.white,
+                          ),
+                        ],
                       ),
                     ),
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  [
+                    t('Next prayer', 'ቀጣይ ሰላት'),
+                    if (tomorrow) t('Tomorrow', 'ነገ'),
+                  ].join(' · '),
+                  style: const TextStyle(
+                    fontSize: 14,
+                    color: Color(0xffdae9ff),
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  nextName,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 26,
+                    height: 1.15,
+                  ),
+                ),
+                Text(
+                  TimeOfDay.fromDateTime(wall).format(context),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 34,
+                    height: 1.18,
+                    color: Color(0xffffdc9b),
+                    letterSpacing: -.8,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 8,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
                     Text(
-                      strings.untilPrayer(nextName),
-                      style: theme.textTheme.bodyMedium,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                      t(
+                        interfaceText(context, "In {v0}", [countdown]),
+                        'በ$countdown',
+                      ),
+                      style: const TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                    FilledButton(
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size(48, 48),
+                        padding: const EdgeInsets.symmetric(horizontal: 14),
+                        backgroundColor: const Color(0xffffdc9b),
+                        foregroundColor: const Color(0xff102641),
+                      ),
+                      onPressed: allTimes,
+                      child: Text(t('All times', 'ሁሉም ሰዓቶች')),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
+        if (compact) return sky;
+        return Material(
+          color: colors.surfaceContainerLow,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(26),
+            side: BorderSide(color: colors.outlineVariant),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: Column(
+            children: [
+              sky,
+              InkWell(
+                onTap: allTimes,
+                child: Padding(
+                  padding: const EdgeInsets.all(7),
+                  child: Row(
+                    children: [
+                      for (final (index, entry) in entries.indexed)
+                        Expanded(
+                          child: Builder(
+                            builder: (context) {
+                              final selected =
+                                  entry.key == next.key && !tomorrow;
+                              final clock = TimeOfDay.fromDateTime(
+                                prayerClock(entry.value, city),
+                              ).format(context);
+                              final label = _localizePrayerName(
+                                entry.key.name,
+                                strings,
+                              );
+                              final ink = selected
+                                  ? colors.onPrimaryContainer
+                                  : colors.onSurface;
+                              return Semantics(
+                                selected: selected,
+                                label: '$label $clock',
+                                excludeSemantics: true,
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 8,
+                                    horizontal: 2,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: selected
+                                        ? colors.primaryContainer
+                                        : null,
+                                    borderRadius: BorderRadius.circular(16),
+                                  ),
+                                  child: Column(
+                                    children: [
+                                      Icon(
+                                        const [
+                                          Icons.wb_twilight,
+                                          Icons.wb_sunny_outlined,
+                                          Icons.wb_cloudy_outlined,
+                                          Icons.brightness_4_outlined,
+                                          Icons.dark_mode_outlined,
+                                        ][index],
+                                        size: 19,
+                                        color: selected
+                                            ? ink
+                                            : colors.secondary,
+                                      ),
+                                      const SizedBox(height: 3),
+                                      FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        child: Text(
+                                          label,
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w500,
+                                            color: selected
+                                                ? ink
+                                                : colors.onSurfaceVariant,
+                                          ),
+                                        ),
+                                      ),
+                                      FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        child: Text(
+                                          clock,
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w700,
+                                            color: ink,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Future<bool> _selectPrayerCity() => choosePrayerLocation(context, _prefs);
+
+  Future<void> _openPrayerTool({required bool qibla}) async {
+    if (!qibla && selectedPlace(_prefs) == null && !await _selectPrayerCity()) {
+      return;
+    }
+    if (!mounted) return;
+    final place = selectedPlace(_prefs);
+    if (!qibla && place == null) return;
+    final city = _prefs.getString('prayer.city');
+    await Navigator.push<void>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => qibla
+            ? QiblaScreen(
+                place: place,
+                city: places.containsKey(city) ? city : null,
+              )
+            : PrayerAlerts(_prefs),
+      ),
+    );
+    if (mounted && !qibla) setState(() {});
+  }
+
+  Future<void> _openTab(int tab) async {
+    if (widget.openTab != null) {
+      widget.openTab!(tab);
+    } else if (tab == 2) {
+      await Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => const PrayerScreen()),
+      );
+    } else {
+      await Navigator.pushNamed(context, tab == 3 ? '/azkar' : '/quran');
+    }
+  }
+
+  Future<void> _openReader(ReaderTool tool) async {
+    if (widget.openReader != null) {
+      widget.openReader!(tool);
+    } else {
+      await Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => QuranScreen(tool: tool)),
+      );
+    }
+  }
+
+  Future<void> _openLibrary() async {
+    final collections = readingCollections(context);
+    final features = _prefsReady ? _tools() : const <AppTool>[];
+    final tool = await Navigator.push<AppTool>(
+      context,
+      MaterialPageRoute(
+        builder: (_) =>
+            LibrarySearch(collections: collections, tools: features),
+      ),
+    );
+    if (mounted && tool != null) await tool.open();
+  }
+
+  List<AppTool> _tools() {
+    final strings = AppStrings.of(context);
+    String t(String en, String am) => words(context, en, am);
+    Future<void> push(WidgetBuilder build) =>
+        Navigator.push(context, MaterialPageRoute(builder: build));
+    return [
+      AppTool(
+        'prayer',
+        ToolGroup.worship,
+        Icons.mosque_outlined,
+        t('Prayer times', 'የሰላት ሰዓት'),
+        () => _openTab(2),
+        keywords: 'salah salat namaz schedule',
+      ),
+      AppTool(
+        'qibla',
+        ToolGroup.worship,
+        Icons.explore_outlined,
+        t('Qibla', 'ቂብላ'),
+        () => _openPrayerTool(qibla: true),
+        keywords: 'compass direction prayer mat saved rooms',
+      ),
+      AppTool(
+        'alerts',
+        ToolGroup.worship,
+        Icons.notifications_active_outlined,
+        t('Azan alerts', 'የአዛን ማሳወቂያዎች'),
+        () => _openPrayerTool(qibla: false),
+        keywords: 'adhan prayer alarms',
+      ),
+      AppTool(
+        'azkar',
+        ToolGroup.worship,
+        Icons.wb_twilight_outlined,
+        t('Daily Azkar', 'ዕለታዊ አዝካር'),
+        () => _openTab(3),
+        keywords: 'adhkar dua morning evening',
+      ),
+      AppTool(
+        'dhikr',
+        ToolGroup.worship,
+        Icons.fingerprint_rounded,
+        t('Tasbih', 'ተስቢሕ'),
+        () => Navigator.pushNamed(context, '/dhikr'),
+        keywords: 'counter beads tasbeeh sets',
+      ),
+      AppTool(
+        'personal',
+        ToolGroup.worship,
+        Icons.checklist_rounded,
+        t('Personal routines', 'የግል ተግባራት'),
+        () => push((_) => const AzkarScreen()),
+        keywords: 'azkar adhkar',
+      ),
+      AppTool(
+        'city',
+        ToolGroup.worship,
+        Icons.location_on_outlined,
+        t('Choose a city', 'ከተማ ይምረጡ'),
+        () async {
+          await _selectPrayerCity();
+        },
+        keywords: 'location prayer',
+      ),
+      AppTool(
+        'quran',
+        ToolGroup.quran,
+        Icons.menu_book_rounded,
+        t('Continue Quran', 'ቁርአን ማንበብ ይቀጥሉ'),
+        () => _openTab(1),
+        keywords: 'read mushaf',
+      ),
+      AppTool(
+        'listen',
+        ToolGroup.quran,
+        Icons.headphones_rounded,
+        t('Listen', 'ያዳምጡ'),
+        () => _openReader(ReaderTool.listen),
+        keywords: 'audio player recitation quran',
+      ),
+      AppTool(
+        'lookup',
+        ToolGroup.quran,
+        Icons.manage_search_rounded,
+        strings.goToPage(),
+        () => _openReader(ReaderTool.lookup),
+        keywords: 'surah juz hizb verse ayah',
+      ),
+      AppTool(
+        'map',
+        ToolGroup.quran,
+        Icons.map_outlined,
+        t('Reading map', 'የንባብ ካርታ'),
+        () => _openReader(ReaderTool.map),
+        keywords: 'pages progress',
+      ),
+      AppTool(
+        'bookmark',
+        ToolGroup.quran,
+        Icons.bookmark_border_rounded,
+        strings.goToBookmark(),
+        () => _openReader(ReaderTool.bookmark),
+      ),
+      AppTool(
+        'ayah',
+        ToolGroup.quran,
+        Icons.touch_app_outlined,
+        t('Ayah actions', 'የአንቀጽ ተግባራት'),
+        () => _openReader(ReaderTool.ayah),
+        keywords: 'verse tafsir meaning notes highlight',
+      ),
+      AppTool(
+        'translation',
+        ToolGroup.quran,
+        Icons.translate,
+        strings.translationLanguage(),
+        () => _openReader(ReaderTool.translation),
+      ),
+      AppTool(
+        'library',
+        ToolGroup.learn,
+        Icons.search_rounded,
+        t('Library search', 'የቤተ መጻሕፍት ፍለጋ'),
+        _openLibrary,
+        keywords: 'tafsir books',
+      ),
+      AppTool(
+        'verses',
+        ToolGroup.learn,
+        Icons.school_outlined,
+        t('Search and study', 'ፍለጋ እና ጥናት'),
+        () => _openReader(ReaderTool.study),
+        keywords: 'quran saved practice review memory notes',
+      ),
+      AppTool(
+        'options',
+        ToolGroup.quran,
+        Icons.text_fields_rounded,
+        t('Reader settings', 'የንባብ ቅንብሮች'),
+        () => _openReader(ReaderTool.options),
+        keywords: 'text layout',
+      ),
+      AppTool(
+        'journey',
+        ToolGroup.quran,
+        Icons.insights_outlined,
+        t('Reading journey', 'የንባብ ጉዞ'),
+        () => push((_) => JourneyScreen(KhatmahStore(_prefs))),
+        keywords: 'statistics history streak',
+      ),
+      if (KhatmahStore(_prefs).plan.remaining > 0)
+        AppTool(
+          'pace',
+          ToolGroup.quran,
+          Icons.speed_rounded,
+          t('Adjust pace', 'ፍጥነት አስተካክል'),
+          () => push((_) => RecoveryScreen(KhatmahStore(_prefs))),
+        ),
+      AppTool(
+        'routineReading',
+        ToolGroup.quran,
+        Icons.schedule,
+        t('Reading routine', 'የንባብ ልማድ'),
+        () => push((_) => ScheduleSettings(KhatmahStore(_prefs))),
+      ),
+      AppTool(
+        'printLog',
+        ToolGroup.quran,
+        Icons.edit_note_outlined,
+        t('Print log', 'የንባብ መዝገብ'),
+        () => push((_) => SessionLog(KhatmahStore(_prefs))),
+      ),
+      AppTool(
+        'revision',
+        ToolGroup.quran,
+        Icons.repeat_rounded,
+        t('Revision', 'ክለሳ'),
+        () => push((_) => SessionLog(KhatmahStore(_prefs), revision: true)),
+      ),
+      AppTool(
+        'planAlerts',
+        ToolGroup.quran,
+        Icons.alarm_outlined,
+        t('Reading reminders', 'የንባብ ማሳሰቢያዎች'),
+        () => push((_) => AlertOptions(KhatmahStore(_prefs))),
+      ),
+      AppTool(
+        'tasks',
+        ToolGroup.daily,
+        Icons.task_alt_outlined,
+        strings.dailyChecklist(),
+        () => showModalBottomSheet<void>(
+          context: context,
+          useSafeArea: true,
+          isScrollControlled: true,
+          showDragHandle: true,
+          builder: (_) => SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              child: StatefulBuilder(
+                builder: (_, refresh) => _tasks(strings, refresh: refresh),
+              ),
+            ),
+          ),
+        ),
+      ),
+      ...moreTools(context, _prefs),
+      AppTool(
+        'language',
+        ToolGroup.settings,
+        Icons.language,
+        strings.languageLabel(),
+        _showLanguageSheet,
+      ),
+      AppTool(
+        'customize',
+        ToolGroup.settings,
+        Icons.dashboard_customize_outlined,
+        t('Customize Home', 'መነሻን ያስተካክሉ'),
+        _sections,
+      ),
+      AppTool(
+        'recitations',
+        ToolGroup.settings,
+        Icons.cloud_download_outlined,
+        t('Recitation downloads', 'የንባብ ድምፅ ማውረጃ'),
+        () => push((_) => const RecitationDownloadsScreen()),
+        keywords: 'audio offline',
+      ),
+      AppTool(
+        'commentary',
+        ToolGroup.settings,
+        Icons.library_books_outlined,
+        t('Tafsir downloads', 'የተፍሲር ማውረጃ'),
+        () => push((_) => const StudyDownloads()),
+        keywords: 'study commentary offline',
+      ),
+    ];
+  }
+
+  Future<void> _allFeatures(List<AppTool> tools) async {
+    final tool = await Navigator.push<AppTool>(
+      context,
+      MaterialPageRoute(builder: (_) => FeatureDirectory(tools: tools)),
+    );
+    if (tool != null && mounted) await tool.open();
+  }
+
+  Widget _cityPrompt(String detail) {
+    final checking = _location?.status == LocationStatus.checking;
+    return LayoutBuilder(
+      builder: (context, box) {
+        final compact =
+            box.maxWidth < 316 ||
+            MediaQuery.textScalerOf(context).scale(14) > 17;
+        return SkyPanel(
+          phase: SkyPhase.night,
+          compact: compact,
+          child: Padding(
+            padding: EdgeInsetsDirectional.only(
+              top: 10,
+              end: compact ? 0 : 104,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  words(context, 'Prayer times', 'የሰላት ሰዓት'),
+                  style: const TextStyle(
+                    color: Color(0xffd6e7ff),
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  words(context, 'Set your location', 'ቦታዎን ይምረጡ'),
+                  style: const TextStyle(
+                    fontSize: 25,
+                    height: 1.2,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  detail,
+                  style: const TextStyle(fontSize: 14, height: 1.35),
+                ),
+                const SizedBox(height: 16),
+                FilledButton.icon(
+                  icon: const Icon(Icons.my_location, size: 19),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: const Color(0xffffdc9b),
+                    foregroundColor: const Color(0xff102641),
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                  ),
+                  onPressed: checking
+                      ? null
+                      : () => usePrayerDevice(context, _prefs),
+                  label: Text(
+                    checking
+                        ? AppStrings.of(context).t('checking')
+                        : words(context, 'Use my location', 'ያለሁበትን ቦታ ተጠቀም'),
+                  ),
+                ),
+                TextButton.icon(
+                  style: TextButton.styleFrom(foregroundColor: Colors.white),
+                  icon: const Icon(Icons.location_city_outlined, size: 18),
+                  onPressed: _selectPrayerCity,
+                  label: Text(words(context, 'Select city', 'ከተማ ይምረጡ')),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _azkarProgress() {
+    final now = DateTime.now();
+    final day = dayKey(now);
+    String t(String a, String b) => words(context, a, b);
+    String status(int i) {
+      final key = 'azkar.$day.$i';
+      final count = _prefs.getInt('$key.count') ?? 0;
+      final goal =
+          _prefs.getInt('$key.target') ?? _prefs.getInt('azkar.goal.$i') ?? 1;
+      if (count >= goal || DailyChecklist.sessionDone(_prefs, day, i)) {
+        return t('Completed', 'ተጠናቋል');
+      }
+      return count == 0
+          ? t('Start', 'ጀምር')
+          : t(
+              interfaceText(context, "Continue {v0}/{v1}", [count, goal]),
+              'ቀጥል $count/$goal',
+            );
+    }
+
+    return ListTile(
+      leading: CircleAvatar(
+        backgroundColor: Theme.of(
+          context,
+        ).colorScheme.secondary.withValues(alpha: .12),
+        foregroundColor: Theme.of(context).colorScheme.secondary,
+        child: Icon(
+          now.hour < 15 ? Icons.wb_sunny_outlined : Icons.nights_stay_outlined,
+        ),
+      ),
+      title: Text(
+        t('Daily Azkar', 'የዕለት አዝካር'),
+        style: Theme.of(context).textTheme.titleMedium,
+      ),
+      subtitle: Text(
+        "${t('Morning', 'ጠዋት')} · ${status(0)}   ${t('Evening', 'ማታ')} · ${status(1)}",
+      ),
+      trailing: const Icon(Icons.chevron_right_rounded),
+      onTap: () => _openTab(3),
+    );
+  }
+
+  bool _openingReport = false;
+
+  Future<void> _continueHadith() async {
+    if (_openingReport) return;
+    setState(() => _openingReport = true);
+    try {
+      await resumeHadith(context, _prefs);
+    } finally {
+      if (mounted) setState(() => _openingReport = false);
+    }
+  }
+
+  List<Widget> _continueReading() {
+    String t(String en, String am) => words(context, en, am);
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final id = lastHadith(_prefs);
+    final chapter = _prefs.get('seerah.last');
+    final complete = (_prefs.getStringList('seerah.read') ?? const <String>[])
+        .toSet()
+        .where(
+          (s) =>
+              int.tryParse(s) != null &&
+              int.parse(s) >= 0 &&
+              int.parse(s) < studies.length,
+        )
+        .length;
+    return [
+      if (id != null)
+        ListTile(
+          leading: CircleAvatar(
+            backgroundColor: colors.secondary.withValues(alpha: .12),
+            foregroundColor: colors.secondary,
+            child: const Icon(Icons.library_books_outlined),
+          ),
+          title: Text(
+            t('Continue Hadith', 'ሐዲስ ማንበብ ይቀጥሉ'),
+            style: theme.textTheme.titleMedium,
+          ),
+          subtitle: Text(hadithName(id)),
+          trailing: _openingReport
+              ? const SizedBox.square(
+                  dimension: 22,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : const Icon(Icons.chevron_right_rounded),
+          onTap: _openingReport ? null : _continueHadith,
+        ),
+      if (chapter is int && chapter >= 0 && chapter < studies.length)
+        ListTile(
+          leading: CircleAvatar(
+            backgroundColor: colors.primaryContainer,
+            foregroundColor: colors.onPrimaryContainer,
+            child: const Icon(Icons.history_edu),
+          ),
+          title: Text(
+            t('Continue Seerah', 'ሲራ ማንበብ ይቀጥሉ'),
+            style: theme.textTheme.titleMedium,
+          ),
+          subtitle: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                t(
+                  interfaceText(context, "Chapter {v0} · {v1} of {v2} read", [
+                    chapter + 1,
+                    complete,
+                    studies.length,
+                  ]),
+                  'ምዕራፍ ${chapter + 1} · ከ${studies.length} የተነበቡ $complete',
+                ),
+              ),
+              const SizedBox(height: 6),
+              LinearProgressIndicator(
+                value: complete / studies.length,
+                minHeight: 5,
+                borderRadius: BorderRadius.circular(6),
+                semanticsLabel: t('Chapters read', 'የተነበቡ ምዕራፎች'),
+              ),
+            ],
+          ),
+          trailing: const Icon(Icons.chevron_right_rounded),
+          onTap: () => Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const Seerah(resume: true)),
+          ),
+        ),
+    ];
+  }
+
+  Future<void> _sections() async {
+    String t(String a, String b) => words(context, a, b);
+    final choices = {
+      'resume': t('Continue Quran', 'ቁርአን ማንበብ ይቀጥሉ'),
+      'azkar': t('Daily Azkar', 'ዕለታዊ አዝካር'),
+      'lesson': t('Daily lesson', 'ዕለታዊ ትምህርት'),
+      'collections': t('Seerah and Hadith', 'ሲራ እና ሐዲስ'),
+      'tasks': AppStrings.of(context).dailyChecklist(),
+    };
+    final selected =
+        (_prefs.getStringList('home.sections') ?? choices.keys.toList())
+            .toSet();
+    var guidance = _prefs.getBool('home.guidance') ?? false;
+    var feedback = _prefs.getBool('reading.feedback') ?? false;
+    var reading = _prefs.getBool('home.libraryResume') ?? true;
+    final result = await showModalBottomSheet<List<String>>(
+      context: context,
+      showDragHandle: true,
+      useSafeArea: true,
+      isScrollControlled: true,
+      builder: (sheet) => StatefulBuilder(
+        builder: (_, update) => SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Flexible(
+                child: ListView(
+                  shrinkWrap: true,
+                  padding: const EdgeInsets.fromLTRB(18, 0, 18, 8),
+                  children: [
+                    Text(
+                      t('Customize Home', 'መነሻን ያስተካክሉ'),
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                    for (final item in choices.entries)
+                      CheckboxListTile(
+                        value: selected.contains(item.key),
+                        title: Text(item.value),
+                        onChanged: (v) => update(() {
+                          if (v == true) {
+                            selected.add(item.key);
+                          } else {
+                            selected.remove(item.key);
+                          }
+                        }),
+                      ),
+                    const Divider(),
+                    SwitchListTile(
+                      title: Text(t('Resume library reading', 'ንባብ ይቀጥሉ')),
+                      subtitle: Text(
+                        t(
+                          'Show your last Hadith and Seerah chapter on Home.',
+                          'የመጨረሻውን ሐዲስና የሲራ ምዕራፍ በመነሻ ገጽ ላይ አሳይ።',
+                        ),
+                      ),
+                      value: reading,
+                      onChanged: (v) => update(() => reading = v),
+                    ),
+                    SwitchListTile(
+                      title: Text(
+                        t('Time-based Home suggestions', 'ጊዜን የተከተሉ ጥቆማዎች'),
+                      ),
+                      subtitle: Text(
+                        t(
+                          'Use your prayer times, Friday and Ramadan settings. Hidden in Simple Home.',
+                          'የሰላት ሰዓት፣ የዓርብና የረመዳን ቅንብሮችን ይጠቀማል።',
+                        ),
+                      ),
+                      value: guidance,
+                      onChanged: (v) => update(() => guidance = v),
+                    ),
+                    SwitchListTile(
+                      title: Text(t('Reading feedback', 'የንባብ ንዝረት')),
+                      subtitle: Text(
+                        t(
+                          'A gentle vibration for bookmarks and completed items.',
+                          'ዕልባት ሲጨመር ወይም ሲጠናቀቅ ቀላል ንዝረት።',
+                        ),
+                      ),
+                      value: feedback,
+                      onChanged: (v) => update(() => feedback = v),
                     ),
                   ],
                 ),
               ),
-              const Spacer(),
-              if (isFasting)
-                Chip(
-                  label: Text(
-                    strings.fasting(),
-                    style: const TextStyle(
-                      fontSize: 10,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(18, 8, 18, 16),
+                child: FilledButton(
+                  onPressed: () => Navigator.pop(sheet, selected.toList()),
+                  child: Text(t('Save', 'አስቀምጥ')),
                 ),
+              ),
             ],
           ),
-          const Divider(height: 30),
-          _buildPrayerTimeline(
-            fajr: fajr,
-            dhuhr: dhuhr,
-            asr: asr,
-            maghrib: maghrib,
-            isha: isha,
-            now: now,
-          ),
-        ],
+        ),
       ),
     );
-  }
-
-  Widget _buildLocationRequiredCard(ThemeData theme) {
-    final strings = AppStrings.of(context);
-    final showOpenSettings = _isPermissionDeniedForever;
-    final showOpenLocation = _isLocationServiceDisabled;
-    final statusMessage = _locationStatusMessage(strings);
-
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surface.withValues(alpha: 0.9),
-        borderRadius: BorderRadius.circular(24),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 10,
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              const Icon(Icons.my_location, size: 28),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  strings.locationRequiredTitle(),
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Text(statusMessage, style: theme.textTheme.bodyMedium),
-          if (_lastLocationUpdatedAt != null) ...[
-            const SizedBox(height: 8),
-            Text(
-              strings.lastLocationUpdated(
-                _formatLocationUpdatedAt(_lastLocationUpdatedAt!),
-              ),
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: Colors.black54,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ],
-          const SizedBox(height: 14),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              FilledButton.icon(
-                onPressed: _isRequestingLocation ? null : _loadLocation,
-                icon: const Icon(Icons.refresh),
-                label: Text(
-                  _isRequestingLocation
-                      ? strings.t('checking')
-                      : strings.retry(),
-                ),
-              ),
-              if (showOpenLocation)
-                OutlinedButton.icon(
-                  onPressed: Geolocator.openLocationSettings,
-                  icon: const Icon(Icons.location_searching),
-                  label: Text(strings.locationSettings()),
-                ),
-              if (showOpenSettings)
-                OutlinedButton.icon(
-                  onPressed: Geolocator.openAppSettings,
-                  icon: const Icon(Icons.settings),
-                  label: Text(strings.appSettings()),
-                ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  String _locationStatusMessage(AppStrings strings) {
-    switch (_locationStatus) {
-      case _LocationStatus.serviceOff:
-        return strings.locationServiceOffMessage();
-      case _LocationStatus.denied:
-        return strings.locationDeniedMessage();
-      case _LocationStatus.deniedForever:
-        return strings.locationDeniedForeverMessage();
-      case _LocationStatus.unable:
-        return strings.locationUnableMessage();
-      case _LocationStatus.ready:
-      case _LocationStatus.required:
-        return strings.locationRequiredMessage();
+    if (result != null && mounted) {
+      await Future.wait([
+        _prefs.setStringList('home.sections', result),
+        _prefs.setBool('home.guidance', guidance),
+        _prefs.setBool('home.libraryResume', reading),
+        _prefs.setBool('reading.feedback', feedback),
+      ]);
+      if (mounted) setState(() {});
     }
   }
+
+  Widget _lesson() => ListTile(
+    leading: CircleAvatar(
+      backgroundColor: Theme.of(context).colorScheme.tertiaryContainer,
+      child: Icon(
+        Icons.auto_stories_outlined,
+        color: Theme.of(context).colorScheme.onTertiaryContainer,
+      ),
+    ),
+    title: Text(
+      words(context, 'Daily lesson', 'ዕለታዊ ትምህርት'),
+      style: Theme.of(context).textTheme.titleMedium,
+    ),
+    subtitle: Text(
+      words(
+        context,
+        'A word, a verse and a practice session',
+        'ቃል፣ አንቀጽ እና ልምምድ',
+      ),
+    ),
+    trailing: const Icon(Icons.chevron_right_rounded),
+    onTap: () => Navigator.pushNamed(context, '/lesson'),
+  );
+
+  Widget _planCard() => HomeJourney(_prefs);
+
+  Widget _resume() {
+    final strings = AppStrings.of(context);
+    final page = _prefsReady
+        ? (_prefs.getInt('quran_current_page') ?? 1).clamp(1, 604)
+        : 1;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Card(
+      margin: const EdgeInsets.only(top: 12),
+      clipBehavior: Clip.antiAlias,
+      child: Semantics(
+        button: true,
+        child: InkWell(
+          onTap: () => _openTab(1),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            child: Row(
+              children: [
+                Icon(Icons.menu_book_rounded, color: scheme.primary),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 10,
+                    children: [
+                      Text(
+                        words(context, 'Continue Quran', 'ቁርአን ማንበብ ይቀጥሉ'),
+                        style: theme.textTheme.titleMedium,
+                      ),
+                      Text(
+                        strings.pageLabel(page),
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          color: scheme.primary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Icon(
+                  Icons.arrow_forward_rounded,
+                  color: scheme.primary,
+                  size: 20,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildLocationRequiredCard() => _cityPrompt(
+    _lat != null && _lng != null
+        ? words(
+            context,
+            'Check your city and phone time zone.',
+            'ከተማዎን እና ሰዓቱን ያረጋግጡ።',
+          )
+        : words(
+            context,
+            'Use your location or choose a city for prayer times.',
+            'የሰላት ሰዓትን ለማየት ያሉበትን ቦታ ይጠቀሙ ወይም ከተማ ይምረጡ።',
+          ),
+  );
 
   String _localizePrayerName(String name, AppStrings strings) {
     switch (name.toLowerCase()) {
@@ -710,50 +1352,261 @@ class HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  Widget _buildPrayerTimeline({
-    required DateTime fajr,
-    required DateTime dhuhr,
-    required DateTime asr,
-    required DateTime maghrib,
-    required DateTime isha,
-    required DateTime now,
-  }) {
+  Widget _header(String date, List<AppTool> tools) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
     final strings = AppStrings.of(context);
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    final brand = Row(
       children: [
-        _miniPrayerItem(strings.t('prayer_fajr'), fajr, now),
-        _miniPrayerItem(strings.t('prayer_dhuhr'), dhuhr, now),
-        _miniPrayerItem(strings.t('prayer_asr'), asr, now),
-        _miniPrayerItem(strings.t('prayer_maghrib'), maghrib, now),
-        _miniPrayerItem(strings.t('prayer_isha'), isha, now),
+        Container(
+          height: 36,
+          width: 36,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(13),
+            color: colors.primary,
+          ),
+          child: Icon(Icons.mosque_rounded, size: 23, color: colors.onPrimary),
+        ),
+        const SizedBox(width: 9),
+        Flexible(
+          child: Text(
+            strings.appTitle(),
+            style: theme.textTheme.titleLarge?.copyWith(
+              fontSize: 23,
+              fontWeight: FontWeight.w900,
+              letterSpacing: -.8,
+            ),
+          ),
+        ),
+      ],
+    );
+    final search = IconButton(
+      tooltip: words(context, 'Library search', 'የቤተ መጻሕፍት ፍለጋ'),
+      icon: const Icon(Icons.search_rounded, size: 26),
+      onPressed: _openLibrary,
+    );
+    final allLabel = words(context, 'All features', 'ሁሉም ባህሪያት');
+    final all = FilledButton.icon(
+      onPressed: _prefsReady ? () => _allFeatures(tools) : null,
+      icon: const Icon(Icons.grid_view_rounded, size: 19),
+      label: Text(allLabel),
+      style: FilledButton.styleFrom(
+        minimumSize: const Size(48, 48),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+        shape: const StadiumBorder(),
+      ),
+    );
+    return LayoutBuilder(
+      builder: (context, box) {
+        final labelWidth = TextPainter(
+          text: TextSpan(text: allLabel, style: theme.textTheme.labelLarge),
+          textDirection: Directionality.of(context),
+          textScaler: MediaQuery.textScalerOf(context),
+        )..layout();
+        final narrow =
+            box.maxWidth < labelWidth.width + 265 ||
+            box.maxWidth <
+                330 * MediaQuery.textScalerOf(context).scale(14) / 14;
+        labelWidth.dispose();
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                if (ModalRoute.of(context)?.canPop == true) const BackButton(),
+                Expanded(child: brand),
+                search,
+                if (!narrow) ...[const SizedBox(width: 4), all],
+              ],
+            ),
+            if (narrow) ...[const SizedBox(height: 8), all],
+            Row(
+              children: [
+                Expanded(
+                  child: Semantics(
+                    button: true,
+                    child: InkWell(
+                      onTap: () async {
+                        await Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const CalendarScreen(),
+                          ),
+                        );
+                        if (mounted) setState(() {});
+                      },
+                      borderRadius: BorderRadius.circular(12),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(minHeight: 48),
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.calendar_today_outlined,
+                              size: 16,
+                              color: colors.onSurfaceVariant,
+                            ),
+                            const SizedBox(width: 7),
+                            Flexible(
+                              child: Text(
+                                date,
+                                style: theme.textTheme.bodyMedium?.copyWith(
+                                  fontWeight: FontWeight.w500,
+                                  color: colors.onSurfaceVariant,
+                                  fontSize: 14,
+                                ),
+                              ),
+                            ),
+                            Icon(
+                              Icons.chevron_right,
+                              color: colors.onSurfaceVariant,
+                              size: 18,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.language_rounded, size: 21),
+                  tooltip: strings.languageLabel(),
+                  onPressed: _showLanguageSheet,
+                ),
+                IconButton(
+                  icon: const Icon(Icons.info_outline_rounded, size: 21),
+                  tooltip: words(context, 'Sources and review', 'ምንጮች እና ግምገማ'),
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const SourceStatus()),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _today(List<Widget> rows) {
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                words(context, 'Today', 'ዛሬ'),
+                style: theme.textTheme.titleMedium,
+              ),
+            ),
+            Flexible(
+              flex: 2,
+              child: Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: TextButton.icon(
+                  onPressed: _sections,
+                  style: TextButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                  ),
+                  icon: const Icon(Icons.tune_rounded, size: 18),
+                  label: Text(words(context, 'Customize Home', 'መነሻን ያስተካክሉ')),
+                ),
+              ),
+            ),
+          ],
+        ),
+        if (rows.isNotEmpty)
+          Card(
+            clipBehavior: Clip.antiAlias,
+            margin: EdgeInsets.zero,
+            child: Column(
+              children: [
+                for (final (i, row) in rows.indexed) ...[
+                  if (i != 0)
+                    Divider(
+                      height: 1,
+                      indent: 16,
+                      endIndent: 16,
+                      color: theme.colorScheme.outlineVariant,
+                    ),
+                  row,
+                ],
+              ],
+            ),
+          ),
       ],
     );
   }
 
-  Widget _miniPrayerItem(String name, DateTime time, DateTime now) {
-    bool isPassed = now.isAfter(time);
-    return Column(
-      children: [
-        Text(
-          name,
-          style: TextStyle(
-            fontSize: 9,
-            color: isPassed ? Colors.grey : Colors.black54,
+  Widget _tasks(AppStrings strings, {StateSetter? refresh}) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final done = _checklist.where((item) => item.checked).length;
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 18, 16, 10),
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        strings.dailyChecklist(),
+                        style: theme.textTheme.titleMedium,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      '$done / ${_checklist.length}',
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        color: colors.primary,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                LinearProgressIndicator(
+                  value: done / _checklist.length,
+                  semanticsLabel: strings.dailyChecklist(),
+                  minHeight: 6,
+                  borderRadius: BorderRadius.circular(6),
+                ),
+              ],
+            ),
           ),
-        ),
-        const SizedBox(height: 4),
-        Icon(
-          isPassed ? Icons.check_circle : Icons.radio_button_unchecked,
-          size: 14,
-          color: isPassed ? Colors.green : Colors.grey,
-        ),
-        const SizedBox(height: 4),
-        Text(
-          _formatTime(time),
-          style: const TextStyle(fontSize: 9, fontWeight: FontWeight.bold),
-        ),
-      ],
+          for (final item in _checklist)
+            CheckboxListTile(
+              controlAffinity: ListTileControlAffinity.leading,
+              value: item.checked,
+              title: Text(
+                _checklistLabel(item.id, strings, _quranPagesPerPrayer),
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: item.checked
+                      ? colors.onSurfaceVariant
+                      : colors.onSurface,
+                  decoration: item.checked ? TextDecoration.lineThrough : null,
+                ),
+              ),
+              onChanged: (val) {
+                setState(() => item.checked = val ?? false);
+                refresh?.call(() {});
+                if (val == true) readingFeedback(_prefs);
+                DailyChecklist.write(
+                  _prefs,
+                  ProgressResetService.formatDate(DateTime.now()),
+                  item.id,
+                  item.checked,
+                  _quranPagesPerPrayer,
+                );
+              },
+            ),
+        ],
+      ),
     );
   }
 
@@ -761,14 +1614,15 @@ class HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final strings = AppStrings.of(context);
-    final hijri = HijriCalendar.fromDate(DateTime.now());
-    final hijriDay = hijri.hDay;
-    final hijriMonth = hijri.hMonth;
-    final hijriYear = hijri.hYear;
-    final isRamadan = hijriMonth == 9;
-    final isLastTen = isRamadan && hijriDay >= 21;
-    final monthName = _hijriMonthNames[(hijriMonth - 1).clamp(0, 11)];
-    final inspirationIndex = hijriDay;
+    bool shown(String id) =>
+        _prefsReady &&
+        (_prefs.getStringList('home.sections')?.contains(id) ?? true);
+    final today = DateTime.now();
+    final shift = hijriShift(_prefsReady ? _prefs : null);
+    final calendar = CalendarText(strings.language, shift);
+    final hijri = hijriOn(today, shift);
+    final isRamadan = hijri.hMonth == 9;
+    final inspirationIndex = hijri.hDay;
     final dailyAyah = _dailyAyahForLanguage(strings.language);
     final duaItems = duasForLanguage(strings.language);
     final hadithItems = hadithForLanguage(strings.language);
@@ -776,7 +1630,11 @@ class HomeScreenState extends State<HomeScreen> {
       dailyAyah == null
           ? DailyText(
               title: strings.t('ayah_of_day'),
-              text: strings.t('ayah_loading'),
+              text: strings.t(
+                _dailyAyahSurah == null
+                    ? 'ayah_loading'
+                    : 'meaning_unavailable',
+              ),
               source: '',
             )
           : DailyText(
@@ -788,179 +1646,193 @@ class HomeScreenState extends State<HomeScreen> {
       hadithItems[inspirationIndex % hadithItems.length],
     ];
 
-    _scheduleRoundsSyncIfNeeded();
+    // Re-read the visible positions when a reader above Home closes.
+    if (ModalRoute.isCurrentOf(context) != false) _scheduleRoundsSyncIfNeeded();
 
     if (_prefsReady) {
-      for (var item in _checklist) {
-        final storageKey = _checklistStorageKey(item.id, _quranPagesPerPrayer);
-        item.checked = _prefs.getBool('task_$storageKey') ?? false;
-      }
+      _readChecklist();
     }
 
-    return Scaffold(
-      body: Stack(
-        children: [
-          _buildHomeBackground(theme),
-          SafeArea(
-            child: CustomScrollView(
-              slivers: [
-                SliverAppBar(
-                  backgroundColor: Colors.transparent,
-                  elevation: 0,
-                  title: Text(
-                    strings.appTitle(),
-                    style: TextStyle(fontWeight: FontWeight.w900, fontSize: 22),
-                  ),
-                  centerTitle: false,
-                  actions: [
-                    IconButton(
-                      icon: const Icon(Icons.language),
-                      tooltip: strings.languageLabel(),
-                      onPressed: _showLanguageSheet,
-                    ),
-                  ],
-                ),
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              isRamadan
-                                  ? strings.ramadanDay(hijriDay)
-                                  : strings.hijriDate(
-                                      monthName,
-                                      hijriDay,
-                                      hijriYear,
+    final tools = _prefsReady ? _tools() : <AppTool>[];
+    final date =
+        '${calendar.short.format(today)}\n'
+        '${words(context, 'Estimated', 'ግምት')} · ${calendar.lunar(today)}';
+    return ValueListenableBuilder(
+      valueListenable: simpleHome,
+      builder: (context, simple, _) => Scaffold(
+        body: SafeArea(
+          child: CustomScrollView(
+            slivers: [
+              SliverToBoxAdapter(
+                child: Align(
+                  alignment: Alignment.topCenter,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 760),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          _header(date, tools),
+                          const SizedBox(height: 4),
+                          if (!_prefsReady)
+                            loadFailure ?? const LinearProgressIndicator()
+                          else ...[
+                            _buildTimingSection(theme),
+                            ValueListenableBuilder(
+                              valueListenable: NotificationService
+                                  .instance
+                                  .prayerUpdateFailed,
+                              builder: (context, failed, _) {
+                                if (!failed ||
+                                    (_prefs.getStringList('prayer.alerts') ??
+                                            [])
+                                        .isEmpty) {
+                                  return const SizedBox.shrink();
+                                }
+                                return ListTile(
+                                  leading: Icon(
+                                    Icons.notifications_paused_outlined,
+                                    color: theme.colorScheme.error,
+                                  ),
+                                  title: Text(
+                                    words(
+                                      context,
+                                      'Prayer alerts need attention',
+                                      'የሰላት ማሳወቂያ ያረጋግጡ',
                                     ),
-                              style: theme.textTheme.titleLarge?.copyWith(
-                                fontWeight: FontWeight.bold,
-                              ),
+                                  ),
+                                  subtitle: Text(
+                                    words(
+                                      context,
+                                      'The schedule could not be refreshed. Tap to check settings.',
+                                      'መርሐ ግብሩ አልታደሰም። ቅንብሩን ያረጋግጡ።',
+                                    ),
+                                  ),
+                                  onTap: () => _openPrayerTool(qibla: false),
+                                );
+                              },
                             ),
-                            if (isLastTen)
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 4,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: Colors.amber,
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                child: Text(
-                                  strings.lastTenNights(),
-                                  style: const TextStyle(
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.bold,
+                            if (_prefs.getBool('travel.watch') == true)
+                              TravelNotice(_prefs),
+                            if (shown('resume')) _resume(),
+                            const SizedBox(height: 6),
+                            HomeShortcuts(
+                              tools: tools,
+                              prefs: _prefs,
+                              showCollections: !simple && shown('collections'),
+                            ),
+                            const SizedBox(height: 6),
+                            _today([
+                              if (shown('azkar'))
+                                ListTile(
+                                  leading: const Icon(
+                                    Icons.sentiment_satisfied_alt_rounded,
                                   ),
+                                  title: Text(
+                                    words(
+                                      context,
+                                      'What are you feeling?',
+                                      'ምን እየተሰማዎት ነው?',
+                                    ),
+                                  ),
+                                  trailing: const Icon(
+                                    Icons.chevron_right_rounded,
+                                  ),
+                                  onTap: () => openFeelings(context, _prefs),
                                 ),
-                              ),
+                              if (!simple &&
+                                  _prefs.getBool('home.guidance') == true)
+                                if (_getPrayerTimes(
+                                      today,
+                                      _prefs.getString('prayer.city'),
+                                    )
+                                    case final times?)
+                                  TodayTools(
+                                    _prefs,
+                                    now: today,
+                                    times: times,
+                                    embedded: true,
+                                  )
+                                else
+                                  ListTile(
+                                    leading: const Icon(
+                                      Icons.location_city_outlined,
+                                    ),
+                                    title: Text(
+                                      words(
+                                        context,
+                                        'Choose a city for suggestions',
+                                        'ለጥቆማዎች ከተማ ይምረጡ',
+                                      ),
+                                    ),
+                                    trailing: const Icon(
+                                      Icons.chevron_right_rounded,
+                                    ),
+                                    onTap: _selectPrayerCity,
+                                  ),
+                              if (!simple &&
+                                  (_prefs.getBool('home.libraryResume') ??
+                                      true))
+                                ..._continueReading(),
+                              if (shown('azkar')) _azkarProgress(),
+                              if (!simple && shown('lesson')) _lesson(),
+                            ]),
+                            if (shown('resume')) ...[
+                              const SizedBox(height: 10),
+                              _planCard(),
+                            ],
                           ],
-                        ),
-                        const SizedBox(height: 16),
-                        _buildHeroBanner(theme, isRamadan, monthName, hijriDay),
-                        const SizedBox(height: 20),
-                        _buildTimingSection(theme),
-                        const SizedBox(height: 20),
-                        _buildNiyyahCard(theme),
-                        const SizedBox(height: 24),
-                        Text(
-                          strings.todaysInspiration(),
-                          style: theme.textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        SizedBox(
-                          height: 220,
-                          child: PageView.builder(
-                            controller: _inspirationController,
-                            itemCount: inspirationItems.length,
-                            onPageChanged: (index) {
-                              setState(() => _inspirationPage = index);
-                            },
-                            itemBuilder: (context, index) {
-                              return AnimatedBuilder(
-                                animation: _inspirationController,
-                                child: SingleChildScrollView(
-                                  physics: const BouncingScrollPhysics(),
-                                  child: AyahCard(
-                                    item: inspirationItems[index],
-                                  ),
+                          const SizedBox(height: 12),
+                          if (!simple && shown('tasks')) ...[
+                            if (dailyContentReady) ...[
+                              if (isRamadan) ...[
+                                _buildNiyyahCard(theme),
+                                const SizedBox(height: 24),
+                              ],
+                              Text(
+                                strings.todaysInspiration(),
+                                style: theme.textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.bold,
                                 ),
-                                builder: (context, child) {
-                                  double opacity = 1.0;
-                                  if (_inspirationController
-                                      .position
-                                      .hasContentDimensions) {
-                                    final page =
-                                        _inspirationController.page ??
-                                        _inspirationPage.toDouble();
-                                    final delta = (page - index).abs().clamp(
-                                      0.0,
-                                      1.0,
-                                    );
-                                    opacity = 1 - delta;
-                                  }
-                                  return Opacity(
-                                    opacity: opacity,
-                                    child: child,
-                                  );
-                                },
-                              );
-                            },
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        _buildInspirationDots(theme, inspirationItems.length),
-                        const SizedBox(height: 24),
-                        Text(
-                          strings.dailyChecklist(),
-                          style: theme.textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        if (_prefsReady)
-                          ..._checklist.map((item) {
-                            final storageKey = _checklistStorageKey(
-                              item.id,
-                              _quranPagesPerPrayer,
-                            );
-                            final label = _checklistLabel(
-                              item.id,
-                              strings,
-                              _quranPagesPerPrayer,
-                            );
-                            return Padding(
-                              padding: const EdgeInsets.only(bottom: 8.0),
-                              child: ChecklistItem(
-                                title: label,
-                                checked: item.checked,
-                                onChanged: (val) {
-                                  setState(() => item.checked = val ?? false);
-                                  _prefs.setBool(
-                                    'task_$storageKey',
-                                    item.checked,
-                                  );
-                                },
                               ),
-                            );
-                          }),
-                        _buildSunnahTip(),
-                        const SizedBox(height: 40),
-                      ],
+                              const SizedBox(height: 12),
+                              SizedBox(
+                                height: 220,
+                                child: PageView.builder(
+                                  controller: _inspirationController,
+                                  itemCount: inspirationItems.length,
+                                  onPageChanged: (index) {
+                                    setState(() => _inspirationPage = index);
+                                  },
+                                  itemBuilder: (context, index) {
+                                    return SingleChildScrollView(
+                                      child: AyahCard(
+                                        item: inspirationItems[index],
+                                      ),
+                                    );
+                                  },
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                              _buildInspirationDots(
+                                theme,
+                                inspirationItems.length,
+                              ),
+                              const SizedBox(height: 24),
+                            ],
+                            _tasks(strings),
+                            if (dailyContentReady) _buildSunnahTip(),
+                          ],
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
@@ -972,13 +1844,18 @@ class HomeScreenState extends State<HomeScreen> {
       padding: const EdgeInsets.all(16),
       margin: const EdgeInsets.symmetric(vertical: 20),
       decoration: BoxDecoration(
-        color: Colors.black12,
+        color: Theme.of(context).colorScheme.tertiaryContainer,
         borderRadius: BorderRadius.circular(15),
-        border: Border.all(color: Colors.white24),
+        border: Border.all(
+          color: Theme.of(context).colorScheme.tertiaryContainer,
+        ),
       ),
       child: Row(
         children: [
-          const Icon(Icons.tips_and_updates, color: Colors.amber),
+          Icon(
+            Icons.tips_and_updates,
+            color: Theme.of(context).colorScheme.tertiary,
+          ),
           const SizedBox(width: 12),
           Expanded(
             child: Text(
@@ -1000,25 +1877,27 @@ class HomeScreenState extends State<HomeScreen> {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(24),
-        gradient: LinearGradient(
-          colors: [theme.colorScheme.primary, theme.colorScheme.secondary],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        color: theme.colorScheme.primaryContainer,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Icon(Icons.auto_awesome, color: Colors.white70, size: 16),
+              Icon(
+                Icons.auto_awesome,
+                color: theme.colorScheme.onPrimaryContainer,
+                size: 18,
+              ),
               const SizedBox(width: 8),
-              Text(
-                strings.dailyNiyyah(),
-                style: const TextStyle(
-                  color: Colors.white70,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 1.5,
+              Flexible(
+                child: Text(
+                  strings.dailyNiyyah(),
+                  style: TextStyle(
+                    color: theme.colorScheme.onPrimaryContainer,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 1.5,
+                  ),
                 ),
               ),
             ],
@@ -1026,162 +1905,14 @@ class HomeScreenState extends State<HomeScreen> {
           const SizedBox(height: 12),
           Text(
             strings.niyyahText(),
-            style: const TextStyle(
-              color: Colors.white,
+            style: TextStyle(
+              color: theme.colorScheme.onPrimaryContainer,
               fontSize: 16,
               fontStyle: FontStyle.italic,
               height: 1.4,
             ),
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _buildHeroBanner(
-    ThemeData theme,
-    bool isRamadan,
-    String monthName,
-    int hijriDay,
-  ) {
-    final strings = AppStrings.of(context);
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(22),
-        gradient: LinearGradient(
-          colors: [
-            theme.colorScheme.tertiary.withValues(alpha: 0.85),
-            theme.colorScheme.primary.withValues(alpha: 0.85),
-          ],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.2),
-            blurRadius: 18,
-            offset: const Offset(0, 10),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            strings.assalamuAlaikum(),
-            style: theme.textTheme.titleMedium?.copyWith(
-              color: Colors.white,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 0.5,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            isRamadan
-                ? strings.heroRamadanMessage(hijriDay)
-                : strings.heroMonthMessage(monthName),
-            style: theme.textTheme.bodyMedium?.copyWith(color: Colors.white70),
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              _buildHeroChip(strings.heroRead(), Icons.menu_book),
-              const SizedBox(width: 8),
-              _buildHeroChip(strings.heroDhikr(), Icons.fingerprint),
-              const SizedBox(width: 8),
-              _buildHeroChip(strings.heroDua(), Icons.auto_awesome),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildHeroChip(String label, IconData icon) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.15),
-        borderRadius: BorderRadius.circular(18),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 14, color: Colors.white70),
-          const SizedBox(width: 6),
-          Text(
-            label.toUpperCase(),
-            style: const TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildHomeBackground(ThemeData theme) {
-    return Stack(
-      children: [
-        Container(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [
-                const Color(0xFFFFF3C2),
-                theme.colorScheme.surface,
-                const Color(0xFFFAD6C4),
-              ],
-            ),
-          ),
-        ),
-        Positioned(
-          top: -60,
-          left: -40,
-          child: _buildGlowBlob(
-            size: 220,
-            color: theme.colorScheme.primary.withValues(alpha: 0.18),
-          ),
-        ),
-        Positioned(
-          top: 140,
-          right: -60,
-          child: _buildGlowBlob(
-            size: 200,
-            color: theme.colorScheme.tertiary.withValues(alpha: 0.16),
-          ),
-        ),
-        Positioned(
-          bottom: -80,
-          left: 40,
-          child: _buildGlowBlob(
-            size: 240,
-            color: Colors.orange.withValues(alpha: 0.12),
-          ),
-        ),
-        Positioned.fill(
-          child: CustomPaint(
-            painter: _DotPatternPainter(
-              color: Colors.white.withValues(alpha: 0.35),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildGlowBlob({required double size, required Color color}) {
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: RadialGradient(colors: [color, color.withValues(alpha: 0.0)]),
       ),
     );
   }
@@ -1215,38 +1946,6 @@ class HomeScreenState extends State<HomeScreen> {
       }),
     );
   }
-}
-
-class _DotPatternPainter extends CustomPainter {
-  _DotPatternPainter({required this.color});
-
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = color;
-    const double gap = 28;
-    const double radius = 1.2;
-    for (double y = 0; y <= size.height; y += gap) {
-      for (double x = 0; x <= size.width; x += gap) {
-        canvas.drawCircle(Offset(x, y), radius, paint);
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _DotPatternPainter oldDelegate) {
-    return oldDelegate.color != color;
-  }
-}
-
-enum _LocationStatus {
-  required,
-  serviceOff,
-  denied,
-  deniedForever,
-  unable,
-  ready,
 }
 
 class _ChecklistEntry {

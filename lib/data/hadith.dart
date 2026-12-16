@@ -141,7 +141,7 @@ List<DailyText> hadithForLanguage(AppLanguage language) {
   switch (language) {
     case AppLanguage.amharic:
       return _hadithAmharic;
-    case AppLanguage.english:
+    default:
       return _hadithEnglish;
   }
 }

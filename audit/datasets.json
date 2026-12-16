@@ -1,0 +1,366 @@
+{
+  "reference": "https://tanzil.net/res/text/metadata/quran-data.xml",
+  "referenceHash": "8867c1d88191472adec9db694b3cd9f135b1a2ef580574d32cf888dcb22c5c7a",
+  "files": {
+    "quran.txt": {
+      "sha256": "d25401b9235ea0c77a2511b1edc5b5d28df1b3bcd0259d6657ec6e303dd8eee9",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/albanian.txt": {
+      "sha256": "312c283a261cd23b9c10d999eed4c5db8b3b20cbb094bf5b3a3a9c7b9f11b915",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/amazigh.txt": {
+      "sha256": "bb57d66fb8460e697aaf7c495bf7419318e3dd0596b7a8e00143f73c488edec7",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/amharic.txt": {
+      "sha256": "1046c95401ddb4eeefccec43ae95cfc1366c05297d38c5174e55fa803516726a",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [
+        1555
+      ],
+      "approval": "pending"
+    },
+    "translations/azerbaijani.txt": {
+      "sha256": "77f8763121e0d8d6ffab62b6f581bc3afe6b8af1694f6d9709842f2683020fb0",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/bengali.txt": {
+      "sha256": "f422cae80a9e532fa821596d73589d192b5710eb352bd328fd0bab3eff711622",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/bosnian.txt": {
+      "sha256": "9cff1acf2838b51246fc802bee96a39aa46048870e6dada69fd703a6f156837a",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/bulgarian.txt": {
+      "sha256": "b4204c32d83afa6992f43f61f57f660bb91e013ff16438721732ac5bc8c7a1fa",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/chinese.txt": {
+      "sha256": "f179b4dd8bd68dad9a65bf4ccb66586dbe131617417ec93ecf77d68cb02c3d64",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [
+        1502
+      ],
+      "approval": "pending"
+    },
+    "translations/czech.txt": {
+      "sha256": "47d475eaf253df619f71fce44b72cbcf70dbdd41bef5eff7391aca50f1ae3f5d",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/divehi.txt": {
+      "sha256": "8cceffcfa7853f815792698437bfb5065fbb450ce49b938172673632af9b17b0",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/dutch.txt": {
+      "sha256": "bd6010b3a3e58b708779a1a802dd84f0d223fc9f7564c7e60c2cfef16cecdb9b",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/english.txt": {
+      "sha256": "09e8274d61da25c76c75d44b7fdc88291c3611a949193e50c65c8843268b3a51",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/french.txt": {
+      "sha256": "051d35d7e5e5de623d24a6774d373122ac5f00109435da45828c7e62ab54e5b2",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/german.txt": {
+      "sha256": "7b6653895540047f3b096fe5a6332601135f3ada119341297fac700d3e34b3df",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/hausa.txt": {
+      "sha256": "f8caa31dea5dcb4a218cc2ba21f8b5d74bfc8d52ab35487cac2212a3348e1e20",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/hindi.txt": {
+      "sha256": "d6b4edcd5b5c9818b598c3123ab84d88f8136661fe3f432914e80079e1e67908",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/indonesian.txt": {
+      "sha256": "b7741eaef7d43256c718a71e0adfa9cd368125db5cd37b97aa52fa36c5bb63c8",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/italian.txt": {
+      "sha256": "09cb6aa1e8b806c331f3ecefab5c59d9eddc43a3b56917c208da9b439168c85b",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/japanese.txt": {
+      "sha256": "02dbc279b2b1d5492f4839e5b770f2846241eb989a6256743b94a10a52d65763",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/korean.txt": {
+      "sha256": "b0b319ec35c75803a714a9b6c9c11f5a6c49fe8a0de1582b309f5890df8c79a9",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/kurdish.txt": {
+      "sha256": "21f04bcbdf54dc9f1e6fe4354f3284827c7cb46661f9302a352052543ed9e489",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [
+        6207
+      ],
+      "approval": "pending"
+    },
+    "translations/malay.txt": {
+      "sha256": "b76a2c518ddc14f843600bd7ab157ee0b633c942851881b096d69d2a03eb5a77",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/malayalam.txt": {
+      "sha256": "0a895abe511d35fbf91bff29ee9cfa6a0a8368cf710d7d653315b771b8c38e32",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/norwegian.txt": {
+      "sha256": "7269428c15f118e921d63eecce28fb58ce549568111b2bbe27a1429d3a5219c2",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/pashto.txt": {
+      "sha256": "eedbbd40f95a669106873b0701e11140f9150e43385e9a0383a02270367c575c",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/persian.txt": {
+      "sha256": "5ce3749629f8a7e4766825f906f7f3d2d8033a979ebec70679d04c4737e138ae",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/polish.txt": {
+      "sha256": "50d0f2523d859cf22f3422c8d9b58ae840dc89f9926e85990b93b5f053b1d65c",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/portuguese.txt": {
+      "sha256": "a9f50d78939bbfb392323b1152fb888bd964bde558d598347e621b0a3a42f8df",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/romanian.txt": {
+      "sha256": "afcb4ab7880e6740bd793d4d6a0132d2267de28c599b18e92ace0c224067828f",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/russian.txt": {
+      "sha256": "3ffd94f773135ec87d1e2be261b22cdce7bda94d66f6266a84c4cc335b75ee4f",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/sindhi.txt": {
+      "sha256": "cc6a8796262de86d93d9a9ecc0ae3b9d4607d85a0e8a801af7c799dbdcb57d8c",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/somali.txt": {
+      "sha256": "92fe8c48802f6ddfda3c9bf10f4d303f64b21463fec281c4df976d0559f2b62f",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/spanish.txt": {
+      "sha256": "5df348ac76d6ef132816ef28e0b5146d4d4c6a0649bb168510e81e4f764428e2",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [
+        1914
+      ],
+      "approval": "pending"
+    },
+    "translations/swahili.txt": {
+      "sha256": "7661c7d9496ae5a4ca4603f19f58a079e7e5746fff8a86b720a8e2f9a980f262",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/swedish.txt": {
+      "sha256": "1b927b5082bec8630d3c808333c7c6e76c1e008028899513f5bb24ddc0e05594",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/tajik.txt": {
+      "sha256": "b953792e5ff2355ff94d883e71d4034545953e68e07e1691982c8e6c17bae8e2",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/tamil.txt": {
+      "sha256": "ae381fe31d18228fa2f5f30c024e39e6965f7e37f9d3d27ce0ba0c657c999726",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/tatar.txt": {
+      "sha256": "4ef6d5f6045e9f2c05e783ed89a56d5663864b791a02ae0c571c510017a53ac2",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/thai.txt": {
+      "sha256": "4a05e90f149930fa8b785460797e31aadb1164c7a7b07ef9825338339756334a",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/turkish.txt": {
+      "sha256": "a0de181ae9fefe60825819290a689921276b831c9cdf262296a08d1120f21f36",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/urdu.txt": {
+      "sha256": "bf91765518a9f7b179febb92477f6542c31d68044c618423c39edbc0f2b4320d",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/uyghur.txt": {
+      "sha256": "908a7ae9c9c2a037c88cecfbb8a8f30f12321934f6ae72ffd51810bfaf9553ee",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    },
+    "translations/uzbek.txt": {
+      "sha256": "d25eea65b79a2952f3e3dced1591e8126dd5585b617762bd8b5aa579137ec3c3",
+      "rows": 6236,
+      "unique": 6236,
+      "sameOrderAndCoverage": true,
+      "malformedLines": [],
+      "approval": "pending"
+    }
+  }
+}

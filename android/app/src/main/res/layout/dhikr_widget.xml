@@ -1,0 +1,17 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@drawable/widget_sky" android:padding="10dp">
+    <TextView android:id="@+id/dhikr_phrase" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:gravity="center"
+        android:text="سُبْحَانَ اللهِ" android:textColor="#FFFFFF" android:textSize="20sp"
+        android:maxLines="4" android:ellipsize="end" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical">
+        <TextView android:id="@+id/dhikr_total" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="Baraka" android:textColor="#BFEADE" android:textSize="14sp"/>
+        <TextView android:id="@+id/dhikr_next" android:layout_width="52dp" android:layout_height="match_parent"
+            android:text="→" android:contentDescription="Next phrase" android:textSize="24sp" android:gravity="center" android:textColor="#FFFFFF" />
+        <TextView android:id="@+id/dhikr_add" android:layout_width="68dp" android:layout_height="match_parent"
+            android:text="+1" android:gravity="center" android:contentDescription="Recited" android:textStyle="bold"
+            android:background="#245996" android:textColor="#FFFFFF" android:textSize="20sp" />
+    </LinearLayout>
+</LinearLayout>

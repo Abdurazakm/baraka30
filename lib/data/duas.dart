@@ -153,7 +153,7 @@ List<DailyText> duasForLanguage(AppLanguage language) {
   switch (language) {
     case AppLanguage.amharic:
       return _duasAmharic;
-    case AppLanguage.english:
+    default:
       return _duasEnglish;
   }
 }

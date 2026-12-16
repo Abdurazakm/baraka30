@@ -1,0 +1,1290 @@
+[
+  {
+    "id": 1,
+    "title": "Wake up",
+    "scene": "bed",
+    "accent": "wb_sunny",
+    "tags": "sunrise waking",
+    "group": "Daily",
+    "image": "assets/images/adhkar/wake_up.png"
+  },
+  {
+    "id": 2,
+    "title": "Getting dressed",
+    "scene": "checkroom",
+    "accent": "person",
+    "tags": "wear clothes",
+    "group": "Home & food",
+    "image": "assets/images/adhkar/getting_dressed.png"
+  },
+  {
+    "id": 3,
+    "title": "New clothes",
+    "scene": "checkroom",
+    "accent": "auto_awesome",
+    "tags": "wear",
+    "group": "Home & food",
+    "image": "assets/images/adhkar/new_clothes.png"
+  },
+  {
+    "id": 4,
+    "title": "New outfit wishes",
+    "scene": "checkroom",
+    "accent": "favorite",
+    "tags": "clothes",
+    "group": "Home & food",
+    "image": "assets/images/adhkar/new_outfit_wishes.png"
+  },
+  {
+    "id": 5,
+    "title": "Undressing",
+    "scene": "checkroom",
+    "accent": "remove_circle",
+    "tags": "removing clothes",
+    "group": "Home & food",
+    "image": "assets/images/adhkar/undressing.png"
+  },
+  {
+    "id": 6,
+    "title": "Enter restroom",
+    "scene": "wash",
+    "accent": "login",
+    "tags": "wc bathroom toilet washroom",
+    "group": "Home & food",
+    "image": "assets/images/adhkar/enter_restroom.png"
+  },
+  {
+    "id": 7,
+    "title": "Leave restroom",
+    "scene": "wash",
+    "accent": "logout",
+    "tags": "wc bathroom toilet washroom",
+    "group": "Home & food",
+    "image": "assets/images/adhkar/leave_restroom.png"
+  },
+  {
+    "id": 8,
+    "title": "Before wudu",
+    "scene": "water_drop",
+    "accent": "pan_tool",
+    "tags": "ablution",
+    "group": "Home & food",
+    "image": "assets/images/adhkar/before_wudu.png"
+  },
+  {
+    "id": 9,
+    "title": "After wudu",
+    "scene": "water_drop",
+    "accent": "done",
+    "tags": "ablution",
+    "group": "Home & food",
+    "image": "assets/images/adhkar/after_wudu.png"
+  },
+  {
+    "id": 10,
+    "title": "Leave home",
+    "scene": "home",
+    "accent": "logout",
+    "tags": "house",
+    "group": "Home & food",
+    "image": "assets/images/adhkar/leave_home.png"
+  },
+  {
+    "id": 11,
+    "title": "Enter home",
+    "scene": "home",
+    "accent": "login",
+    "tags": "house",
+    "group": "Home & food",
+    "image": "assets/images/adhkar/enter_home.png"
+  },
+  {
+    "id": 12,
+    "title": "Walk to mosque",
+    "scene": "mosque",
+    "accent": "directions_walk",
+    "tags": "masjid",
+    "group": "Prayer",
+    "image": "assets/images/adhkar/walk_to_mosque.png"
+  },
+  {
+    "id": 13,
+    "title": "Enter mosque",
+    "scene": "mosque",
+    "accent": "login",
+    "tags": "masjid",
+    "group": "Prayer",
+    "image": "assets/images/adhkar/enter_mosque.png"
+  },
+  {
+    "id": 14,
+    "title": "Leave mosque",
+    "scene": "mosque",
+    "accent": "logout",
+    "tags": "masjid",
+    "group": "Prayer",
+    "image": "assets/images/adhkar/leave_mosque.png"
+  },
+  {
+    "id": 15,
+    "title": "Hearing the Adhan",
+    "scene": "mosque",
+    "accent": "volume_up",
+    "tags": "azan athan call salah",
+    "group": "Prayer",
+    "image": "assets/images/adhkar/hearing_the_adhan.png"
+  },
+  {
+    "id": 16,
+    "title": "Start prayer",
+    "scene": "mat",
+    "accent": "pan_tool",
+    "tags": "salah istiftah",
+    "group": "Prayer",
+    "image": "assets/images/adhkar/start_prayer.png"
+  },
+  {
+    "id": 17,
+    "title": "Bowing",
+    "scene": "mat",
+    "accent": "south_east",
+    "tags": "ruku salah",
+    "group": "Prayer",
+    "image": "assets/images/adhkar/bowing.png"
+  },
+  {
+    "id": 18,
+    "title": "Rise from bowing",
+    "scene": "mat",
+    "accent": "north",
+    "tags": "ruku salah",
+    "group": "Prayer",
+    "image": "assets/images/adhkar/rise_from_bowing.png"
+  },
+  {
+    "id": 19,
+    "title": "Prostration",
+    "scene": "mat",
+    "accent": "south",
+    "tags": "sujood sujud sajdah",
+    "group": "Prayer",
+    "image": "assets/images/adhkar/prostration.png"
+  },
+  {
+    "id": 20,
+    "title": "Between prostrations",
+    "scene": "mat",
+    "accent": "pause",
+    "tags": "sujood sitting",
+    "group": "Prayer",
+    "image": "assets/images/adhkar/between_prostrations.png"
+  },
+  {
+    "id": 21,
+    "title": "Recitation prostration",
+    "scene": "mat",
+    "accent": "menu_book",
+    "tags": "sujud tilawah",
+    "group": "Prayer",
+    "image": "assets/images/adhkar/recitation_prostration.png"
+  },
+  {
+    "id": 22,
+    "title": "Tashahhud",
+    "scene": "mat",
+    "accent": "touch_app",
+    "tags": "sitting",
+    "group": "Prayer",
+    "image": "assets/images/adhkar/tashahhud.png"
+  },
+  {
+    "id": 23,
+    "title": "Blessings in prayer",
+    "scene": "mat",
+    "accent": "favorite",
+    "tags": "salawat",
+    "group": "Prayer",
+    "image": "assets/images/adhkar/blessings_in_prayer.png"
+  },
+  {
+    "id": 24,
+    "title": "Before ending prayer",
+    "scene": "mat",
+    "accent": "schedule",
+    "tags": "salam",
+    "group": "Prayer",
+    "image": "assets/images/adhkar/before_ending_prayer.png"
+  },
+  {
+    "id": 25,
+    "title": "After Salah",
+    "scene": "beads",
+    "accent": "mosque",
+    "tags": "post prayer tasbih",
+    "group": "Prayer",
+    "image": "assets/images/adhkar/after_salah.png"
+  },
+  {
+    "id": 26,
+    "title": "Istikhara",
+    "scene": "signpost",
+    "accent": "nightlight",
+    "tags": "decision",
+    "group": "Prayer",
+    "image": "assets/images/adhkar/istikhara.png"
+  },
+  {
+    "id": 27,
+    "title": "Morning & evening",
+    "scene": "wb_twilight",
+    "accent": "nights_stay",
+    "tags": "daily dawn dusk protection sayyid istighfar",
+    "group": "Daily",
+    "image": "assets/images/adhkar/morning_evening.png"
+  },
+  {
+    "id": 28,
+    "title": "Before sleep",
+    "scene": "bed",
+    "accent": "nightlight",
+    "tags": "bedtime sleeping",
+    "group": "Daily",
+    "image": "assets/images/adhkar/before_sleep.png"
+  },
+  {
+    "id": 29,
+    "title": "Restless night",
+    "scene": "bed",
+    "accent": "schedule",
+    "tags": "sleep insomnia",
+    "group": "Daily",
+    "image": "assets/images/adhkar/restless_night.png"
+  },
+  {
+    "id": 30,
+    "title": "Fear at bedtime",
+    "scene": "bed",
+    "accent": "shield",
+    "tags": "sleep lonely",
+    "group": "Daily",
+    "image": "assets/images/adhkar/fear_at_bedtime.png"
+  },
+  {
+    "id": 31,
+    "title": "Nightmares",
+    "scene": "bed",
+    "accent": "thunderstorm",
+    "tags": "bad dreams sleep",
+    "group": "Daily",
+    "image": "assets/images/adhkar/nightmares.png"
+  },
+  {
+    "id": 32,
+    "title": "Qunoot",
+    "scene": "mat",
+    "accent": "nightlight",
+    "tags": "qunut witr",
+    "group": "Prayer",
+    "image": "assets/images/adhkar/qunoot.png"
+  },
+  {
+    "id": 33,
+    "title": "After Witr",
+    "scene": "beads",
+    "accent": "nightlight",
+    "tags": "prayer",
+    "group": "Prayer",
+    "image": "assets/images/adhkar/after_witr.png"
+  },
+  {
+    "id": 34,
+    "title": "Anxiety & grief",
+    "scene": "favorite",
+    "accent": "cloud",
+    "tags": "worry sorrow stress",
+    "group": "Protection",
+    "image": "assets/images/adhkar/anxiety_grief.png"
+  },
+  {
+    "id": 35,
+    "title": "Distress",
+    "scene": "waves",
+    "accent": "favorite",
+    "tags": "hardship anguish",
+    "group": "Protection",
+    "image": "assets/images/adhkar/distress.png"
+  },
+  {
+    "id": 36,
+    "title": "Facing an adversary",
+    "scene": "groups",
+    "accent": "shield",
+    "tags": "ruler",
+    "group": "Protection",
+    "image": "assets/images/adhkar/facing_an_adversary.png"
+  },
+  {
+    "id": 37,
+    "title": "Oppression",
+    "scene": "balance",
+    "accent": "shield",
+    "tags": "injustice",
+    "group": "Protection",
+    "image": "assets/images/adhkar/oppression.png"
+  },
+  {
+    "id": 38,
+    "title": "Against an enemy",
+    "scene": "shield",
+    "accent": "person",
+    "tags": "protection",
+    "group": "Protection",
+    "image": "assets/images/adhkar/against_an_enemy.png"
+  },
+  {
+    "id": 39,
+    "title": "Fear of harm",
+    "scene": "shield",
+    "accent": "groups",
+    "tags": "people protection",
+    "group": "Protection",
+    "image": "assets/images/adhkar/fear_of_harm.png"
+  },
+  {
+    "id": 40,
+    "title": "Doubts",
+    "scene": "help_outline",
+    "accent": "favorite",
+    "tags": "faith",
+    "group": "Protection",
+    "image": "assets/images/adhkar/doubts.png"
+  },
+  {
+    "id": 41,
+    "title": "Debt relief",
+    "scene": "account_balance_wallet",
+    "accent": "check_circle",
+    "tags": "loan money",
+    "group": "Protection",
+    "image": "assets/images/adhkar/debt_relief.png"
+  },
+  {
+    "id": 42,
+    "title": "Distractions in prayer",
+    "scene": "mat",
+    "accent": "hearing",
+    "tags": "satan",
+    "group": "Protection",
+    "image": "assets/images/adhkar/distractions_in_prayer.png"
+  },
+  {
+    "id": 43,
+    "title": "Difficulty",
+    "scene": "landscape",
+    "accent": "flag",
+    "tags": "hardship ease",
+    "group": "Protection",
+    "image": "assets/images/adhkar/difficulty.png"
+  },
+  {
+    "id": 44,
+    "title": "After a sin",
+    "scene": "favorite",
+    "accent": "refresh",
+    "tags": "repentance",
+    "group": "Protection",
+    "image": "assets/images/adhkar/after_a_sin.png"
+  },
+  {
+    "id": 45,
+    "title": "Whispers",
+    "scene": "hearing",
+    "accent": "shield",
+    "tags": "devil protection",
+    "group": "Protection",
+    "image": "assets/images/adhkar/whispers.png"
+  },
+  {
+    "id": 46,
+    "title": "Disappointment",
+    "scene": "cloud",
+    "accent": "wb_sunny",
+    "tags": "failure",
+    "group": "Protection",
+    "image": "assets/images/adhkar/disappointment.png"
+  },
+  {
+    "id": 47,
+    "title": "New baby",
+    "scene": "child_friendly",
+    "accent": "favorite",
+    "tags": "newborn parents",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/new_baby.png"
+  },
+  {
+    "id": 48,
+    "title": "Protect children",
+    "scene": "child_care",
+    "accent": "shield",
+    "tags": "ruqyah",
+    "group": "Protection",
+    "image": "assets/images/adhkar/protect_children.png"
+  },
+  {
+    "id": 49,
+    "title": "Visit the sick",
+    "scene": "local_hospital",
+    "accent": "favorite",
+    "tags": "health healing",
+    "group": "Protection",
+    "image": "assets/images/adhkar/visit_the_sick.png"
+  },
+  {
+    "id": 50,
+    "title": "Visiting rewards",
+    "scene": "local_hospital",
+    "accent": "star",
+    "tags": "sick",
+    "group": "Protection",
+    "image": "assets/images/adhkar/visiting_rewards.png"
+  },
+  {
+    "id": 51,
+    "title": "Serious illness",
+    "scene": "bed",
+    "accent": "medical_services",
+    "tags": "health",
+    "group": "Protection",
+    "image": "assets/images/adhkar/serious_illness.png"
+  },
+  {
+    "id": 52,
+    "title": "At life's end",
+    "scene": "record_voice_over",
+    "accent": "favorite",
+    "tags": "dying",
+    "group": "Protection",
+    "image": "assets/images/adhkar/at_life_s_end.png"
+  },
+  {
+    "id": 53,
+    "title": "Tragedy",
+    "scene": "cloud",
+    "accent": "water_drop",
+    "tags": "loss",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/tragedy.png"
+  },
+  {
+    "id": 54,
+    "title": "Closing the eyes",
+    "scene": "visibility_off",
+    "accent": "nightlight",
+    "tags": "deceased",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/closing_the_eyes.png"
+  },
+  {
+    "id": 55,
+    "title": "Funeral prayer",
+    "scene": "mat",
+    "accent": "local_florist",
+    "tags": "janazah",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/funeral_prayer.png"
+  },
+  {
+    "id": 56,
+    "title": "Child funeral prayer",
+    "scene": "mat",
+    "accent": "child_care",
+    "tags": "janazah",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/child_funeral_prayer.png"
+  },
+  {
+    "id": 57,
+    "title": "Condolences",
+    "scene": "volunteer_activism",
+    "accent": "local_florist",
+    "tags": "bereavement",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/condolences.png"
+  },
+  {
+    "id": 58,
+    "title": "Burial",
+    "scene": "landscape",
+    "accent": "south",
+    "tags": "grave",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/burial.png"
+  },
+  {
+    "id": 59,
+    "title": "After burial",
+    "scene": "landscape",
+    "accent": "local_florist",
+    "tags": "grave",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/after_burial.png"
+  },
+  {
+    "id": 60,
+    "title": "Visit graves",
+    "scene": "landscape",
+    "accent": "directions_walk",
+    "tags": "cemetery",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/visit_graves.png"
+  },
+  {
+    "id": 61,
+    "title": "Wind",
+    "scene": "air",
+    "accent": "eco",
+    "tags": "weather",
+    "group": "Travel & nature",
+    "image": "assets/images/adhkar/wind.png"
+  },
+  {
+    "id": 62,
+    "title": "Thunder",
+    "scene": "cloud",
+    "accent": "bolt",
+    "tags": "weather storm",
+    "group": "Travel & nature",
+    "image": "assets/images/adhkar/thunder.png"
+  },
+  {
+    "id": 63,
+    "title": "Praying for rain",
+    "scene": "cloud",
+    "accent": "pan_tool",
+    "tags": "weather",
+    "group": "Travel & nature",
+    "image": "assets/images/adhkar/praying_for_rain.png"
+  },
+  {
+    "id": 64,
+    "title": "During rain",
+    "scene": "cloud",
+    "accent": "water_drop",
+    "tags": "weather",
+    "group": "Travel & nature",
+    "image": "assets/images/adhkar/during_rain.png"
+  },
+  {
+    "id": 65,
+    "title": "After rain",
+    "scene": "cloud",
+    "accent": "filter_vintage",
+    "tags": "weather",
+    "group": "Travel & nature",
+    "image": "assets/images/adhkar/after_rain.png"
+  },
+  {
+    "id": 66,
+    "title": "When rain is heavy",
+    "scene": "cloud",
+    "accent": "umbrella",
+    "tags": "weather",
+    "group": "Travel & nature",
+    "image": "assets/images/adhkar/when_rain_is_heavy.png"
+  },
+  {
+    "id": 67,
+    "title": "New moon",
+    "scene": "nightlight",
+    "accent": "visibility",
+    "tags": "crescent hilal",
+    "group": "Travel & nature",
+    "image": "assets/images/adhkar/new_moon.png"
+  },
+  {
+    "id": 68,
+    "title": "Breaking the fast",
+    "scene": "meal",
+    "accent": "wb_twilight",
+    "tags": "iftar fasting dates",
+    "group": "Home & food",
+    "image": "assets/images/adhkar/breaking_the_fast.png"
+  },
+  {
+    "id": 69,
+    "title": "Before eating",
+    "scene": "meal",
+    "accent": "restaurant",
+    "tags": "food hungry eat drinking milk suhoor",
+    "group": "Home & food",
+    "image": "assets/images/adhkar/before_eating.png"
+  },
+  {
+    "id": 70,
+    "title": "After eating",
+    "scene": "meal",
+    "accent": "done",
+    "tags": "food hungry eat",
+    "group": "Home & food",
+    "image": "assets/images/adhkar/after_eating.png"
+  },
+  {
+    "id": 71,
+    "title": "Dinner host",
+    "scene": "meal",
+    "accent": "groups",
+    "tags": "food guest",
+    "group": "Home & food",
+    "image": "assets/images/adhkar/dinner_host.png"
+  },
+  {
+    "id": 72,
+    "title": "Offered a drink",
+    "scene": "glass",
+    "accent": "volunteer_activism",
+    "tags": "milk water drinking",
+    "group": "Home & food",
+    "image": "assets/images/adhkar/offered_a_drink.png"
+  },
+  {
+    "id": 73,
+    "title": "Iftar hosts",
+    "scene": "meal",
+    "accent": "home",
+    "tags": "family fasting",
+    "group": "Home & food",
+    "image": "assets/images/adhkar/iftar_hosts.png"
+  },
+  {
+    "id": 74,
+    "title": "Declining food",
+    "scene": "meal",
+    "accent": "pan_tool",
+    "tags": "fasting",
+    "group": "Home & food",
+    "image": "assets/images/adhkar/declining_food.png"
+  },
+  {
+    "id": 75,
+    "title": "Rudeness while fasting",
+    "scene": "chat",
+    "accent": "nightlight",
+    "tags": "fasting",
+    "group": "Home & food",
+    "image": "assets/images/adhkar/rudeness_while_fasting.png"
+  },
+  {
+    "id": 76,
+    "title": "First dates",
+    "scene": "park",
+    "accent": "grass",
+    "tags": "fruit season",
+    "group": "Home & food",
+    "image": "assets/images/adhkar/first_dates.png"
+  },
+  {
+    "id": 77,
+    "title": "Sneezing",
+    "scene": "masks",
+    "accent": "air",
+    "tags": "sneeze",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/sneezing.png"
+  },
+  {
+    "id": 78,
+    "title": "Reply to a sneeze",
+    "scene": "masks",
+    "accent": "reply",
+    "tags": "sneezing",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/reply_to_a_sneeze.png"
+  },
+  {
+    "id": 79,
+    "title": "Wedding wishes",
+    "scene": "favorite",
+    "accent": "celebration",
+    "tags": "groom marriage",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/wedding_wishes.png"
+  },
+  {
+    "id": 80,
+    "title": "Wedding night",
+    "scene": "favorite",
+    "accent": "nightlight",
+    "tags": "groom marriage",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/wedding_night.png"
+  },
+  {
+    "id": 81,
+    "title": "Marital intimacy",
+    "scene": "favorite",
+    "accent": "lock",
+    "tags": "marriage",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/marital_intimacy.png"
+  },
+  {
+    "id": 82,
+    "title": "Anger",
+    "scene": "local_fire_department",
+    "accent": "water_drop",
+    "tags": "calm",
+    "group": "Protection",
+    "image": "assets/images/adhkar/anger.png"
+  },
+  {
+    "id": 83,
+    "title": "Seeing misfortune",
+    "scene": "visibility",
+    "accent": "favorite",
+    "tags": "affliction",
+    "group": "Protection",
+    "image": "assets/images/adhkar/seeing_misfortune.png"
+  },
+  {
+    "id": 84,
+    "title": "In a gathering",
+    "scene": "groups",
+    "accent": "chat",
+    "tags": "assembly",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/in_a_gathering.png"
+  },
+  {
+    "id": 85,
+    "title": "Leaving a gathering",
+    "scene": "groups",
+    "accent": "logout",
+    "tags": "assembly majlis",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/leaving_a_gathering.png"
+  },
+  {
+    "id": 86,
+    "title": "Reply to forgiveness",
+    "scene": "chat",
+    "accent": "reply",
+    "tags": "forgive",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/reply_to_forgiveness.png"
+  },
+  {
+    "id": 87,
+    "title": "Thanking someone",
+    "scene": "volunteer_activism",
+    "accent": "star",
+    "tags": "kindness",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/thanking_someone.png"
+  },
+  {
+    "id": 88,
+    "title": "Protection from Dajjal",
+    "scene": "shield",
+    "accent": "visibility",
+    "tags": "false messiah",
+    "group": "Protection",
+    "image": "assets/images/adhkar/protection_from_dajjal.png"
+  },
+  {
+    "id": 89,
+    "title": "Love for Allah",
+    "scene": "favorite",
+    "accent": "chat",
+    "tags": "friend",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/love_for_allah.png"
+  },
+  {
+    "id": 90,
+    "title": "Offered wealth",
+    "scene": "account_balance_wallet",
+    "accent": "redeem",
+    "tags": "money",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/offered_wealth.png"
+  },
+  {
+    "id": 91,
+    "title": "Thanking a lender",
+    "scene": "account_balance_wallet",
+    "accent": "favorite",
+    "tags": "debt loan",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/thanking_a_lender.png"
+  },
+  {
+    "id": 92,
+    "title": "Fear of shirk",
+    "scene": "shield",
+    "accent": "warning_amber",
+    "tags": "protection",
+    "group": "Protection",
+    "image": "assets/images/adhkar/fear_of_shirk.png"
+  },
+  {
+    "id": 93,
+    "title": "Reply to blessings",
+    "scene": "chat",
+    "accent": "auto_awesome",
+    "tags": "bless",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/reply_to_blessings.png"
+  },
+  {
+    "id": 94,
+    "title": "Bad omens",
+    "scene": "signpost",
+    "accent": "block",
+    "tags": "superstition",
+    "group": "Protection",
+    "image": "assets/images/adhkar/bad_omens.png"
+  },
+  {
+    "id": 95,
+    "title": "Boarding a vehicle",
+    "scene": "car",
+    "accent": "login",
+    "tags": "travel ride",
+    "group": "Travel & nature",
+    "image": "assets/images/adhkar/boarding_a_vehicle.png"
+  },
+  {
+    "id": 96,
+    "title": "Travel",
+    "scene": "car",
+    "accent": "landscape",
+    "tags": "journey road",
+    "group": "Travel & nature",
+    "image": "assets/images/adhkar/travel.png"
+  },
+  {
+    "id": 97,
+    "title": "Enter a town",
+    "scene": "location_city",
+    "accent": "login",
+    "tags": "travel city",
+    "group": "Travel & nature",
+    "image": "assets/images/adhkar/enter_a_town.png"
+  },
+  {
+    "id": 98,
+    "title": "Enter a market",
+    "scene": "storefront",
+    "accent": "shopping_bag",
+    "tags": "shopping",
+    "group": "Travel & nature",
+    "image": "assets/images/adhkar/enter_a_market.png"
+  },
+  {
+    "id": 99,
+    "title": "Vehicle trouble",
+    "scene": "car",
+    "accent": "build",
+    "tags": "travel",
+    "group": "Travel & nature",
+    "image": "assets/images/adhkar/vehicle_trouble.png"
+  },
+  {
+    "id": 100,
+    "title": "Saying goodbye",
+    "scene": "luggage",
+    "accent": "waving_hand",
+    "tags": "travel",
+    "group": "Travel & nature",
+    "image": "assets/images/adhkar/saying_goodbye.png"
+  },
+  {
+    "id": 101,
+    "title": "For a traveler",
+    "scene": "luggage",
+    "accent": "favorite",
+    "tags": "journey",
+    "group": "Travel & nature",
+    "image": "assets/images/adhkar/for_a_traveler.png"
+  },
+  {
+    "id": 102,
+    "title": "Praise on a journey",
+    "scene": "car",
+    "accent": "north_east",
+    "tags": "travel takbir",
+    "group": "Travel & nature",
+    "image": "assets/images/adhkar/praise_on_a_journey.png"
+  },
+  {
+    "id": 103,
+    "title": "Dawn on the road",
+    "scene": "car",
+    "accent": "wb_sunny",
+    "tags": "travel",
+    "group": "Travel & nature",
+    "image": "assets/images/adhkar/dawn_on_the_road.png"
+  },
+  {
+    "id": 104,
+    "title": "Rest stop",
+    "scene": "car",
+    "accent": "pause",
+    "tags": "travel layover",
+    "group": "Travel & nature",
+    "image": "assets/images/adhkar/rest_stop.png"
+  },
+  {
+    "id": 105,
+    "title": "Returning home",
+    "scene": "car",
+    "accent": "home",
+    "tags": "travel",
+    "group": "Travel & nature",
+    "image": "assets/images/adhkar/returning_home.png"
+  },
+  {
+    "id": 106,
+    "title": "Good or bad news",
+    "scene": "newspaper",
+    "accent": "favorite",
+    "tags": "happy sad",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/good_or_bad_news.png"
+  },
+  {
+    "id": 107,
+    "title": "Sending blessings",
+    "scene": "menu_book",
+    "accent": "favorite",
+    "tags": "prophet salawat",
+    "group": "Prayer",
+    "image": "assets/images/adhkar/sending_blessings.png"
+  },
+  {
+    "id": 108,
+    "title": "Greeting others",
+    "scene": "waving_hand",
+    "accent": "chat",
+    "tags": "salam peace",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/greeting_others.png"
+  },
+  {
+    "id": 109,
+    "title": "Reply to greetings",
+    "scene": "waving_hand",
+    "accent": "reply",
+    "tags": "salam peace",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/reply_to_greetings.png"
+  },
+  {
+    "id": 110,
+    "title": "Rooster or donkey",
+    "scene": "agriculture",
+    "accent": "wb_sunny",
+    "tags": "animals",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/rooster_or_donkey.png"
+  },
+  {
+    "id": 111,
+    "title": "Dogs at night",
+    "scene": "pets",
+    "accent": "nightlight",
+    "tags": "barking",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/dogs_at_night.png"
+  },
+  {
+    "id": 112,
+    "title": "Hurtful words",
+    "scene": "chat",
+    "accent": "healing",
+    "tags": "speech",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/hurtful_words.png"
+  },
+  {
+    "id": 113,
+    "title": "Praising others",
+    "scene": "record_voice_over",
+    "accent": "star",
+    "tags": "praise",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/praising_others.png"
+  },
+  {
+    "id": 114,
+    "title": "Receiving praise",
+    "scene": "person",
+    "accent": "star",
+    "tags": "praise",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/receiving_praise.png"
+  },
+  {
+    "id": 115,
+    "title": "Talbiyah",
+    "scene": "luggage",
+    "accent": "mosque",
+    "tags": "hajj umrah",
+    "group": "Travel & nature",
+    "image": "assets/images/adhkar/talbiyah.png"
+  },
+  {
+    "id": 116,
+    "title": "Black Stone",
+    "scene": "diamond",
+    "accent": "touch_app",
+    "tags": "hajj tawaf",
+    "group": "Travel & nature",
+    "image": "assets/images/adhkar/black_stone.png"
+  },
+  {
+    "id": 117,
+    "title": "Yemeni Corner",
+    "scene": "explore",
+    "accent": "diamond",
+    "tags": "hajj tawaf",
+    "group": "Travel & nature",
+    "image": "assets/images/adhkar/yemeni_corner.png"
+  },
+  {
+    "id": 118,
+    "title": "Safa & Marwah",
+    "scene": "landscape",
+    "accent": "swap_horiz",
+    "tags": "hajj umrah",
+    "group": "Travel & nature",
+    "image": "assets/images/adhkar/safa_marwah.png"
+  },
+  {
+    "id": 119,
+    "title": "Day of Arafah",
+    "scene": "landscape",
+    "accent": "wb_sunny",
+    "tags": "arafat hajj",
+    "group": "Travel & nature",
+    "image": "assets/images/adhkar/day_of_arafah.png"
+  },
+  {
+    "id": 120,
+    "title": "Muzdalifah",
+    "scene": "landscape",
+    "accent": "nightlight",
+    "tags": "hajj",
+    "group": "Travel & nature",
+    "image": "assets/images/adhkar/muzdalifah.png"
+  },
+  {
+    "id": 121,
+    "title": "Mina",
+    "scene": "view_column",
+    "accent": "landscape",
+    "tags": "hajj",
+    "group": "Travel & nature",
+    "image": "assets/images/adhkar/mina.png"
+  },
+  {
+    "id": 122,
+    "title": "Surprise",
+    "scene": "auto_awesome",
+    "accent": "priority_high",
+    "tags": "startled",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/surprise.png"
+  },
+  {
+    "id": 123,
+    "title": "Joy",
+    "scene": "wb_sunny",
+    "accent": "favorite",
+    "tags": "pleased",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/joy.png"
+  },
+  {
+    "id": 124,
+    "title": "Physical pain",
+    "scene": "healing",
+    "accent": "pan_tool",
+    "tags": "health ruqyah",
+    "group": "Protection",
+    "image": "assets/images/adhkar/physical_pain.png"
+  },
+  {
+    "id": 125,
+    "title": "Evil eye",
+    "scene": "visibility",
+    "accent": "shield",
+    "tags": "hasad protection",
+    "group": "Protection",
+    "image": "assets/images/adhkar/evil_eye.png"
+  },
+  {
+    "id": 126,
+    "title": "Feeling afraid",
+    "scene": "shield",
+    "accent": "nightlight",
+    "tags": "fear",
+    "group": "Protection",
+    "image": "assets/images/adhkar/feeling_afraid.png"
+  },
+  {
+    "id": 127,
+    "title": "Sacrifice",
+    "scene": "grass",
+    "accent": "pets",
+    "tags": "animal",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/sacrifice.png"
+  },
+  {
+    "id": 128,
+    "title": "Against evil plots",
+    "scene": "shield",
+    "accent": "bolt",
+    "tags": "devil protection",
+    "group": "Protection",
+    "image": "assets/images/adhkar/against_evil_plots.png"
+  },
+  {
+    "id": 129,
+    "title": "Seeking forgiveness",
+    "scene": "favorite",
+    "accent": "water_drop",
+    "tags": "istighfar repentance",
+    "group": "Protection",
+    "image": "assets/images/adhkar/seeking_forgiveness.png"
+  },
+  {
+    "id": 130,
+    "title": "Praise of Allah",
+    "scene": "beads",
+    "accent": "auto_awesome",
+    "tags": "tasbih tahmid takbir dhikr",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/praise_of_allah.png"
+  },
+  {
+    "id": 131,
+    "title": "Counting on fingers",
+    "scene": "beads",
+    "accent": "pan_tool",
+    "tags": "tasbih",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/counting_on_fingers.png"
+  },
+  {
+    "id": 132,
+    "title": "Good manners",
+    "scene": "groups",
+    "accent": "favorite",
+    "tags": "community",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/good_manners.png"
+  },
+  {
+    "id": 133,
+    "title": "Morning",
+    "scene": "wb_sunny",
+    "accent": "grass",
+    "tags": "morning adhkar sunrise sayyid istighfar",
+    "group": "Daily",
+    "image": "assets/images/adhkar/morning.png"
+  },
+  {
+    "id": 134,
+    "title": "Evening",
+    "scene": "nightlight",
+    "accent": "star",
+    "tags": "evening adhkar sunset sayyid istighfar",
+    "group": "Daily",
+    "image": "assets/images/adhkar/evening.png"
+  },
+  {
+    "id": 135,
+    "title": "Drinking milk",
+    "scene": "glass",
+    "accent": "water_drop",
+    "tags": "drink milk food",
+    "group": "Home & food",
+    "image": "assets/images/adhkar/drinking_milk.png"
+  },
+  {
+    "id": 136,
+    "title": "Steadfast hearts",
+    "scene": "favorite",
+    "accent": "anchor",
+    "tags": "guidance faith",
+    "group": "Protection",
+    "image": "assets/images/adhkar/steadfast_hearts.png",
+    "extras": [
+      {
+        "index": 1,
+        "arabic": "يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِى عَلَى دِينِكَ",
+        "latin": "ya muqallibal-qulubi thabbit qalbi 'ala dinik",
+        "translation": "O Changer of the hearts, make my heart firm upon Your religion.",
+        "source": "HR. at-Tirmidzi, No. 3522 and Ahmad, 6: 315",
+        "title": "Dua To Make Heart Firm Upon Deen #1"
+      },
+      {
+        "index": 2,
+        "arabic": "اللَّهُمَّ مُصَرِّفَ الْقُلُوبِ صَرِّفْ قُلُوبَنَا عَلَى طَاعَتِكَ",
+        "latin": "allahumma musarrifal-qulubi sarrif qulubana 'ala ta'atik",
+        "translation": "O Allah! Controller of the hearts, direct our hearts to Your obedience.",
+        "source": "HR. Muslim No. 2654",
+        "title": "Dua To Make Heart Firm Upon Deen #2"
+      }
+    ]
+  },
+  {
+    "id": 137,
+    "title": "Well-being",
+    "scene": "favorite",
+    "accent": "health_and_safety",
+    "tags": "health protection",
+    "group": "Protection",
+    "image": "assets/images/adhkar/well_being.png",
+    "extras": [
+      {
+        "index": 4,
+        "arabic": "اللَّهُمَّ إِنِّى أَعُوذُ بِكَ مِنْ زَوَالِ نِعْمَتِكَ وَتَحَوُّلِ عَافِيَتِكَ وَفُجَاءَةِ نِقْمَتِكَ وَجَمِيعِ سَخَطِكَ",
+        "latin": "allahumma inni a'udhu bika min zawali ni'matik, wa tahawwuli 'afiyatik, wa fuja'ati niqmatik, wa jami'i sakhatik",
+        "translation": "O Allah, I seek refuge in You from the loss of the pleasures that You have bestowed, from changes in the health that You have bestowed, from Your sudden torment, and from all Your wrath.",
+        "source": "HR. Muslim No. 2739",
+        "title": "Dua To Seek Refuge Against The Loss Of Pleasure"
+      },
+      {
+        "index": 5,
+        "arabic": "اللَّهُمَّ إِنِّي أَعُوْذُ بِكَ مِنْ جَهْدِ البَلاَءِ ، وَدَرَكِ الشَّقَاءِ ، وَسُوءِ القَضَاءِ ، وَشَمَاتَةِ الأَعْدَاء",
+        "latin": "allahumma inni a'udhu bika min jahdil-bala', wa darakish-shaqa', wa su'il-qada', wa shamatatil-a'da'",
+        "translation": "O Allah, I seek refuge in You from severe calamity, being overtaken by misery, evil destiny, and the triumphant mockery of enemies.",
+        "source": "HR. al-Bukhari: 6616, Muslim: 2707",
+        "title": "Dua To Resist Affliction"
+      }
+    ]
+  },
+  {
+    "id": 138,
+    "title": "Good character",
+    "scene": "mirror",
+    "accent": "favorite",
+    "tags": "mirror reflection appearance manners",
+    "group": "Family & life",
+    "image": "assets/images/adhkar/good_character.png",
+    "extras": [
+      {
+        "index": 34,
+        "arabic": "اللَّهُمَّ كَمَا حَسَّنْتَ خَلْقِي فَحَسِّنْ خُلُقِي",
+        "latin": "allahumma kama hassanta khalqi fahassin khuluqi",
+        "translation": "O Allah, just as You have made my external form good, make my character good as well.",
+        "source": "HR. Ahmad, authenticated by al-Albani in al-Irwa', 1/115",
+        "title": "Supplication for Good Character"
+      }
+    ]
+  }
+]

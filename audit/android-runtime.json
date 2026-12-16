@@ -1,0 +1,1083 @@
+{
+    "debug": {
+        "modules": [
+            "androidx.activity:activity-ktx:1.8.1",
+            "androidx.activity:activity:1.8.1",
+            "androidx.annotation:annotation-experimental:1.4.0",
+            "androidx.annotation:annotation-jvm:1.9.1",
+            "androidx.annotation:annotation:1.9.1",
+            "androidx.appcompat:appcompat-resources:1.1.0",
+            "androidx.appcompat:appcompat:1.1.0",
+            "androidx.arch.core:core-common:2.2.0",
+            "androidx.arch.core:core-runtime:2.2.0",
+            "androidx.asynclayoutinflater:asynclayoutinflater:1.0.0",
+            "androidx.collection:collection-ktx:1.1.0",
+            "androidx.collection:collection:1.1.0",
+            "androidx.concurrent:concurrent-futures:1.1.0",
+            "androidx.coordinatorlayout:coordinatorlayout:1.0.0",
+            "androidx.core:core-ktx:1.13.1",
+            "androidx.core:core:1.13.1",
+            "androidx.cursoradapter:cursoradapter:1.0.0",
+            "androidx.customview:customview:1.1.0",
+            "androidx.datastore:datastore-android:1.2.0",
+            "androidx.datastore:datastore-core-android:1.2.0",
+            "androidx.datastore:datastore-core-okio-jvm:1.2.0",
+            "androidx.datastore:datastore-core-okio:1.2.0",
+            "androidx.datastore:datastore-core:1.2.0",
+            "androidx.datastore:datastore-preferences-android:1.2.0",
+            "androidx.datastore:datastore-preferences-core-android:1.2.0",
+            "androidx.datastore:datastore-preferences-core:1.2.0",
+            "androidx.datastore:datastore-preferences-external-protobuf:1.2.0",
+            "androidx.datastore:datastore-preferences-proto:1.2.0",
+            "androidx.datastore:datastore-preferences:1.2.0",
+            "androidx.datastore:datastore:1.2.0",
+            "androidx.documentfile:documentfile:1.0.0",
+            "androidx.drawerlayout:drawerlayout:1.0.0",
+            "androidx.fragment:fragment-ktx:1.7.1",
+            "androidx.fragment:fragment:1.7.1",
+            "androidx.interpolator:interpolator:1.0.0",
+            "androidx.legacy:legacy-support-core-ui:1.0.0",
+            "androidx.legacy:legacy-support-core-utils:1.0.0",
+            "androidx.lifecycle:lifecycle-common-java8:2.7.0",
+            "androidx.lifecycle:lifecycle-common:2.7.0",
+            "androidx.lifecycle:lifecycle-livedata-core-ktx:2.7.0",
+            "androidx.lifecycle:lifecycle-livedata-core:2.7.0",
+            "androidx.lifecycle:lifecycle-livedata:2.7.0",
+            "androidx.lifecycle:lifecycle-process:2.7.0",
+            "androidx.lifecycle:lifecycle-runtime-ktx:2.7.0",
+            "androidx.lifecycle:lifecycle-runtime:2.7.0",
+            "androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0",
+            "androidx.lifecycle:lifecycle-viewmodel-savedstate:2.7.0",
+            "androidx.lifecycle:lifecycle-viewmodel:2.7.0",
+            "androidx.loader:loader:1.0.0",
+            "androidx.localbroadcastmanager:localbroadcastmanager:1.0.0",
+            "androidx.media:media:1.1.0",
+            "androidx.preference:preference:1.2.1",
+            "androidx.print:print:1.0.0",
+            "androidx.profileinstaller:profileinstaller:1.3.1",
+            "androidx.recyclerview:recyclerview:1.0.0",
+            "androidx.savedstate:savedstate-ktx:1.2.1",
+            "androidx.savedstate:savedstate:1.2.1",
+            "androidx.slidingpanelayout:slidingpanelayout:1.2.0",
+            "androidx.startup:startup-runtime:1.1.1",
+            "androidx.swiperefreshlayout:swiperefreshlayout:1.0.0",
+            "androidx.tracing:tracing:1.2.0",
+            "androidx.transition:transition:1.4.1",
+            "androidx.vectordrawable:vectordrawable-animated:1.1.0",
+            "androidx.vectordrawable:vectordrawable:1.1.0",
+            "androidx.versionedparcelable:versionedparcelable:1.1.1",
+            "androidx.viewpager:viewpager:1.0.0",
+            "androidx.window.extensions.core:core:1.0.0",
+            "androidx.window:window-java:1.2.0",
+            "androidx.window:window:1.2.0",
+            "com.getkeepsafe.relinker:relinker:1.4.5",
+            "com.google.android.gms:play-services-base:18.3.0",
+            "com.google.android.gms:play-services-basement:18.3.0",
+            "com.google.android.gms:play-services-location:21.2.0",
+            "com.google.android.gms:play-services-tasks:18.1.0",
+            "com.google.code.gson:gson:2.8.9",
+            "com.google.guava:listenablefuture:1.0",
+            "com.squareup.okio:okio-jvm:3.9.1",
+            "com.squareup.okio:okio:3.9.1",
+            "io.flutter:arm64_v8a_debug:1.0.0-78fc3012e45889657f72359b005af7beac47ba3d",
+            "io.flutter:armeabi_v7a_debug:1.0.0-78fc3012e45889657f72359b005af7beac47ba3d",
+            "io.flutter:flutter_embedding_debug:1.0.0-78fc3012e45889657f72359b005af7beac47ba3d",
+            "io.flutter:x86_64_debug:1.0.0-78fc3012e45889657f72359b005af7beac47ba3d",
+            "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.0",
+            "org.jetbrains.kotlin:kotlin-stdlib:2.2.20",
+            "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0",
+            "org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.9.0",
+            "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0",
+            "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0",
+            "org.jetbrains.kotlinx:kotlinx-serialization-bom:1.7.3",
+            "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.7.3",
+            "org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3",
+            "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.7.3",
+            "org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3",
+            "org.jetbrains:annotations:23.0.0"
+        ],
+        "projects": [
+            ":app",
+            ":audioplayers_android",
+            ":flutter_local_notifications",
+            ":flutter_native_splash",
+            ":flutter_timezone",
+            ":geolocator_android",
+            ":path_provider_android",
+            ":shared_preferences_android"
+        ],
+        "artifacts": [
+            {
+                "module": "androidx.activity:activity-ktx:1.8.1",
+                "name": "activity-ktx-1.8.1.aar",
+                "sha256": "9f77caa2bbec7ceefa5c931e2f223c2b386a594ee0442d168dfeaf1c850aeb9d"
+            },
+            {
+                "module": "androidx.activity:activity:1.8.1",
+                "name": "activity-1.8.1.aar",
+                "sha256": "66bc2c13bd91fb8ea09e445b21f784d3e5d3a9ec9b180cd07e0e9208c2f939c6"
+            },
+            {
+                "module": "androidx.annotation:annotation-experimental:1.4.0",
+                "name": "annotation-experimental-1.4.0.aar",
+                "sha256": "c6eb7e676011ec65b32428373d450debdfc45179c4f8b3a752174fb87c17b08a"
+            },
+            {
+                "module": "androidx.annotation:annotation-jvm:1.9.1",
+                "name": "annotation-jvm-1.9.1.jar",
+                "sha256": "1e343917ebf27ba96fe4dc52b1cad7fd32b738fbc6355bb6cd5b3b305d7212d0"
+            },
+            {
+                "module": "androidx.appcompat:appcompat-resources:1.1.0",
+                "name": "appcompat-resources-1.1.0.aar",
+                "sha256": "19944d32b46551a17c347e21894b95837fbd7baaafc9e2082794344f222f7361"
+            },
+            {
+                "module": "androidx.appcompat:appcompat:1.1.0",
+                "name": "appcompat-1.1.0.aar",
+                "sha256": "8d7299bca44cb3bdf17f5595766acbf459fc81fee223e8686cc6acd3a42ab5c0"
+            },
+            {
+                "module": "androidx.arch.core:core-common:2.2.0",
+                "name": "core-common-2.2.0.jar",
+                "sha256": "65308a06b1c00ee186cb9e19321383f043b993813f1522c47f4a3e3303bdba41"
+            },
+            {
+                "module": "androidx.arch.core:core-runtime:2.2.0",
+                "name": "core-runtime-2.2.0.aar",
+                "sha256": "a1be5e0caa2b07623862af6ae21b3ab0718123245184d0e30dea81b53f990a47"
+            },
+            {
+                "module": "androidx.asynclayoutinflater:asynclayoutinflater:1.0.0",
+                "name": "asynclayoutinflater-1.0.0.aar",
+                "sha256": "f7eab60c57addd94bb06275832fe7600611beaaae1a1ec597c231956faf96c8b"
+            },
+            {
+                "module": "androidx.collection:collection-ktx:1.1.0",
+                "name": "collection-ktx-1.1.0.jar",
+                "sha256": "2bfc54475c047131913361f56d0f7f019c6e5bee53eeb0eb7d94a7c499a05227"
+            },
+            {
+                "module": "androidx.collection:collection:1.1.0",
+                "name": "collection-1.1.0.jar",
+                "sha256": "632a0e5407461de774409352940e292a291037724207a787820c77daf7d33b72"
+            },
+            {
+                "module": "androidx.concurrent:concurrent-futures:1.1.0",
+                "name": "concurrent-futures-1.1.0.jar",
+                "sha256": "0ce067c514a0d1049d1bebdf709e344ed3266fe9744275682937cdcb13334e9e"
+            },
+            {
+                "module": "androidx.coordinatorlayout:coordinatorlayout:1.0.0",
+                "name": "coordinatorlayout-1.0.0.aar",
+                "sha256": "e508c695489493374d942bf7b4ee02abf7571d25aac4c622e57d6cd5cd29eb73"
+            },
+            {
+                "module": "androidx.core:core-ktx:1.13.1",
+                "name": "core-ktx-1.13.1.aar",
+                "sha256": "19ba50d094c7368ede1b4ccf1195ceb83e35970736593f823e5af716f8d05d70"
+            },
+            {
+                "module": "androidx.core:core:1.13.1",
+                "name": "core-1.13.1.aar",
+                "sha256": "2c27de199535675005553066597a4b20fa1eea7c228ab4ef6b32b5fe39ca1f59"
+            },
+            {
+                "module": "androidx.core:core:1.13.1",
+                "name": "core-1.13.1.aar",
+                "sha256": "2c27de199535675005553066597a4b20fa1eea7c228ab4ef6b32b5fe39ca1f59"
+            },
+            {
+                "module": "androidx.cursoradapter:cursoradapter:1.0.0",
+                "name": "cursoradapter-1.0.0.aar",
+                "sha256": "a81c8fe78815fa47df5b749deb52727ad11f9397da58b16017f4eb2c11e28564"
+            },
+            {
+                "module": "androidx.customview:customview:1.1.0",
+                "name": "customview-1.1.0.aar",
+                "sha256": "01f76ab043770a97b054046f9815717b82ce0355c02967d16c61981359dc189a"
+            },
+            {
+                "module": "androidx.datastore:datastore-android:1.2.0",
+                "name": "datastore.aar",
+                "sha256": "db3e04ca1ee9abd7748000116d460ca60ad6ed2e4d2cd5bae6821e7d9b269b9b"
+            },
+            {
+                "module": "androidx.datastore:datastore-core-android:1.2.0",
+                "name": "datastore-core.aar",
+                "sha256": "f30eba14b55a924db7ced577b9c38eb4b6701081002a495388005efda07c36d5"
+            },
+            {
+                "module": "androidx.datastore:datastore-core-okio-jvm:1.2.0",
+                "name": "datastore-core-okio-jvm-1.2.0.jar",
+                "sha256": "7ade6239a67674834f5724428e772c4176229ed30be253ac7e52082a2907ee05"
+            },
+            {
+                "module": "androidx.datastore:datastore-preferences-android:1.2.0",
+                "name": "datastore-preferences.aar",
+                "sha256": "b4599b60fb392a60a4b89d16551445dc002c834fa568ae573567f8ab3bf97564"
+            },
+            {
+                "module": "androidx.datastore:datastore-preferences-core-android:1.2.0",
+                "name": "datastore-preferences-core.aar",
+                "sha256": "54500fc9988846535f6daa33d10631465ea9cdc59ad70f5d68958f992146d5bf"
+            },
+            {
+                "module": "androidx.datastore:datastore-preferences-external-protobuf:1.2.0",
+                "name": "datastore-preferences-external-protobuf-1.2.0.jar",
+                "sha256": "4f09ba7fca2a073a5c5527a9b637582b93e262c2b6a89977c584d28cea838ebc"
+            },
+            {
+                "module": "androidx.datastore:datastore-preferences-proto:1.2.0",
+                "name": "datastore-preferences-proto-1.2.0.jar",
+                "sha256": "d9bbd94f78e9a6c93308eed26b8a7ed46b1f128a19c282fe36f96804e9d7c184"
+            },
+            {
+                "module": "androidx.documentfile:documentfile:1.0.0",
+                "name": "documentfile-1.0.0.aar",
+                "sha256": "865a061ef2fad16522f8433536b8d47208c46ff7c7745197dfa1eeb481869487"
+            },
+            {
+                "module": "androidx.drawerlayout:drawerlayout:1.0.0",
+                "name": "drawerlayout-1.0.0.aar",
+                "sha256": "9402442cdc5a43cf62fb14f8cf98c63342d4d9d9b805c8033c6cf7e802749ac1"
+            },
+            {
+                "module": "androidx.fragment:fragment-ktx:1.7.1",
+                "name": "fragment-ktx-1.7.1.aar",
+                "sha256": "8facb90718cf525eaffe6d1bd6145dff156d6ae51d3c1f8202cd058ef881f62a"
+            },
+            {
+                "module": "androidx.fragment:fragment:1.7.1",
+                "name": "fragment-1.7.1.aar",
+                "sha256": "7ddebe9d830a04963733dcb340cab4bac1e69dfca797a6d59aa7bc56282150af"
+            },
+            {
+                "module": "androidx.fragment:fragment:1.7.1",
+                "name": "fragment-1.7.1.aar",
+                "sha256": "7ddebe9d830a04963733dcb340cab4bac1e69dfca797a6d59aa7bc56282150af"
+            },
+            {
+                "module": "androidx.interpolator:interpolator:1.0.0",
+                "name": "interpolator-1.0.0.aar",
+                "sha256": "33193135a64fe21fa2c35eec6688f1a76e512606c0fc83dc1b689e37add7732a"
+            },
+            {
+                "module": "androidx.legacy:legacy-support-core-ui:1.0.0",
+                "name": "legacy-support-core-ui-1.0.0.aar",
+                "sha256": "0d1260c6e7e6a337f875df71b516931e703f716e90889817cd3a20fa5ac3d947"
+            },
+            {
+                "module": "androidx.legacy:legacy-support-core-utils:1.0.0",
+                "name": "legacy-support-core-utils-1.0.0.aar",
+                "sha256": "a7edcf01d5b52b3034073027bc4775b78a4764bb6202bb91d61c829add8dd1c7"
+            },
+            {
+                "module": "androidx.lifecycle:lifecycle-common-java8:2.7.0",
+                "name": "lifecycle-common-java8-2.7.0.jar",
+                "sha256": "c6deada2fac53b8ea6523dbda77597b128006674616f140f04df23264c6d1aa3"
+            },
+            {
+                "module": "androidx.lifecycle:lifecycle-common:2.7.0",
+                "name": "lifecycle-common-2.7.0.jar",
+                "sha256": "533ded8ee0645a18f6653da53fe1ec5a15430e7f36a737d45e410531f30f3318"
+            },
+            {
+                "module": "androidx.lifecycle:lifecycle-livedata-core-ktx:2.7.0",
+                "name": "lifecycle-livedata-core-ktx-2.7.0.aar",
+                "sha256": "a97f4c2191ebdd32f99ac229597bd1a92446b01cd1a088d13494cc05cabf0def"
+            },
+            {
+                "module": "androidx.lifecycle:lifecycle-livedata-core:2.7.0",
+                "name": "lifecycle-livedata-core-2.7.0.aar",
+                "sha256": "af8e11b87e030d6e3107ed39adcf01fa10d6259eb15c43cba6e7b4e3ffaedf27"
+            },
+            {
+                "module": "androidx.lifecycle:lifecycle-livedata:2.7.0",
+                "name": "lifecycle-livedata-2.7.0.aar",
+                "sha256": "9affa24c6160dc8cadaac9422d4f714e5009537d0243afc4bc74b5b7cf0de4ad"
+            },
+            {
+                "module": "androidx.lifecycle:lifecycle-process:2.7.0",
+                "name": "lifecycle-process-2.7.0.aar",
+                "sha256": "6fb33d9473a4933da9d98a0b12b606127e80681bd9b90309ccd2c2230863b939"
+            },
+            {
+                "module": "androidx.lifecycle:lifecycle-runtime-ktx:2.7.0",
+                "name": "lifecycle-runtime-ktx-2.7.0.aar",
+                "sha256": "ef7033b15db27569771c3c0aeb6f92392b5654216195fe74136ea3e108912ad4"
+            },
+            {
+                "module": "androidx.lifecycle:lifecycle-runtime:2.7.0",
+                "name": "lifecycle-runtime-2.7.0.aar",
+                "sha256": "81c6fb1dbb6a3cd7dc827d7b08e1c8142ed3a400a3422441108480e22f8937c4"
+            },
+            {
+                "module": "androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0",
+                "name": "lifecycle-viewmodel-ktx-2.7.0.aar",
+                "sha256": "b492dbfc85926471367112f6d0e5d2c9991e855c5421ab37399396cc0123e2af"
+            },
+            {
+                "module": "androidx.lifecycle:lifecycle-viewmodel-savedstate:2.7.0",
+                "name": "lifecycle-viewmodel-savedstate-2.7.0.aar",
+                "sha256": "57c578862e219e360c6957ff0bca6f169707b1e5582d4fa593e284f7f63e33f6"
+            },
+            {
+                "module": "androidx.lifecycle:lifecycle-viewmodel:2.7.0",
+                "name": "lifecycle-viewmodel-2.7.0.aar",
+                "sha256": "4e1d92e289920cd7b50e3671b9191bd413407349cda6f602b0285464f41c1c82"
+            },
+            {
+                "module": "androidx.lifecycle:lifecycle-viewmodel:2.7.0",
+                "name": "lifecycle-viewmodel-2.7.0.aar",
+                "sha256": "4e1d92e289920cd7b50e3671b9191bd413407349cda6f602b0285464f41c1c82"
+            },
+            {
+                "module": "androidx.loader:loader:1.0.0",
+                "name": "loader-1.0.0.aar",
+                "sha256": "11f735cb3b55c458d470bed9e25254375b518b4b1bad6926783a7026db0f5025"
+            },
+            {
+                "module": "androidx.localbroadcastmanager:localbroadcastmanager:1.0.0",
+                "name": "localbroadcastmanager-1.0.0.aar",
+                "sha256": "e71c328ceef5c4a7d76f2d86df1b65d65fe2acf868b1a4efd84a3f34336186d8"
+            },
+            {
+                "module": "androidx.media:media:1.1.0",
+                "name": "media-1.1.0.aar",
+                "sha256": "dfbb35baa71fb3c5ba3bf7f37d06cc7e9be6830c276e24301a525922a6e143d0"
+            },
+            {
+                "module": "androidx.preference:preference:1.2.1",
+                "name": "preference-1.2.1.aar",
+                "sha256": "40ca8adfdb7effb61facb39bd9ca2e2f3a40d106743b0cd6dc9e21e8bedd4f85"
+            },
+            {
+                "module": "androidx.print:print:1.0.0",
+                "name": "print-1.0.0.aar",
+                "sha256": "1d5c7f3135a1bba661fc373fd72e11eb0a4adbb3396787826dd8e4190d5d9edd"
+            },
+            {
+                "module": "androidx.profileinstaller:profileinstaller:1.3.1",
+                "name": "profileinstaller-1.3.1.aar",
+                "sha256": "d0e402ec31f24028a1dc7eb6a0a3f9d9635c1459392cd734396343b73d673948"
+            },
+            {
+                "module": "androidx.recyclerview:recyclerview:1.0.0",
+                "name": "recyclerview-1.0.0.aar",
+                "sha256": "06956fb1ac014027ca9d2b40469a4b42aa61b4957bb11848e1ff352701ab4548"
+            },
+            {
+                "module": "androidx.savedstate:savedstate-ktx:1.2.1",
+                "name": "savedstate-ktx-1.2.1.aar",
+                "sha256": "8553f87e7136c24ec5243560f48f1c32cba56daa77722f89589a5cafcb8f7894"
+            },
+            {
+                "module": "androidx.savedstate:savedstate:1.2.1",
+                "name": "savedstate-1.2.1.aar",
+                "sha256": "21a7d4bcf6bdb94ad7b9283801529300b4fbb8808ca4f191e0cdce6fd8e4705a"
+            },
+            {
+                "module": "androidx.slidingpanelayout:slidingpanelayout:1.2.0",
+                "name": "slidingpanelayout-1.2.0.aar",
+                "sha256": "5f53339be2a4f90a9abea3571dd59e70a8a49e7f15dd82974a3898b4652e8714"
+            },
+            {
+                "module": "androidx.slidingpanelayout:slidingpanelayout:1.2.0",
+                "name": "slidingpanelayout-1.2.0.aar",
+                "sha256": "5f53339be2a4f90a9abea3571dd59e70a8a49e7f15dd82974a3898b4652e8714"
+            },
+            {
+                "module": "androidx.startup:startup-runtime:1.1.1",
+                "name": "startup-runtime-1.1.1.aar",
+                "sha256": "e0a6329a371262fe4c450372b70fdaf33b769ef6917094723787cfce896b1dd3"
+            },
+            {
+                "module": "androidx.swiperefreshlayout:swiperefreshlayout:1.0.0",
+                "name": "swiperefreshlayout-1.0.0.aar",
+                "sha256": "9761b3a809c9b093fd06a3c4bbc645756dec0e95b5c9da419bc9f2a3f3026e8d"
+            },
+            {
+                "module": "androidx.tracing:tracing:1.2.0",
+                "name": "tracing-1.2.0.aar",
+                "sha256": "6faa90390d1fdbf0adb9a99bf99de67b94c6c6f35aea9510593a9d17973736a2"
+            },
+            {
+                "module": "androidx.transition:transition:1.4.1",
+                "name": "transition-1.4.1.aar",
+                "sha256": "36d28d9ec33a8c64313842bce99c95736da5b27a6b3a513639050de82f075726"
+            },
+            {
+                "module": "androidx.vectordrawable:vectordrawable-animated:1.1.0",
+                "name": "vectordrawable-animated-1.1.0.aar",
+                "sha256": "76da2c502371d9c38054df5e2b248d00da87809ed058f3363eae87ce5e2403f8"
+            },
+            {
+                "module": "androidx.vectordrawable:vectordrawable:1.1.0",
+                "name": "vectordrawable-1.1.0.aar",
+                "sha256": "46fd633ac01b49b7fcabc263bf098c5a8b9e9a69774d234edcca04fb02df8e26"
+            },
+            {
+                "module": "androidx.versionedparcelable:versionedparcelable:1.1.1",
+                "name": "versionedparcelable-1.1.1.aar",
+                "sha256": "57e8d93260d18d5b9007c9eed3c64ad159de90c8609ebfc74a347cbd514535a4"
+            },
+            {
+                "module": "androidx.viewpager:viewpager:1.0.0",
+                "name": "viewpager-1.0.0.aar",
+                "sha256": "147af4e14a1984010d8f155e5e19d781f03c1d70dfed02a8e0d18428b8fc8682"
+            },
+            {
+                "module": "androidx.window.extensions.core:core:1.0.0",
+                "name": "core-1.0.0.aar",
+                "sha256": "3100854b2dc0de5c4d88b47e1c5db30801770c821dca28189443b7624f4008ae"
+            },
+            {
+                "module": "androidx.window:window-java:1.2.0",
+                "name": "window-java-1.2.0.aar",
+                "sha256": "e3defb5ee3857757505d7ad66275dc3a0b014169301b89d6e4eec03b0e45bcab"
+            },
+            {
+                "module": "androidx.window:window:1.2.0",
+                "name": "window-1.2.0.aar",
+                "sha256": "a834c217d973112777533daf1281dab33bd778fadd2d66bebc39b5fe81a890ac"
+            },
+            {
+                "module": "com.getkeepsafe.relinker:relinker:1.4.5",
+                "name": "relinker-1.4.5.aar",
+                "sha256": "b03b4d113a9fef79400ae854c17757c2915725e6ffd1d61116eadaeb5613374a"
+            },
+            {
+                "module": "com.google.android.gms:play-services-base:18.3.0",
+                "name": "play-services-base-18.3.0.aar",
+                "sha256": "94066a46047e3d593eb652383e7767e0630385ecd75133e68c21124aa96b8dc2"
+            },
+            {
+                "module": "com.google.android.gms:play-services-basement:18.3.0",
+                "name": "play-services-basement-18.3.0.aar",
+                "sha256": "6c11ae3eb2dd7f17373f919c4c557a70e4cf891bc0c9b66926a0a6445d654352"
+            },
+            {
+                "module": "com.google.android.gms:play-services-location:21.2.0",
+                "name": "play-services-location-21.2.0.aar",
+                "sha256": "bcb06d69ca8a44b358388e0c20e50fe15a58b593a4cb99c8cd24f6e0115baad6"
+            },
+            {
+                "module": "com.google.android.gms:play-services-tasks:18.1.0",
+                "name": "play-services-tasks-18.1.0.aar",
+                "sha256": "d60575eae39350e6234858bc9d7d775375707ae82a684e6caf7f3e41a12e25a2"
+            },
+            {
+                "module": "com.google.code.gson:gson:2.8.9",
+                "name": "gson-2.8.9.jar",
+                "sha256": "d3999291855de495c94c743761b8ab5176cfeabe281a5ab0d8e8d45326fd703e"
+            },
+            {
+                "module": "com.google.guava:listenablefuture:1.0",
+                "name": "listenablefuture-1.0.jar",
+                "sha256": "e4ad7607e5c0477c6f890ef26a49cb8d1bb4dffb650bab4502afee64644e3069"
+            },
+            {
+                "module": "com.squareup.okio:okio-jvm:3.9.1",
+                "name": "okio-jvm-3.9.1.jar",
+                "sha256": "fe6fe91378f9bfa7b08c3864828ce418005cf28acca12e8847eb65c565c37500"
+            },
+            {
+                "module": "io.flutter:arm64_v8a_debug:1.0.0-78fc3012e45889657f72359b005af7beac47ba3d",
+                "name": "arm64_v8a_debug-1.0.0-78fc3012e45889657f72359b005af7beac47ba3d.jar",
+                "sha256": "e67b408eb4ccd3669eb4798def4e7bd8e9d2bf5682e16e6ad8fe5545a97c7149"
+            },
+            {
+                "module": "io.flutter:armeabi_v7a_debug:1.0.0-78fc3012e45889657f72359b005af7beac47ba3d",
+                "name": "armeabi_v7a_debug-1.0.0-78fc3012e45889657f72359b005af7beac47ba3d.jar",
+                "sha256": "26067bd85fffa05eef0eb30c65c764d65a6e7832cf181d0000acd85117a7af6c"
+            },
+            {
+                "module": "io.flutter:flutter_embedding_debug:1.0.0-78fc3012e45889657f72359b005af7beac47ba3d",
+                "name": "flutter_embedding_debug-1.0.0-78fc3012e45889657f72359b005af7beac47ba3d.jar",
+                "sha256": "8122bfea53d097507bfd2f4e9a8bf3c27b81ad7e2b44ddba610ef2a956974ecf"
+            },
+            {
+                "module": "io.flutter:x86_64_debug:1.0.0-78fc3012e45889657f72359b005af7beac47ba3d",
+                "name": "x86_64_debug-1.0.0-78fc3012e45889657f72359b005af7beac47ba3d.jar",
+                "sha256": "158c7899b387a1c69a3d3781b9c75c03ab0ee1192095d5bf0ba670cc36ebbbf1"
+            },
+            {
+                "module": "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.0",
+                "name": "kotlin-stdlib-jdk7-1.8.0.jar",
+                "sha256": "4c889d1d9803f5f2eb6c1592a6b7e62369ac7660c9eee15aba16fec059163666"
+            },
+            {
+                "module": "org.jetbrains.kotlin:kotlin-stdlib:2.2.20",
+                "name": "kotlin-stdlib-2.2.20.jar",
+                "sha256": "8836ccffd3585fadda9901244b20d42901d2f3cd581058d8434e2ffabcf3a3e7"
+            },
+            {
+                "module": "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0",
+                "name": "kotlinx-coroutines-android-1.9.0.jar",
+                "sha256": "bd783acd2f9738845d58380f46f45b5cde95d0cb03027d56725338b26bfc4d72"
+            },
+            {
+                "module": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0",
+                "name": "kotlinx-coroutines-core-jvm-1.9.0.jar",
+                "sha256": "ad89c2892235e670f222d819cb3d81188143cb19a05b59df9889ae4269f5c70a"
+            },
+            {
+                "module": "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.7.3",
+                "name": "kotlinx-serialization-core-jvm-1.7.3.jar",
+                "sha256": "f0adde45864144475385cf4aa7e0b7feb27f61fcf9472665ed98cc971b06b1eb"
+            },
+            {
+                "module": "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.7.3",
+                "name": "kotlinx-serialization-json-jvm-1.7.3.jar",
+                "sha256": "b1e9138499ed8d20375edda3f2b1c95f3103a258eff6af9edc5ea07100f2b29c"
+            },
+            {
+                "module": "org.jetbrains:annotations:23.0.0",
+                "name": "annotations-23.0.0.jar",
+                "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
+            }
+        ],
+        "failures": 0
+    },
+    "release": {
+        "modules": [
+            "androidx.activity:activity-ktx:1.8.1",
+            "androidx.activity:activity:1.8.1",
+            "androidx.annotation:annotation-experimental:1.4.0",
+            "androidx.annotation:annotation-jvm:1.9.1",
+            "androidx.annotation:annotation:1.9.1",
+            "androidx.appcompat:appcompat-resources:1.1.0",
+            "androidx.appcompat:appcompat:1.1.0",
+            "androidx.arch.core:core-common:2.2.0",
+            "androidx.arch.core:core-runtime:2.2.0",
+            "androidx.asynclayoutinflater:asynclayoutinflater:1.0.0",
+            "androidx.collection:collection-ktx:1.1.0",
+            "androidx.collection:collection:1.1.0",
+            "androidx.concurrent:concurrent-futures:1.1.0",
+            "androidx.coordinatorlayout:coordinatorlayout:1.0.0",
+            "androidx.core:core-ktx:1.13.1",
+            "androidx.core:core:1.13.1",
+            "androidx.cursoradapter:cursoradapter:1.0.0",
+            "androidx.customview:customview:1.1.0",
+            "androidx.datastore:datastore-android:1.2.0",
+            "androidx.datastore:datastore-core-android:1.2.0",
+            "androidx.datastore:datastore-core-okio-jvm:1.2.0",
+            "androidx.datastore:datastore-core-okio:1.2.0",
+            "androidx.datastore:datastore-core:1.2.0",
+            "androidx.datastore:datastore-preferences-android:1.2.0",
+            "androidx.datastore:datastore-preferences-core-android:1.2.0",
+            "androidx.datastore:datastore-preferences-core:1.2.0",
+            "androidx.datastore:datastore-preferences-external-protobuf:1.2.0",
+            "androidx.datastore:datastore-preferences-proto:1.2.0",
+            "androidx.datastore:datastore-preferences:1.2.0",
+            "androidx.datastore:datastore:1.2.0",
+            "androidx.documentfile:documentfile:1.0.0",
+            "androidx.drawerlayout:drawerlayout:1.0.0",
+            "androidx.fragment:fragment-ktx:1.7.1",
+            "androidx.fragment:fragment:1.7.1",
+            "androidx.interpolator:interpolator:1.0.0",
+            "androidx.legacy:legacy-support-core-ui:1.0.0",
+            "androidx.legacy:legacy-support-core-utils:1.0.0",
+            "androidx.lifecycle:lifecycle-common-java8:2.7.0",
+            "androidx.lifecycle:lifecycle-common:2.7.0",
+            "androidx.lifecycle:lifecycle-livedata-core-ktx:2.7.0",
+            "androidx.lifecycle:lifecycle-livedata-core:2.7.0",
+            "androidx.lifecycle:lifecycle-livedata:2.7.0",
+            "androidx.lifecycle:lifecycle-process:2.7.0",
+            "androidx.lifecycle:lifecycle-runtime-ktx:2.7.0",
+            "androidx.lifecycle:lifecycle-runtime:2.7.0",
+            "androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0",
+            "androidx.lifecycle:lifecycle-viewmodel-savedstate:2.7.0",
+            "androidx.lifecycle:lifecycle-viewmodel:2.7.0",
+            "androidx.loader:loader:1.0.0",
+            "androidx.localbroadcastmanager:localbroadcastmanager:1.0.0",
+            "androidx.media:media:1.1.0",
+            "androidx.preference:preference:1.2.1",
+            "androidx.print:print:1.0.0",
+            "androidx.profileinstaller:profileinstaller:1.3.1",
+            "androidx.recyclerview:recyclerview:1.0.0",
+            "androidx.savedstate:savedstate-ktx:1.2.1",
+            "androidx.savedstate:savedstate:1.2.1",
+            "androidx.slidingpanelayout:slidingpanelayout:1.2.0",
+            "androidx.startup:startup-runtime:1.1.1",
+            "androidx.swiperefreshlayout:swiperefreshlayout:1.0.0",
+            "androidx.tracing:tracing:1.2.0",
+            "androidx.transition:transition:1.4.1",
+            "androidx.vectordrawable:vectordrawable-animated:1.1.0",
+            "androidx.vectordrawable:vectordrawable:1.1.0",
+            "androidx.versionedparcelable:versionedparcelable:1.1.1",
+            "androidx.viewpager:viewpager:1.0.0",
+            "androidx.window.extensions.core:core:1.0.0",
+            "androidx.window:window-java:1.2.0",
+            "androidx.window:window:1.2.0",
+            "com.getkeepsafe.relinker:relinker:1.4.5",
+            "com.google.android.gms:play-services-base:18.3.0",
+            "com.google.android.gms:play-services-basement:18.3.0",
+            "com.google.android.gms:play-services-location:21.2.0",
+            "com.google.android.gms:play-services-tasks:18.1.0",
+            "com.google.code.gson:gson:2.8.9",
+            "com.google.guava:listenablefuture:1.0",
+            "com.squareup.okio:okio-jvm:3.9.1",
+            "com.squareup.okio:okio:3.9.1",
+            "io.flutter:arm64_v8a_release:1.0.0-78fc3012e45889657f72359b005af7beac47ba3d",
+            "io.flutter:armeabi_v7a_release:1.0.0-78fc3012e45889657f72359b005af7beac47ba3d",
+            "io.flutter:flutter_embedding_release:1.0.0-78fc3012e45889657f72359b005af7beac47ba3d",
+            "io.flutter:x86_64_release:1.0.0-78fc3012e45889657f72359b005af7beac47ba3d",
+            "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.0",
+            "org.jetbrains.kotlin:kotlin-stdlib:2.2.20",
+            "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0",
+            "org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.9.0",
+            "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0",
+            "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0",
+            "org.jetbrains.kotlinx:kotlinx-serialization-bom:1.7.3",
+            "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.7.3",
+            "org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3",
+            "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.7.3",
+            "org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3",
+            "org.jetbrains:annotations:23.0.0"
+        ],
+        "projects": [
+            ":app",
+            ":audioplayers_android",
+            ":flutter_local_notifications",
+            ":flutter_timezone",
+            ":geolocator_android",
+            ":path_provider_android",
+            ":shared_preferences_android"
+        ],
+        "artifacts": [
+            {
+                "module": "androidx.activity:activity-ktx:1.8.1",
+                "name": "activity-ktx-1.8.1.aar",
+                "sha256": "9f77caa2bbec7ceefa5c931e2f223c2b386a594ee0442d168dfeaf1c850aeb9d"
+            },
+            {
+                "module": "androidx.activity:activity:1.8.1",
+                "name": "activity-1.8.1.aar",
+                "sha256": "66bc2c13bd91fb8ea09e445b21f784d3e5d3a9ec9b180cd07e0e9208c2f939c6"
+            },
+            {
+                "module": "androidx.annotation:annotation-experimental:1.4.0",
+                "name": "annotation-experimental-1.4.0.aar",
+                "sha256": "c6eb7e676011ec65b32428373d450debdfc45179c4f8b3a752174fb87c17b08a"
+            },
+            {
+                "module": "androidx.annotation:annotation-jvm:1.9.1",
+                "name": "annotation-jvm-1.9.1.jar",
+                "sha256": "1e343917ebf27ba96fe4dc52b1cad7fd32b738fbc6355bb6cd5b3b305d7212d0"
+            },
+            {
+                "module": "androidx.appcompat:appcompat-resources:1.1.0",
+                "name": "appcompat-resources-1.1.0.aar",
+                "sha256": "19944d32b46551a17c347e21894b95837fbd7baaafc9e2082794344f222f7361"
+            },
+            {
+                "module": "androidx.appcompat:appcompat:1.1.0",
+                "name": "appcompat-1.1.0.aar",
+                "sha256": "8d7299bca44cb3bdf17f5595766acbf459fc81fee223e8686cc6acd3a42ab5c0"
+            },
+            {
+                "module": "androidx.arch.core:core-common:2.2.0",
+                "name": "core-common-2.2.0.jar",
+                "sha256": "65308a06b1c00ee186cb9e19321383f043b993813f1522c47f4a3e3303bdba41"
+            },
+            {
+                "module": "androidx.arch.core:core-runtime:2.2.0",
+                "name": "core-runtime-2.2.0.aar",
+                "sha256": "a1be5e0caa2b07623862af6ae21b3ab0718123245184d0e30dea81b53f990a47"
+            },
+            {
+                "module": "androidx.asynclayoutinflater:asynclayoutinflater:1.0.0",
+                "name": "asynclayoutinflater-1.0.0.aar",
+                "sha256": "f7eab60c57addd94bb06275832fe7600611beaaae1a1ec597c231956faf96c8b"
+            },
+            {
+                "module": "androidx.collection:collection-ktx:1.1.0",
+                "name": "collection-ktx-1.1.0.jar",
+                "sha256": "2bfc54475c047131913361f56d0f7f019c6e5bee53eeb0eb7d94a7c499a05227"
+            },
+            {
+                "module": "androidx.collection:collection:1.1.0",
+                "name": "collection-1.1.0.jar",
+                "sha256": "632a0e5407461de774409352940e292a291037724207a787820c77daf7d33b72"
+            },
+            {
+                "module": "androidx.concurrent:concurrent-futures:1.1.0",
+                "name": "concurrent-futures-1.1.0.jar",
+                "sha256": "0ce067c514a0d1049d1bebdf709e344ed3266fe9744275682937cdcb13334e9e"
+            },
+            {
+                "module": "androidx.coordinatorlayout:coordinatorlayout:1.0.0",
+                "name": "coordinatorlayout-1.0.0.aar",
+                "sha256": "e508c695489493374d942bf7b4ee02abf7571d25aac4c622e57d6cd5cd29eb73"
+            },
+            {
+                "module": "androidx.core:core-ktx:1.13.1",
+                "name": "core-ktx-1.13.1.aar",
+                "sha256": "19ba50d094c7368ede1b4ccf1195ceb83e35970736593f823e5af716f8d05d70"
+            },
+            {
+                "module": "androidx.core:core:1.13.1",
+                "name": "core-1.13.1.aar",
+                "sha256": "2c27de199535675005553066597a4b20fa1eea7c228ab4ef6b32b5fe39ca1f59"
+            },
+            {
+                "module": "androidx.core:core:1.13.1",
+                "name": "core-1.13.1.aar",
+                "sha256": "2c27de199535675005553066597a4b20fa1eea7c228ab4ef6b32b5fe39ca1f59"
+            },
+            {
+                "module": "androidx.cursoradapter:cursoradapter:1.0.0",
+                "name": "cursoradapter-1.0.0.aar",
+                "sha256": "a81c8fe78815fa47df5b749deb52727ad11f9397da58b16017f4eb2c11e28564"
+            },
+            {
+                "module": "androidx.customview:customview:1.1.0",
+                "name": "customview-1.1.0.aar",
+                "sha256": "01f76ab043770a97b054046f9815717b82ce0355c02967d16c61981359dc189a"
+            },
+            {
+                "module": "androidx.datastore:datastore-android:1.2.0",
+                "name": "datastore.aar",
+                "sha256": "db3e04ca1ee9abd7748000116d460ca60ad6ed2e4d2cd5bae6821e7d9b269b9b"
+            },
+            {
+                "module": "androidx.datastore:datastore-core-android:1.2.0",
+                "name": "datastore-core.aar",
+                "sha256": "f30eba14b55a924db7ced577b9c38eb4b6701081002a495388005efda07c36d5"
+            },
+            {
+                "module": "androidx.datastore:datastore-core-okio-jvm:1.2.0",
+                "name": "datastore-core-okio-jvm-1.2.0.jar",
+                "sha256": "7ade6239a67674834f5724428e772c4176229ed30be253ac7e52082a2907ee05"
+            },
+            {
+                "module": "androidx.datastore:datastore-preferences-android:1.2.0",
+                "name": "datastore-preferences.aar",
+                "sha256": "b4599b60fb392a60a4b89d16551445dc002c834fa568ae573567f8ab3bf97564"
+            },
+            {
+                "module": "androidx.datastore:datastore-preferences-core-android:1.2.0",
+                "name": "datastore-preferences-core.aar",
+                "sha256": "54500fc9988846535f6daa33d10631465ea9cdc59ad70f5d68958f992146d5bf"
+            },
+            {
+                "module": "androidx.datastore:datastore-preferences-external-protobuf:1.2.0",
+                "name": "datastore-preferences-external-protobuf-1.2.0.jar",
+                "sha256": "4f09ba7fca2a073a5c5527a9b637582b93e262c2b6a89977c584d28cea838ebc"
+            },
+            {
+                "module": "androidx.datastore:datastore-preferences-proto:1.2.0",
+                "name": "datastore-preferences-proto-1.2.0.jar",
+                "sha256": "d9bbd94f78e9a6c93308eed26b8a7ed46b1f128a19c282fe36f96804e9d7c184"
+            },
+            {
+                "module": "androidx.documentfile:documentfile:1.0.0",
+                "name": "documentfile-1.0.0.aar",
+                "sha256": "865a061ef2fad16522f8433536b8d47208c46ff7c7745197dfa1eeb481869487"
+            },
+            {
+                "module": "androidx.drawerlayout:drawerlayout:1.0.0",
+                "name": "drawerlayout-1.0.0.aar",
+                "sha256": "9402442cdc5a43cf62fb14f8cf98c63342d4d9d9b805c8033c6cf7e802749ac1"
+            },
+            {
+                "module": "androidx.fragment:fragment-ktx:1.7.1",
+                "name": "fragment-ktx-1.7.1.aar",
+                "sha256": "8facb90718cf525eaffe6d1bd6145dff156d6ae51d3c1f8202cd058ef881f62a"
+            },
+            {
+                "module": "androidx.fragment:fragment:1.7.1",
+                "name": "fragment-1.7.1.aar",
+                "sha256": "7ddebe9d830a04963733dcb340cab4bac1e69dfca797a6d59aa7bc56282150af"
+            },
+            {
+                "module": "androidx.fragment:fragment:1.7.1",
+                "name": "fragment-1.7.1.aar",
+                "sha256": "7ddebe9d830a04963733dcb340cab4bac1e69dfca797a6d59aa7bc56282150af"
+            },
+            {
+                "module": "androidx.interpolator:interpolator:1.0.0",
+                "name": "interpolator-1.0.0.aar",
+                "sha256": "33193135a64fe21fa2c35eec6688f1a76e512606c0fc83dc1b689e37add7732a"
+            },
+            {
+                "module": "androidx.legacy:legacy-support-core-ui:1.0.0",
+                "name": "legacy-support-core-ui-1.0.0.aar",
+                "sha256": "0d1260c6e7e6a337f875df71b516931e703f716e90889817cd3a20fa5ac3d947"
+            },
+            {
+                "module": "androidx.legacy:legacy-support-core-utils:1.0.0",
+                "name": "legacy-support-core-utils-1.0.0.aar",
+                "sha256": "a7edcf01d5b52b3034073027bc4775b78a4764bb6202bb91d61c829add8dd1c7"
+            },
+            {
+                "module": "androidx.lifecycle:lifecycle-common-java8:2.7.0",
+                "name": "lifecycle-common-java8-2.7.0.jar",
+                "sha256": "c6deada2fac53b8ea6523dbda77597b128006674616f140f04df23264c6d1aa3"
+            },
+            {
+                "module": "androidx.lifecycle:lifecycle-common:2.7.0",
+                "name": "lifecycle-common-2.7.0.jar",
+                "sha256": "533ded8ee0645a18f6653da53fe1ec5a15430e7f36a737d45e410531f30f3318"
+            },
+            {
+                "module": "androidx.lifecycle:lifecycle-livedata-core-ktx:2.7.0",
+                "name": "lifecycle-livedata-core-ktx-2.7.0.aar",
+                "sha256": "a97f4c2191ebdd32f99ac229597bd1a92446b01cd1a088d13494cc05cabf0def"
+            },
+            {
+                "module": "androidx.lifecycle:lifecycle-livedata-core:2.7.0",
+                "name": "lifecycle-livedata-core-2.7.0.aar",
+                "sha256": "af8e11b87e030d6e3107ed39adcf01fa10d6259eb15c43cba6e7b4e3ffaedf27"
+            },
+            {
+                "module": "androidx.lifecycle:lifecycle-livedata:2.7.0",
+                "name": "lifecycle-livedata-2.7.0.aar",
+                "sha256": "9affa24c6160dc8cadaac9422d4f714e5009537d0243afc4bc74b5b7cf0de4ad"
+            },
+            {
+                "module": "androidx.lifecycle:lifecycle-process:2.7.0",
+                "name": "lifecycle-process-2.7.0.aar",
+                "sha256": "6fb33d9473a4933da9d98a0b12b606127e80681bd9b90309ccd2c2230863b939"
+            },
+            {
+                "module": "androidx.lifecycle:lifecycle-runtime-ktx:2.7.0",
+                "name": "lifecycle-runtime-ktx-2.7.0.aar",
+                "sha256": "ef7033b15db27569771c3c0aeb6f92392b5654216195fe74136ea3e108912ad4"
+            },
+            {
+                "module": "androidx.lifecycle:lifecycle-runtime:2.7.0",
+                "name": "lifecycle-runtime-2.7.0.aar",
+                "sha256": "81c6fb1dbb6a3cd7dc827d7b08e1c8142ed3a400a3422441108480e22f8937c4"
+            },
+            {
+                "module": "androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0",
+                "name": "lifecycle-viewmodel-ktx-2.7.0.aar",
+                "sha256": "b492dbfc85926471367112f6d0e5d2c9991e855c5421ab37399396cc0123e2af"
+            },
+            {
+                "module": "androidx.lifecycle:lifecycle-viewmodel-savedstate:2.7.0",
+                "name": "lifecycle-viewmodel-savedstate-2.7.0.aar",
+                "sha256": "57c578862e219e360c6957ff0bca6f169707b1e5582d4fa593e284f7f63e33f6"
+            },
+            {
+                "module": "androidx.lifecycle:lifecycle-viewmodel:2.7.0",
+                "name": "lifecycle-viewmodel-2.7.0.aar",
+                "sha256": "4e1d92e289920cd7b50e3671b9191bd413407349cda6f602b0285464f41c1c82"
+            },
+            {
+                "module": "androidx.lifecycle:lifecycle-viewmodel:2.7.0",
+                "name": "lifecycle-viewmodel-2.7.0.aar",
+                "sha256": "4e1d92e289920cd7b50e3671b9191bd413407349cda6f602b0285464f41c1c82"
+            },
+            {
+                "module": "androidx.loader:loader:1.0.0",
+                "name": "loader-1.0.0.aar",
+                "sha256": "11f735cb3b55c458d470bed9e25254375b518b4b1bad6926783a7026db0f5025"
+            },
+            {
+                "module": "androidx.localbroadcastmanager:localbroadcastmanager:1.0.0",
+                "name": "localbroadcastmanager-1.0.0.aar",
+                "sha256": "e71c328ceef5c4a7d76f2d86df1b65d65fe2acf868b1a4efd84a3f34336186d8"
+            },
+            {
+                "module": "androidx.media:media:1.1.0",
+                "name": "media-1.1.0.aar",
+                "sha256": "dfbb35baa71fb3c5ba3bf7f37d06cc7e9be6830c276e24301a525922a6e143d0"
+            },
+            {
+                "module": "androidx.preference:preference:1.2.1",
+                "name": "preference-1.2.1.aar",
+                "sha256": "40ca8adfdb7effb61facb39bd9ca2e2f3a40d106743b0cd6dc9e21e8bedd4f85"
+            },
+            {
+                "module": "androidx.print:print:1.0.0",
+                "name": "print-1.0.0.aar",
+                "sha256": "1d5c7f3135a1bba661fc373fd72e11eb0a4adbb3396787826dd8e4190d5d9edd"
+            },
+            {
+                "module": "androidx.profileinstaller:profileinstaller:1.3.1",
+                "name": "profileinstaller-1.3.1.aar",
+                "sha256": "d0e402ec31f24028a1dc7eb6a0a3f9d9635c1459392cd734396343b73d673948"
+            },
+            {
+                "module": "androidx.recyclerview:recyclerview:1.0.0",
+                "name": "recyclerview-1.0.0.aar",
+                "sha256": "06956fb1ac014027ca9d2b40469a4b42aa61b4957bb11848e1ff352701ab4548"
+            },
+            {
+                "module": "androidx.savedstate:savedstate-ktx:1.2.1",
+                "name": "savedstate-ktx-1.2.1.aar",
+                "sha256": "8553f87e7136c24ec5243560f48f1c32cba56daa77722f89589a5cafcb8f7894"
+            },
+            {
+                "module": "androidx.savedstate:savedstate:1.2.1",
+                "name": "savedstate-1.2.1.aar",
+                "sha256": "21a7d4bcf6bdb94ad7b9283801529300b4fbb8808ca4f191e0cdce6fd8e4705a"
+            },
+            {
+                "module": "androidx.slidingpanelayout:slidingpanelayout:1.2.0",
+                "name": "slidingpanelayout-1.2.0.aar",
+                "sha256": "5f53339be2a4f90a9abea3571dd59e70a8a49e7f15dd82974a3898b4652e8714"
+            },
+            {
+                "module": "androidx.slidingpanelayout:slidingpanelayout:1.2.0",
+                "name": "slidingpanelayout-1.2.0.aar",
+                "sha256": "5f53339be2a4f90a9abea3571dd59e70a8a49e7f15dd82974a3898b4652e8714"
+            },
+            {
+                "module": "androidx.startup:startup-runtime:1.1.1",
+                "name": "startup-runtime-1.1.1.aar",
+                "sha256": "e0a6329a371262fe4c450372b70fdaf33b769ef6917094723787cfce896b1dd3"
+            },
+            {
+                "module": "androidx.swiperefreshlayout:swiperefreshlayout:1.0.0",
+                "name": "swiperefreshlayout-1.0.0.aar",
+                "sha256": "9761b3a809c9b093fd06a3c4bbc645756dec0e95b5c9da419bc9f2a3f3026e8d"
+            },
+            {
+                "module": "androidx.tracing:tracing:1.2.0",
+                "name": "tracing-1.2.0.aar",
+                "sha256": "6faa90390d1fdbf0adb9a99bf99de67b94c6c6f35aea9510593a9d17973736a2"
+            },
+            {
+                "module": "androidx.transition:transition:1.4.1",
+                "name": "transition-1.4.1.aar",
+                "sha256": "36d28d9ec33a8c64313842bce99c95736da5b27a6b3a513639050de82f075726"
+            },
+            {
+                "module": "androidx.vectordrawable:vectordrawable-animated:1.1.0",
+                "name": "vectordrawable-animated-1.1.0.aar",
+                "sha256": "76da2c502371d9c38054df5e2b248d00da87809ed058f3363eae87ce5e2403f8"
+            },
+            {
+                "module": "androidx.vectordrawable:vectordrawable:1.1.0",
+                "name": "vectordrawable-1.1.0.aar",
+                "sha256": "46fd633ac01b49b7fcabc263bf098c5a8b9e9a69774d234edcca04fb02df8e26"
+            },
+            {
+                "module": "androidx.versionedparcelable:versionedparcelable:1.1.1",
+                "name": "versionedparcelable-1.1.1.aar",
+                "sha256": "57e8d93260d18d5b9007c9eed3c64ad159de90c8609ebfc74a347cbd514535a4"
+            },
+            {
+                "module": "androidx.viewpager:viewpager:1.0.0",
+                "name": "viewpager-1.0.0.aar",
+                "sha256": "147af4e14a1984010d8f155e5e19d781f03c1d70dfed02a8e0d18428b8fc8682"
+            },
+            {
+                "module": "androidx.window.extensions.core:core:1.0.0",
+                "name": "core-1.0.0.aar",
+                "sha256": "3100854b2dc0de5c4d88b47e1c5db30801770c821dca28189443b7624f4008ae"
+            },
+            {
+                "module": "androidx.window:window-java:1.2.0",
+                "name": "window-java-1.2.0.aar",
+                "sha256": "e3defb5ee3857757505d7ad66275dc3a0b014169301b89d6e4eec03b0e45bcab"
+            },
+            {
+                "module": "androidx.window:window:1.2.0",
+                "name": "window-1.2.0.aar",
+                "sha256": "a834c217d973112777533daf1281dab33bd778fadd2d66bebc39b5fe81a890ac"
+            },
+            {
+                "module": "com.getkeepsafe.relinker:relinker:1.4.5",
+                "name": "relinker-1.4.5.aar",
+                "sha256": "b03b4d113a9fef79400ae854c17757c2915725e6ffd1d61116eadaeb5613374a"
+            },
+            {
+                "module": "com.google.android.gms:play-services-base:18.3.0",
+                "name": "play-services-base-18.3.0.aar",
+                "sha256": "94066a46047e3d593eb652383e7767e0630385ecd75133e68c21124aa96b8dc2"
+            },
+            {
+                "module": "com.google.android.gms:play-services-basement:18.3.0",
+                "name": "play-services-basement-18.3.0.aar",
+                "sha256": "6c11ae3eb2dd7f17373f919c4c557a70e4cf891bc0c9b66926a0a6445d654352"
+            },
+            {
+                "module": "com.google.android.gms:play-services-location:21.2.0",
+                "name": "play-services-location-21.2.0.aar",
+                "sha256": "bcb06d69ca8a44b358388e0c20e50fe15a58b593a4cb99c8cd24f6e0115baad6"
+            },
+            {
+                "module": "com.google.android.gms:play-services-tasks:18.1.0",
+                "name": "play-services-tasks-18.1.0.aar",
+                "sha256": "d60575eae39350e6234858bc9d7d775375707ae82a684e6caf7f3e41a12e25a2"
+            },
+            {
+                "module": "com.google.code.gson:gson:2.8.9",
+                "name": "gson-2.8.9.jar",
+                "sha256": "d3999291855de495c94c743761b8ab5176cfeabe281a5ab0d8e8d45326fd703e"
+            },
+            {
+                "module": "com.google.guava:listenablefuture:1.0",
+                "name": "listenablefuture-1.0.jar",
+                "sha256": "e4ad7607e5c0477c6f890ef26a49cb8d1bb4dffb650bab4502afee64644e3069"
+            },
+            {
+                "module": "com.squareup.okio:okio-jvm:3.9.1",
+                "name": "okio-jvm-3.9.1.jar",
+                "sha256": "fe6fe91378f9bfa7b08c3864828ce418005cf28acca12e8847eb65c565c37500"
+            },
+            {
+                "module": "io.flutter:arm64_v8a_release:1.0.0-78fc3012e45889657f72359b005af7beac47ba3d",
+                "name": "arm64_v8a_release-1.0.0-78fc3012e45889657f72359b005af7beac47ba3d.jar",
+                "sha256": "8cd90595e731d5c8ca2ea248691e64c5aa90c816463c6e3bc153b22b3d751ff2"
+            },
+            {
+                "module": "io.flutter:armeabi_v7a_release:1.0.0-78fc3012e45889657f72359b005af7beac47ba3d",
+                "name": "armeabi_v7a_release-1.0.0-78fc3012e45889657f72359b005af7beac47ba3d.jar",
+                "sha256": "c8be2767b53422750f0c03f838cfa022a367981da4987e5e467e0844b664ca78"
+            },
+            {
+                "module": "io.flutter:flutter_embedding_release:1.0.0-78fc3012e45889657f72359b005af7beac47ba3d",
+                "name": "flutter_embedding_release-1.0.0-78fc3012e45889657f72359b005af7beac47ba3d.jar",
+                "sha256": "5676fbde8836b523e599c2543f57eadf0418d774f86fa182ea5a09077579e234"
+            },
+            {
+                "module": "io.flutter:x86_64_release:1.0.0-78fc3012e45889657f72359b005af7beac47ba3d",
+                "name": "x86_64_release-1.0.0-78fc3012e45889657f72359b005af7beac47ba3d.jar",
+                "sha256": "27d77fb1b0e86bc7ab2def324c6bea0a6278f15a6545156b8adf1e09ca153bd7"
+            },
+            {
+                "module": "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.0",
+                "name": "kotlin-stdlib-jdk7-1.8.0.jar",
+                "sha256": "4c889d1d9803f5f2eb6c1592a6b7e62369ac7660c9eee15aba16fec059163666"
+            },
+            {
+                "module": "org.jetbrains.kotlin:kotlin-stdlib:2.2.20",
+                "name": "kotlin-stdlib-2.2.20.jar",
+                "sha256": "8836ccffd3585fadda9901244b20d42901d2f3cd581058d8434e2ffabcf3a3e7"
+            },
+            {
+                "module": "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0",
+                "name": "kotlinx-coroutines-android-1.9.0.jar",
+                "sha256": "bd783acd2f9738845d58380f46f45b5cde95d0cb03027d56725338b26bfc4d72"
+            },
+            {
+                "module": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0",
+                "name": "kotlinx-coroutines-core-jvm-1.9.0.jar",
+                "sha256": "ad89c2892235e670f222d819cb3d81188143cb19a05b59df9889ae4269f5c70a"
+            },
+            {
+                "module": "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.7.3",
+                "name": "kotlinx-serialization-core-jvm-1.7.3.jar",
+                "sha256": "f0adde45864144475385cf4aa7e0b7feb27f61fcf9472665ed98cc971b06b1eb"
+            },
+            {
+                "module": "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.7.3",
+                "name": "kotlinx-serialization-json-jvm-1.7.3.jar",
+                "sha256": "b1e9138499ed8d20375edda3f2b1c95f3103a258eff6af9edc5ea07100f2b29c"
+            },
+            {
+                "module": "org.jetbrains:annotations:23.0.0",
+                "name": "annotations-23.0.0.jar",
+                "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
+            }
+        ],
+        "failures": 0
+    }
+}

@@ -1,0 +1,117 @@
+{
+  "QuranEnc": {
+    "origin": "https://quranenc.com/api/v1/translation/sura/{key}/{surah}",
+    "review": "Public GET. Five configured editions and proposed Amharic returned 403. Require edition, version, chapter, contiguous verse IDs, footnotes and approved hash. No authenticated offline cache. Retry returned 403. Structure and hash validation implemented. No reviewed files available.",
+    "state": "pending"
+  },
+  "EveryAyah": {
+    "origin": "https://everyayah.com/data/{folder}/{SSSAAA}.mp3",
+    "review": "Review all 14 paths. Debug previews use Maqra pins. Profile and release require approved recording hashes. Confirm independent listening and distribution rights.",
+    "state": "pending"
+  },
+  "QuranFlutter": {
+    "origin": "https://pub.dev/packages/quran_flutter/versions/1.0.3",
+    "review": "Local Arabic and translations, metadata and generated page layout. Confirm source, edition, attribution, Bismillah handling and verse references.",
+    "state": "pending"
+  },
+  "Adhan": {
+    "origin": "https://pub.dev/packages/adhan",
+    "review": "Seven selectable calculation methods, Asr option and seven-day Android alert queue. Compare each supported setting against authorized local timetables. Standard notifications can be delayed. No full Adhan playback approval.",
+    "state": "pending"
+  },
+  "Hijri": {
+    "origin": "https://pub.dev/packages/hijri",
+    "review": "Estimated calendar display with manual adjustment of up to two days. No local sighting feed or religious date certification.",
+    "state": "pending"
+  },
+  "Native": {
+    "origin": "android/settings.gradle.kts",
+    "review": "AGP 8.11.1, Kotlin 2.2.20, Gradle 8.14, NDK 27.0.12077973, desugaring 2.1.4, Flutter loader 1.0.0. Review native dependency graphs, SDK, signing and iOS build on Mac.",
+    "state": "pending"
+  },
+  "Device": {
+    "origin": "lib/services/notification_service.dart",
+    "review": "Location when in use, local storage, timezone, notification permission, audio and internet. Test denied and revoked permissions, reminder accuracy, offline behavior and consent. Android boot receiver and daily reminder scheduling added. Confirm permission and device delivery.",
+    "state": "pending"
+  },
+  "Future": {
+    "origin": "https://api-docs.quran.foundation/legal/developer-terms/",
+    "review": "Check resource-specific permissions, eligibility, correction deadlines and removal paths. No production credentials or offline edition approval.",
+    "state": "pending"
+  },
+  "Tasbih": {
+    "origin": "https://github.com/fitrahive/dua-dhikr",
+    "state": "pending",
+    "review": "Pinned offline Fitrahive import, MIT license bundled. Independent review pending. See TASBIH_REVIEW.md for each wording and count reference. Verify rights, vocalization, context and variants."
+  },
+  "ArabicDeviceVoice": {
+    "origin": "https://developer.android.com/reference/android/speech/tts/TextToSpeech",
+    "state": "pending",
+    "review": "Optional on-device Arabic speech with no recording. Verify offline engine behavior, pronunciation, lifecycle and wording before release."
+  },
+  "OpenDua": {
+    "origin": "https://opendua.hdfund.org/v0.0.5/catalogue.json",
+    "state": "pending",
+    "review": "Bundled edition v0.0.5 and audio v0.0.3. See ADHKAR.md for credits, checks, review needs and local projections."
+  },
+  "GeoNames": {
+    "origin": "https://www.geonames.org/export/",
+    "review": "Offline cities via geonamescache 3.0.2, CC BY 4.0. Review city disambiguation, coordinates, omissions and named zone rules.",
+    "state": "pending"
+  },
+  "Compass": {
+    "origin": "https://developer.android.com/reference/android/hardware/SensorManager",
+    "review": "Review rotation vector reliability, display rotation and declination against physical readings at the actual location.",
+    "state": "pending"
+  },
+  "ReadingBackup": {
+    "origin": "https://developer.android.com/privacy-and-security/cryptography",
+    "review": "Review AES-GCM archive, Android file provider lifecycle, passphrase UI, two-device import and rollback before public release.",
+    "state": "pending"
+  },
+  "Azan": {
+    "origin": "https://github.com/nandxorandor/Athan/tree/ad2bf1799add51cca4aaf1f123b1c212378c7786/app/src/main/assets/athan",
+    "state": "pending",
+    "review": "Review the three Ahmed Khalaf recordings (CC BY 4.0), two edited Commons recordings (CC BY 3.0), synthesized chime, full alarm controls and attribution in AZAN_REVIEW.md."
+  },
+  "WordTimings": {
+    "state": "pending",
+    "origin": "https://github.com/cpfair/quran-align/releases/tag/release-2016-11-24",
+    "review": "CC BY 4.0. Filtered and transformed Alafasy 128 kbps intervals. See DAILY_TOOLS.md for edition and time alignment review."
+  },
+  "JournalDeviceAuth": {
+    "state": "pending",
+    "origin": "https://developer.android.com/identity/sign-in/biometric-auth",
+    "review": "Review journal cover, background transitions and fallback credentials. Local storage encryption remains open."
+  },
+  "PrayerWidget": {
+    "state": "pending",
+    "origin": "https://developer.android.com/develop/ui/views/appwidgets",
+    "review": "Review countdown changes, launcher behavior and privacy across Android versions."
+  },
+  "StudyQuranEnc": {
+    "origin": "https://quranenc.com/api/v1/translation/aya/{edition}/{surah}/{ayah}",
+    "review": "Review annotated English and Amharic verses, footnotes and offline terms.",
+    "state": "pending"
+  },
+  "StudyWords": {
+    "origin": "https://api.quran.com/api/v4/verses/by_key/{surah}:{ayah}?words=true&word_fields=text_uthmani&language=en",
+    "review": "Review access, word boundaries, glosses, language and retention.",
+    "state": "pending"
+  },
+  "StudyTafsir": {
+    "origin": "https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.2.3/tafsir/",
+    "review": "Verify catalog, commentary, selected language and redistribution for each edition.",
+    "state": "pending"
+  },
+  "StudyHadith": {
+    "origin": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@df57907be35291c91ad6a6691180e22ca9920784/editions/",
+    "review": "Verify English Bukhari 65 and Muslim 56 source mappings and cache permissions.",
+    "state": "pending"
+  },
+  "StudyGrammar": {
+    "origin": "https://cdn.jsdelivr.net/gh/mustafa0x/quran-morphology@8f38b39016824284f9ed16ae15069ff9102c4acf/quran-morphology.txt",
+    "review": "Check underlying corpus terms and segmentation.",
+    "state": "pending"
+  }
+}

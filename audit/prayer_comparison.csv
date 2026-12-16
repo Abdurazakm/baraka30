@@ -1,0 +1,311 @@
+city,date,prayer,app,comparison,app_minus_comparison_minutes
+Addis Ababa,01-12-2026,Fajr,05:10,05:10,0
+Addis Ababa,01-12-2026,Dhuhr,12:15,12:14,1
+Addis Ababa,01-12-2026,Asr,15:34,15:34,0
+Addis Ababa,01-12-2026,Maghrib,18:03,18:03,0
+Addis Ababa,01-12-2026,Isha,19:13,19:13,0
+Addis Ababa,02-12-2026,Fajr,05:11,05:11,0
+Addis Ababa,02-12-2026,Dhuhr,12:15,12:14,1
+Addis Ababa,02-12-2026,Asr,15:34,15:35,-1
+Addis Ababa,02-12-2026,Maghrib,18:03,18:03,0
+Addis Ababa,02-12-2026,Isha,19:14,19:14,0
+Addis Ababa,03-12-2026,Fajr,05:11,05:11,0
+Addis Ababa,03-12-2026,Dhuhr,12:16,12:15,1
+Addis Ababa,03-12-2026,Asr,15:35,15:35,0
+Addis Ababa,03-12-2026,Maghrib,18:04,18:04,0
+Addis Ababa,03-12-2026,Isha,19:14,19:14,0
+Addis Ababa,04-12-2026,Fajr,05:12,05:12,0
+Addis Ababa,04-12-2026,Dhuhr,12:16,12:15,1
+Addis Ababa,04-12-2026,Asr,15:35,15:35,0
+Addis Ababa,04-12-2026,Maghrib,18:04,18:04,0
+Addis Ababa,04-12-2026,Isha,19:14,19:14,0
+Addis Ababa,05-12-2026,Fajr,05:12,05:12,0
+Addis Ababa,05-12-2026,Dhuhr,12:17,12:16,1
+Addis Ababa,05-12-2026,Asr,15:35,15:36,-1
+Addis Ababa,05-12-2026,Maghrib,18:04,18:04,0
+Addis Ababa,05-12-2026,Isha,19:15,19:15,0
+Addis Ababa,06-12-2026,Fajr,05:13,05:13,0
+Addis Ababa,06-12-2026,Dhuhr,12:17,12:16,1
+Addis Ababa,06-12-2026,Asr,15:36,15:36,0
+Addis Ababa,06-12-2026,Maghrib,18:05,18:05,0
+Addis Ababa,06-12-2026,Isha,19:15,19:15,0
+Addis Ababa,07-12-2026,Fajr,05:13,05:13,0
+Addis Ababa,07-12-2026,Dhuhr,12:17,12:16,1
+Addis Ababa,07-12-2026,Asr,15:36,15:36,0
+Addis Ababa,07-12-2026,Maghrib,18:05,18:05,0
+Addis Ababa,07-12-2026,Isha,19:16,19:16,0
+Addis Ababa,08-12-2026,Fajr,05:13,05:13,0
+Addis Ababa,08-12-2026,Dhuhr,12:18,12:17,1
+Addis Ababa,08-12-2026,Asr,15:37,15:37,0
+Addis Ababa,08-12-2026,Maghrib,18:05,18:05,0
+Addis Ababa,08-12-2026,Isha,19:16,19:16,0
+Addis Ababa,09-12-2026,Fajr,05:14,05:14,0
+Addis Ababa,09-12-2026,Dhuhr,12:18,12:17,1
+Addis Ababa,09-12-2026,Asr,15:37,15:37,0
+Addis Ababa,09-12-2026,Maghrib,18:06,18:06,0
+Addis Ababa,09-12-2026,Isha,19:16,19:16,0
+Addis Ababa,10-12-2026,Fajr,05:14,05:14,0
+Addis Ababa,10-12-2026,Dhuhr,12:19,12:18,1
+Addis Ababa,10-12-2026,Asr,15:37,15:38,-1
+Addis Ababa,10-12-2026,Maghrib,18:06,18:06,0
+Addis Ababa,10-12-2026,Isha,19:17,19:17,0
+Addis Ababa,11-12-2026,Fajr,05:15,05:15,0
+Addis Ababa,11-12-2026,Dhuhr,12:19,12:18,1
+Addis Ababa,11-12-2026,Asr,15:38,15:38,0
+Addis Ababa,11-12-2026,Maghrib,18:07,18:07,0
+Addis Ababa,11-12-2026,Isha,19:17,19:17,0
+Addis Ababa,12-12-2026,Fajr,05:15,05:15,0
+Addis Ababa,12-12-2026,Dhuhr,12:20,12:19,1
+Addis Ababa,12-12-2026,Asr,15:38,15:38,0
+Addis Ababa,12-12-2026,Maghrib,18:07,18:07,0
+Addis Ababa,12-12-2026,Isha,19:18,19:18,0
+Addis Ababa,13-12-2026,Fajr,05:16,05:16,0
+Addis Ababa,13-12-2026,Dhuhr,12:20,12:19,1
+Addis Ababa,13-12-2026,Asr,15:39,15:39,0
+Addis Ababa,13-12-2026,Maghrib,18:07,18:07,0
+Addis Ababa,13-12-2026,Isha,19:18,19:18,0
+Addis Ababa,14-12-2026,Fajr,05:16,05:16,0
+Addis Ababa,14-12-2026,Dhuhr,12:21,12:20,1
+Addis Ababa,14-12-2026,Asr,15:39,15:39,0
+Addis Ababa,14-12-2026,Maghrib,18:08,18:08,0
+Addis Ababa,14-12-2026,Isha,19:19,19:19,0
+Addis Ababa,15-12-2026,Fajr,05:17,05:17,0
+Addis Ababa,15-12-2026,Dhuhr,12:21,12:20,1
+Addis Ababa,15-12-2026,Asr,15:40,15:40,0
+Addis Ababa,15-12-2026,Maghrib,18:08,18:08,0
+Addis Ababa,15-12-2026,Isha,19:19,19:19,0
+Addis Ababa,16-12-2026,Fajr,05:17,05:17,0
+Addis Ababa,16-12-2026,Dhuhr,12:22,12:21,1
+Addis Ababa,16-12-2026,Asr,15:40,15:40,0
+Addis Ababa,16-12-2026,Maghrib,18:09,18:09,0
+Addis Ababa,16-12-2026,Isha,19:20,19:20,0
+Addis Ababa,17-12-2026,Fajr,05:18,05:18,0
+Addis Ababa,17-12-2026,Dhuhr,12:22,12:21,1
+Addis Ababa,17-12-2026,Asr,15:41,15:41,0
+Addis Ababa,17-12-2026,Maghrib,18:09,18:09,0
+Addis Ababa,17-12-2026,Isha,19:20,19:20,0
+Addis Ababa,18-12-2026,Fajr,05:18,05:18,0
+Addis Ababa,18-12-2026,Dhuhr,12:23,12:22,1
+Addis Ababa,18-12-2026,Asr,15:41,15:41,0
+Addis Ababa,18-12-2026,Maghrib,18:10,18:10,0
+Addis Ababa,18-12-2026,Isha,19:21,19:20,1
+Addis Ababa,19-12-2026,Fajr,05:19,05:19,0
+Addis Ababa,19-12-2026,Dhuhr,12:23,12:22,1
+Addis Ababa,19-12-2026,Asr,15:42,15:42,0
+Addis Ababa,19-12-2026,Maghrib,18:10,18:10,0
+Addis Ababa,19-12-2026,Isha,19:21,19:21,0
+Addis Ababa,20-12-2026,Fajr,05:19,05:19,0
+Addis Ababa,20-12-2026,Dhuhr,12:24,12:23,1
+Addis Ababa,20-12-2026,Asr,15:42,15:42,0
+Addis Ababa,20-12-2026,Maghrib,18:11,18:11,0
+Addis Ababa,20-12-2026,Isha,19:22,19:21,1
+Addis Ababa,21-12-2026,Fajr,05:20,05:20,0
+Addis Ababa,21-12-2026,Dhuhr,12:24,12:23,1
+Addis Ababa,21-12-2026,Asr,15:43,15:43,0
+Addis Ababa,21-12-2026,Maghrib,18:11,18:11,0
+Addis Ababa,21-12-2026,Isha,19:22,19:22,0
+Addis Ababa,22-12-2026,Fajr,05:20,05:20,0
+Addis Ababa,22-12-2026,Dhuhr,12:25,12:24,1
+Addis Ababa,22-12-2026,Asr,15:43,15:43,0
+Addis Ababa,22-12-2026,Maghrib,18:12,18:12,0
+Addis Ababa,22-12-2026,Isha,19:23,19:22,1
+Addis Ababa,23-12-2026,Fajr,05:21,05:21,0
+Addis Ababa,23-12-2026,Dhuhr,12:25,12:24,1
+Addis Ababa,23-12-2026,Asr,15:44,15:44,0
+Addis Ababa,23-12-2026,Maghrib,18:12,18:12,0
+Addis Ababa,23-12-2026,Isha,19:23,19:23,0
+Addis Ababa,24-12-2026,Fajr,05:21,05:21,0
+Addis Ababa,24-12-2026,Dhuhr,12:26,12:25,1
+Addis Ababa,24-12-2026,Asr,15:44,15:44,0
+Addis Ababa,24-12-2026,Maghrib,18:13,18:13,0
+Addis Ababa,24-12-2026,Isha,19:24,19:23,1
+Addis Ababa,25-12-2026,Fajr,05:22,05:22,0
+Addis Ababa,25-12-2026,Dhuhr,12:26,12:25,1
+Addis Ababa,25-12-2026,Asr,15:45,15:45,0
+Addis Ababa,25-12-2026,Maghrib,18:13,18:13,0
+Addis Ababa,25-12-2026,Isha,19:24,19:24,0
+Addis Ababa,26-12-2026,Fajr,05:22,05:22,0
+Addis Ababa,26-12-2026,Dhuhr,12:27,12:26,1
+Addis Ababa,26-12-2026,Asr,15:45,15:45,0
+Addis Ababa,26-12-2026,Maghrib,18:14,18:14,0
+Addis Ababa,26-12-2026,Isha,19:25,19:24,1
+Addis Ababa,27-12-2026,Fajr,05:23,05:23,0
+Addis Ababa,27-12-2026,Dhuhr,12:27,12:26,1
+Addis Ababa,27-12-2026,Asr,15:46,15:46,0
+Addis Ababa,27-12-2026,Maghrib,18:14,18:14,0
+Addis Ababa,27-12-2026,Isha,19:25,19:25,0
+Addis Ababa,28-12-2026,Fajr,05:23,05:23,0
+Addis Ababa,28-12-2026,Dhuhr,12:28,12:27,1
+Addis Ababa,28-12-2026,Asr,15:46,15:46,0
+Addis Ababa,28-12-2026,Maghrib,18:15,18:15,0
+Addis Ababa,28-12-2026,Isha,19:26,19:25,1
+Addis Ababa,29-12-2026,Fajr,05:24,05:24,0
+Addis Ababa,29-12-2026,Dhuhr,12:28,12:27,1
+Addis Ababa,29-12-2026,Asr,15:47,15:47,0
+Addis Ababa,29-12-2026,Maghrib,18:15,18:15,0
+Addis Ababa,29-12-2026,Isha,19:26,19:26,0
+Addis Ababa,30-12-2026,Fajr,05:24,05:24,0
+Addis Ababa,30-12-2026,Dhuhr,12:28,12:27,1
+Addis Ababa,30-12-2026,Asr,15:47,15:47,0
+Addis Ababa,30-12-2026,Maghrib,18:16,18:16,0
+Addis Ababa,30-12-2026,Isha,19:27,19:26,1
+Addis Ababa,31-12-2026,Fajr,05:25,05:25,0
+Addis Ababa,31-12-2026,Dhuhr,12:29,12:28,1
+Addis Ababa,31-12-2026,Asr,15:48,15:48,0
+Addis Ababa,31-12-2026,Maghrib,18:16,18:16,0
+Addis Ababa,31-12-2026,Isha,19:27,19:27,0
+Riyadh,01-12-2026,Fajr,05:00,05:00,0
+Riyadh,01-12-2026,Dhuhr,11:43,11:42,1
+Riyadh,01-12-2026,Asr,14:43,14:44,-1
+Riyadh,01-12-2026,Maghrib,17:04,17:04,0
+Riyadh,01-12-2026,Isha,18:20,18:20,0
+Riyadh,02-12-2026,Fajr,05:01,05:01,0
+Riyadh,02-12-2026,Dhuhr,11:44,11:43,1
+Riyadh,02-12-2026,Asr,14:43,14:44,-1
+Riyadh,02-12-2026,Maghrib,17:04,17:04,0
+Riyadh,02-12-2026,Isha,18:20,18:20,0
+Riyadh,03-12-2026,Fajr,05:01,05:01,0
+Riyadh,03-12-2026,Dhuhr,11:44,11:43,1
+Riyadh,03-12-2026,Asr,14:44,14:44,0
+Riyadh,03-12-2026,Maghrib,17:04,17:04,0
+Riyadh,03-12-2026,Isha,18:20,18:20,0
+Riyadh,04-12-2026,Fajr,05:02,05:02,0
+Riyadh,04-12-2026,Dhuhr,11:44,11:43,1
+Riyadh,04-12-2026,Asr,14:44,14:44,0
+Riyadh,04-12-2026,Maghrib,17:04,17:04,0
+Riyadh,04-12-2026,Isha,18:20,18:20,0
+Riyadh,05-12-2026,Fajr,05:03,05:03,0
+Riyadh,05-12-2026,Dhuhr,11:45,11:44,1
+Riyadh,05-12-2026,Asr,14:44,14:44,0
+Riyadh,05-12-2026,Maghrib,17:04,17:04,0
+Riyadh,05-12-2026,Isha,18:20,18:20,0
+Riyadh,06-12-2026,Fajr,05:03,05:03,0
+Riyadh,06-12-2026,Dhuhr,11:45,11:44,1
+Riyadh,06-12-2026,Asr,14:44,14:45,-1
+Riyadh,06-12-2026,Maghrib,17:04,17:04,0
+Riyadh,06-12-2026,Isha,18:21,18:21,0
+Riyadh,07-12-2026,Fajr,05:04,05:04,0
+Riyadh,07-12-2026,Dhuhr,11:46,11:45,1
+Riyadh,07-12-2026,Asr,14:44,14:45,-1
+Riyadh,07-12-2026,Maghrib,17:05,17:05,0
+Riyadh,07-12-2026,Isha,18:21,18:21,0
+Riyadh,08-12-2026,Fajr,05:04,05:04,0
+Riyadh,08-12-2026,Dhuhr,11:46,11:45,1
+Riyadh,08-12-2026,Asr,14:45,14:45,0
+Riyadh,08-12-2026,Maghrib,17:05,17:05,0
+Riyadh,08-12-2026,Isha,18:21,18:21,0
+Riyadh,09-12-2026,Fajr,05:05,05:05,0
+Riyadh,09-12-2026,Dhuhr,11:47,11:46,1
+Riyadh,09-12-2026,Asr,14:45,14:45,0
+Riyadh,09-12-2026,Maghrib,17:05,17:05,0
+Riyadh,09-12-2026,Isha,18:21,18:21,0
+Riyadh,10-12-2026,Fajr,05:06,05:06,0
+Riyadh,10-12-2026,Dhuhr,11:47,11:46,1
+Riyadh,10-12-2026,Asr,14:45,14:46,-1
+Riyadh,10-12-2026,Maghrib,17:05,17:05,0
+Riyadh,10-12-2026,Isha,18:22,18:22,0
+Riyadh,11-12-2026,Fajr,05:06,05:06,0
+Riyadh,11-12-2026,Dhuhr,11:47,11:46,1
+Riyadh,11-12-2026,Asr,14:46,14:46,0
+Riyadh,11-12-2026,Maghrib,17:05,17:06,-1
+Riyadh,11-12-2026,Isha,18:22,18:22,0
+Riyadh,12-12-2026,Fajr,05:07,05:07,0
+Riyadh,12-12-2026,Dhuhr,11:48,11:47,1
+Riyadh,12-12-2026,Asr,14:46,14:46,0
+Riyadh,12-12-2026,Maghrib,17:06,17:06,0
+Riyadh,12-12-2026,Isha,18:22,18:22,0
+Riyadh,13-12-2026,Fajr,05:07,05:07,0
+Riyadh,13-12-2026,Dhuhr,11:48,11:47,1
+Riyadh,13-12-2026,Asr,14:46,14:46,0
+Riyadh,13-12-2026,Maghrib,17:06,17:06,0
+Riyadh,13-12-2026,Isha,18:23,18:23,0
+Riyadh,14-12-2026,Fajr,05:08,05:08,0
+Riyadh,14-12-2026,Dhuhr,11:49,11:48,1
+Riyadh,14-12-2026,Asr,14:47,14:47,0
+Riyadh,14-12-2026,Maghrib,17:06,17:06,0
+Riyadh,14-12-2026,Isha,18:23,18:23,0
+Riyadh,15-12-2026,Fajr,05:08,05:08,0
+Riyadh,15-12-2026,Dhuhr,11:49,11:48,1
+Riyadh,15-12-2026,Asr,14:47,14:47,0
+Riyadh,15-12-2026,Maghrib,17:07,17:07,0
+Riyadh,15-12-2026,Isha,18:24,18:24,0
+Riyadh,16-12-2026,Fajr,05:09,05:09,0
+Riyadh,16-12-2026,Dhuhr,11:50,11:49,1
+Riyadh,16-12-2026,Asr,14:47,14:48,-1
+Riyadh,16-12-2026,Maghrib,17:07,17:07,0
+Riyadh,16-12-2026,Isha,18:24,18:24,0
+Riyadh,17-12-2026,Fajr,05:10,05:10,0
+Riyadh,17-12-2026,Dhuhr,11:50,11:49,1
+Riyadh,17-12-2026,Asr,14:48,14:48,0
+Riyadh,17-12-2026,Maghrib,17:08,17:08,0
+Riyadh,17-12-2026,Isha,18:24,18:24,0
+Riyadh,18-12-2026,Fajr,05:10,05:10,0
+Riyadh,18-12-2026,Dhuhr,11:51,11:50,1
+Riyadh,18-12-2026,Asr,14:48,14:48,0
+Riyadh,18-12-2026,Maghrib,17:08,17:08,0
+Riyadh,18-12-2026,Isha,18:25,18:25,0
+Riyadh,19-12-2026,Fajr,05:11,05:11,0
+Riyadh,19-12-2026,Dhuhr,11:51,11:50,1
+Riyadh,19-12-2026,Asr,14:49,14:49,0
+Riyadh,19-12-2026,Maghrib,17:08,17:09,-1
+Riyadh,19-12-2026,Isha,18:25,18:25,0
+Riyadh,20-12-2026,Fajr,05:11,05:11,0
+Riyadh,20-12-2026,Dhuhr,11:52,11:51,1
+Riyadh,20-12-2026,Asr,14:49,14:49,0
+Riyadh,20-12-2026,Maghrib,17:09,17:09,0
+Riyadh,20-12-2026,Isha,18:26,18:26,0
+Riyadh,21-12-2026,Fajr,05:12,05:12,0
+Riyadh,21-12-2026,Dhuhr,11:52,11:51,1
+Riyadh,21-12-2026,Asr,14:50,14:50,0
+Riyadh,21-12-2026,Maghrib,17:09,17:09,0
+Riyadh,21-12-2026,Isha,18:26,18:26,0
+Riyadh,22-12-2026,Fajr,05:12,05:12,0
+Riyadh,22-12-2026,Dhuhr,11:53,11:52,1
+Riyadh,22-12-2026,Asr,14:50,14:50,0
+Riyadh,22-12-2026,Maghrib,17:10,17:10,0
+Riyadh,22-12-2026,Isha,18:27,18:27,0
+Riyadh,23-12-2026,Fajr,05:13,05:13,0
+Riyadh,23-12-2026,Dhuhr,11:53,11:52,1
+Riyadh,23-12-2026,Asr,14:51,14:51,0
+Riyadh,23-12-2026,Maghrib,17:10,17:10,0
+Riyadh,23-12-2026,Isha,18:27,18:27,0
+Riyadh,24-12-2026,Fajr,05:13,05:13,0
+Riyadh,24-12-2026,Dhuhr,11:54,11:53,1
+Riyadh,24-12-2026,Asr,14:51,14:51,0
+Riyadh,24-12-2026,Maghrib,17:11,17:11,0
+Riyadh,24-12-2026,Isha,18:28,18:28,0
+Riyadh,25-12-2026,Fajr,05:14,05:14,0
+Riyadh,25-12-2026,Dhuhr,11:54,11:53,1
+Riyadh,25-12-2026,Asr,14:52,14:52,0
+Riyadh,25-12-2026,Maghrib,17:12,17:12,0
+Riyadh,25-12-2026,Isha,18:28,18:28,0
+Riyadh,26-12-2026,Fajr,05:14,05:14,0
+Riyadh,26-12-2026,Dhuhr,11:55,11:54,1
+Riyadh,26-12-2026,Asr,14:52,14:52,0
+Riyadh,26-12-2026,Maghrib,17:12,17:12,0
+Riyadh,26-12-2026,Isha,18:29,18:29,0
+Riyadh,27-12-2026,Fajr,05:15,05:14,1
+Riyadh,27-12-2026,Dhuhr,11:55,11:54,1
+Riyadh,27-12-2026,Asr,14:53,14:53,0
+Riyadh,27-12-2026,Maghrib,17:13,17:13,0
+Riyadh,27-12-2026,Isha,18:29,18:29,0
+Riyadh,28-12-2026,Fajr,05:15,05:15,0
+Riyadh,28-12-2026,Dhuhr,11:56,11:55,1
+Riyadh,28-12-2026,Asr,14:54,14:53,1
+Riyadh,28-12-2026,Maghrib,17:13,17:13,0
+Riyadh,28-12-2026,Isha,18:30,18:30,0
+Riyadh,29-12-2026,Fajr,05:15,05:15,0
+Riyadh,29-12-2026,Dhuhr,11:56,11:55,1
+Riyadh,29-12-2026,Asr,14:54,14:54,0
+Riyadh,29-12-2026,Maghrib,17:14,17:14,0
+Riyadh,29-12-2026,Isha,18:31,18:31,0
+Riyadh,30-12-2026,Fajr,05:16,05:16,0
+Riyadh,30-12-2026,Dhuhr,11:57,11:56,1
+Riyadh,30-12-2026,Asr,14:55,14:55,0
+Riyadh,30-12-2026,Maghrib,17:15,17:15,0
+Riyadh,30-12-2026,Isha,18:31,18:31,0
+Riyadh,31-12-2026,Fajr,05:16,05:16,0
+Riyadh,31-12-2026,Dhuhr,11:57,11:56,1
+Riyadh,31-12-2026,Asr,14:55,14:55,0
+Riyadh,31-12-2026,Maghrib,17:15,17:15,0
+Riyadh,31-12-2026,Isha,18:32,18:32,0

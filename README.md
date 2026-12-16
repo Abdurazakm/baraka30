@@ -1,6 +1,34 @@
-# Baraka30
+# Baraka
 
-Baraka30 is a Ramadan-focused Quran companion app built with Flutter.
+Baraka is a Flutter app for daily Quran reading, prayer, Adhkar and Islamic study, with planning tools for Ramadan and year-round use.
+
+**Android release status · Blocked pending review and signing.** The feature guide below describes development capabilities. Network editions are subject to separate approval.
+
+## Test Baraka on Android
+
+The **Baraka Test** build uses release-mode Flutter code, a local test signature and the separate package `app.baraka30.worship.qa`. It installs alongside earlier Baraka packages. Use sample data and keep your existing installation. This build supports Android 7.0 or later on ARM64, 32-bit ARM and x86-64.
+
+```powershell
+flutter pub get --enforce-lockfile
+flutter build apk --flavor qa --release
+```
+
+Open `build/app/outputs/flutter-apk/app-qa-release.apk` on the test device. See [artifact checks and first-run tests](docs/TESTING_AND_RELEASE_RUNBOOK.md#local-qa-build). Production uses a separate package, key and publication checks.
+
+## Engineering and release documentation
+
+Start with the [documentation hub and system diagram](docs/README.md).
+
+| Guide | Use it to |
+| --- | --- |
+| [Architecture](docs/ARCHITECTURE.md) | Trace page credit, reminders, routing and dependencies |
+| [External sources and resilience](docs/EXTERNAL_SOURCES_AND_RESILIENCE.md) | Check editions, rights, endpoints and outage behavior |
+| [Security and Google Play](docs/SECURITY_AND_PLAY_STORE_COMPLIANCE.md) | Review permissions, privacy and Data safety answers |
+| [Data models and storage](docs/DATA_MODELS_AND_STORAGE.md) | Maintain records, backups and migrations |
+| [Testing and release](docs/TESTING_AND_RELEASE_RUNBOOK.md) | Reproduce checks and prepare a signed Android bundle |
+
+## Reading goals
+
 It is designed for two groups:
 
 1. People who are struggling to read Quran consistently and need structure.
@@ -14,13 +42,13 @@ The app helps both groups build a simple, repeatable routine with progress track
 
 ### 1) Beginner or inconsistent reader
 
-Use Baraka30 if you are asking:
+Use Baraka if you are asking:
 
 - “Where do I start?”
 - “How much should I read today?”
 - “How do I keep going every day?”
 
-Baraka30 gives you:
+Baraka gives you:
 
 - a daily target,
 - a monthly target,
@@ -29,7 +57,7 @@ Baraka30 gives you:
 
 ### 2) Good reader but no plan
 
-Use Baraka30 if you can read Quran well but want:
+Use Baraka if you can read Quran well but want:
 
 - clear Ramadan completion goals,
 - page-based tracking,
@@ -38,6 +66,16 @@ Use Baraka30 if you can read Quran well but want:
 ---
 
 ## Main functionality
+
+## Azan and prayer reminders
+
+Prayer times default to **Current location**. Confirm setup to allow location access, or choose a city without GPS. With permission, Baraka checks your location when you open or return to the app. If it cannot refresh, it labels the saved position **Last GPS location**. A city you select stays in effect until you tap the location on Home or Prayer and choose **Use my location**. The city stays selected if the phone cannot get a fresh location.
+
+During first setup, review **Azan alerts**. Android starts with full Azan selected for the five daily prayers and **Full screen when locked** switched on. Tap **Allow and save** to review notification, alarm and full-screen permissions, or **Skip** to continue without alerts. If you decline full-screen access, the Azan can still play with a notification. iOS offers prayer notifications.
+
+Open **Home → Azan alerts** to change all prayers together or choose a mode for each prayer. On Android, tap a recording to preview and select a voice. Fajr has its own recordings. For notification-only prayers or early reminders, choose the device sound, soft chime, vibration or silent mode. Full Azan still plays at prayer time when you add an early reminder.
+
+Reopen Baraka weekly for standard reminders and within 30 days for full calls. Android silent mode and Do Not Disturb can mute playback.
 
 ## Home page
 
@@ -91,7 +129,41 @@ Use Baraka30 if you can read Quran well but want:
 - Optional vibration feedback.
 - Quick reset flow.
 
+## Hadith study
+
+The Hadith library is available offline in **More → Hadith**. Search across all four collections, or select a collection and use **All chapters** to browse by title or number. The same search field works inside bookmarks. **Reset** returns to the four books.
+
+| Collection | Reports in the bundled edition |
+| --- | ---: |
+| Sahih al-Bukhari | 7,277 |
+| Sahih Muslim | 7,459 |
+| Riyad as-Salihin | 1,896 |
+| 40 Hadith Nawawi | 42 |
+
+These are 16,674 records, including material such as the introduction to Sahih Muslim. They can include multiple narrations of the same report. Numbers are local to the bundled AhmedBaset / hadith-json edition. A number in a printed book or on Sunnah.com can refer to a different report.
+
+| To find | Enter or select |
+| --- | --- |
+| Words in any order | `deeds intentions` or `إنما الأعمال` |
+| A phrase in order | `"by motives"` or enable **Exact phrase** |
+| A local report | `#42`, `Muslim 42` or `البخاري ١` |
+| A hadith chapter | `chapter 3` or `chapter knowledge` |
+| Reports citing a Quran verse | `2:255` or `٢:٢٥٥` |
+| A topic or narrator | Open **Search filters**. Topics use keywords and narrator names are extracted from English introductions. |
+
+Verse search looks for explicit references printed in the text, including recognized ranges. It cannot identify every quotation or commentary. Select a verse reference below a report to open Quran study at the first verse of that citation.
+
+**Reading settings** remembers Arabic, English or both and text size on the device. Focus mode hides the tools. Previous and next follow the collection order. Bookmarks and the last report work with the existing Home and reflection features.
+
+### Sources and review priorities
+
+**Sahih collections** limits results to the main texts of Bukhari and Muslim, excluding Muslim’s introduction. The filter uses the collection label. **Source & grading** distinguishes that label from a citation, grading language found in a report, or an absent grade. No independent assessment of authenticity has been performed. The English text of Muslim #6292 includes a marked editorial translation pending review.
+
+Before adding an individual authenticity filter, have qualified reviewers verify the report, named grading authority, exact source and any differing assessments. Preserve edition-specific IDs when adding a verified mapping to other numbering systems. Review distribution permissions and every new translation, starting with the most requested language. Keep missing translations identifiable and retain the original Arabic.
+
 ## Offline downloads page
+
+The current approval manifest is empty. Chapter translation downloads require approval even in debug. Internal debug builds can preview pinned recitations and study editions. The bundled reader remains available offline.
 
 - Download translation files by Surah, Juz, or all Surahs.
 - Download recitation audio.
@@ -102,10 +174,9 @@ Use Baraka30 if you can read Quran well but want:
 
 ## Progress behavior (important)
 
-- Daily progress resets automatically at calendar day change.
-- Monthly progress resets automatically when calendar month changes.
+- Daily and monthly counters roll over with the local calendar. The Khatmah ledger keeps credited pages across those boundaries.
 - Checklist items are manual so prayer tracking stays honest.
-- Read pages are tracked uniquely (revisiting same page does not inflate count).
+- The reader credits each page once per round after a settled reading interval, 30 seconds by default. Audio following and fast swipes do not earn credit.
 
 ---
 
@@ -113,7 +184,7 @@ Use Baraka30 if you can read Quran well but want:
 
 The app has in-app language support and localized UI text.
 
-For maintainers/translators, Baraka30 includes a hybrid translation workflow:
+For maintainers/translators, Baraka includes a hybrid translation workflow:
 
 - machine translation draft + manual review.
 
@@ -148,7 +219,7 @@ Regenerate translation workbench:
 
 ---
 
-## Why Baraka30 helps
+## Why Baraka helps
 
 - It removes the “Where do I start?” problem.
 - It separates planning from execution.

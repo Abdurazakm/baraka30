@@ -1,0 +1,5 @@
+# Review files and packaged data have byte-level integrity checks.
+audit/register.json text eol=lf
+assets/data/*.json text eol=lf
+assets/places/*.json text eol=lf
+third_party/quran_flutter/assets/**/*.json text eol=lf

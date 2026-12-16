@@ -1,0 +1,11 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/khatmah_open" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:orientation="vertical"
+    android:gravity="center_vertical" android:padding="16dp" android:background="@drawable/widget_sky">
+    <TextView android:id="@+id/khatmah_name" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="Baraka  •  Khatmah"
+        android:textColor="#BFEADE" android:textStyle="bold" android:textSize="13sp" />
+    <TextView android:id="@+id/khatmah_assignment" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:textColor="#FFFFFF" android:textSize="16sp"
+        android:layout_marginTop="6dp" android:maxLines="3" android:ellipsize="end"/>
+</LinearLayout>

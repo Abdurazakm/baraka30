@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@drawable/adhkar_panel" android:padding="8dp">
+    <TextView android:id="@+id/adhkar_hub" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="4" android:gravity="center"
+        android:text="Baraka  ·  Adhkar" android:textColor="#FFE3A2" android:textSize="17sp" android:textStyle="bold" />
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="6">
+        <TextView android:id="@+id/adhkar_am" android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:gravity="center" android:text="☀\nMorning"
+            android:contentDescription="Morning Adhkar" android:background="#1CFFFFFF"
+            android:layout_margin="2dp" android:textColor="#FFFFFF" android:textSize="13sp" />
+        <TextView android:id="@+id/adhkar_pm" android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:gravity="center" android:text="◐\nEvening"
+            android:contentDescription="Evening Adhkar" android:background="#1CFFFFFF"
+            android:layout_margin="2dp" android:textColor="#FFFFFF" android:textSize="13sp" />
+        <TextView android:id="@+id/adhkar_sleep" android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:gravity="center" android:text="☾\nBefore sleep"
+            android:contentDescription="Before sleep Adhkar" android:background="#1CFFFFFF"
+            android:layout_margin="2dp" android:textColor="#FFFFFF" android:textSize="13sp" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,12 +1,28 @@
 {
   "rows": [
     {
+      "key": "accidental_surah_opened_hint",
+      "english": "Opened a new surah page. Tap to return to your reading.",
+      "amharic": "አዲስ የሱራ ገጽ ተከፍቷል። ወደ ንባብዎ ለመመለስ ይንኩ።",
+      "translator_draft": "",
+      "manual_review": "",
+      "notes": "",
+      "arabic": "فتحت صفحة سورة جديدة. انقر للعودة إلى قراءتك.",
+      "oromo": "Fuula suuraa haaraa bane. Dubbisa keessanitti deebi'uuf tuqi.",
+      "tigrinya": "ሓድሽ ገጽ ሱራ ከፊቱ። ናብ ንባብካ ንምምላስ ጠውቕ።",
+      "somali": "Wuxuu furay bog cusub oo suurad ah. Taabo si aad ugu noqoto akhriskaaga."
+    },
+    {
       "key": "all_surahs_downloaded",
       "english": "All surahs will be downloaded.",
       "amharic": "ሁሉም ሱራዎች ይወረዳሉ።",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "سيتم تنزيل جميع السور.",
+      "oromo": "Suuraaleen hundi ni buufamu.",
+      "tigrinya": "ኩለን ሱራታት ክወርዳ እየን።",
+      "somali": "Dhammaan suuradaha waa la soo dejin doonaa."
     },
     {
       "key": "amharic",
@@ -14,7 +30,11 @@
       "amharic": "አማርኛ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "الأمهرية",
+      "oromo": "Afaan Amaaraa",
+      "tigrinya": "ኣምሓርኛ",
+      "somali": "Amxaari"
     },
     {
       "key": "app_settings",
@@ -22,15 +42,23 @@
       "amharic": "የመተግበሪያ ቅንብሮች",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "إعدادات التطبيق",
+      "oromo": "Sajoo Appii",
+      "tigrinya": "ቅጥዕታት ኣፕ",
+      "somali": "Dejinta Appka"
     },
     {
       "key": "app_title",
-      "english": "Baraka30",
-      "amharic": "Baraka30",
+      "english": "Baraka",
+      "amharic": "Baraka",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "بركة",
+      "oromo": "Baraka",
+      "tigrinya": "ባራካ",
+      "somali": "Baraka"
     },
     {
       "key": "assalamu_alaikum",
@@ -38,7 +66,11 @@
       "amharic": "ሰላም እንዴት ነው",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "السلام عليكم",
+      "oromo": "Assalaamu alaykum",
+      "tigrinya": "ኣሰላሙ ዓለይኩም",
+      "somali": "Asalaamu calaykum"
     },
     {
       "key": "audio",
@@ -46,15 +78,23 @@
       "amharic": "ድምጽ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "الصوت",
+      "oromo": "Sagalee",
+      "tigrinya": "ድምጺ",
+      "somali": "Maqal"
     },
     {
       "key": "ayah_loading",
-      "english": "",
+      "english": "Loading today's ayah...",
       "amharic": "የዛሬን አያት በመጫን ላይ...",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "جاري تحميل آية اليوم...",
+      "oromo": "Loading ayah har'aa...",
+      "tigrinya": "ናይ ሎሚ ኣያ ኣብ ምጽዓን...",
+      "somali": "Soo dejinaya aayadda maanta..."
     },
     {
       "key": "ayah_of_day",
@@ -62,7 +102,23 @@
       "amharic": "የዛሬ አያት",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "آية اليوم",
+      "oromo": "Aayata guyyaa",
+      "tigrinya": "ናይ ሎሚ ኣያ",
+      "somali": "Aayadda maanta"
+    },
+    {
+      "key": "back_to_reading_page_label",
+      "english": "Back to reading page (Pg {page})",
+      "amharic": "ወደ ንባብ ገጽ ተመለስ (ገጽ {page})",
+      "translator_draft": "",
+      "manual_review": "",
+      "notes": "",
+      "arabic": "العودة إلى صفحة القراءة (ص {page})",
+      "oromo": "Gara fuula dubbisaatti deebi'i (Fuula {page}) .",
+      "tigrinya": "ናብ ገጽ ንባብ ንመለስ (ገጽ {page})",
+      "somali": "Ku laabo bogga akhriska (Pg {page})"
     },
     {
       "key": "cancel",
@@ -70,7 +126,11 @@
       "amharic": "ተው",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "إلغاء",
+      "oromo": "Dhiisi",
+      "tigrinya": "ሰርዝ",
+      "somali": "Jooji"
     },
     {
       "key": "checking",
@@ -78,7 +138,11 @@
       "amharic": "በመመርመር ላይ...",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "جارٍ التحقق…",
+      "oromo": "Sakattaʼamaa jira…",
+      "tigrinya": "ይምርመር ኣሎ…",
+      "somali": "Waa la hubinayaa…"
     },
     {
       "key": "checklist_asr",
@@ -86,7 +150,11 @@
       "amharic": "አስር + {pages} ገጾች አንብብ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "العصر · اقرأ {pages} صفحات",
+      "oromo": "Asrii · Fuula {pages} dubbisi",
+      "tigrinya": "ዓስሪ · {pages} ገጻት ኣንብብ",
+      "somali": "Casar · Akhri {pages} bog"
     },
     {
       "key": "checklist_dhikr",
@@ -94,7 +162,11 @@
       "amharic": "የጠዋት/የማታ ዝክር",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "أذكار الصباح والمساء",
+      "oromo": "Zikrii ganamaa fi galgalaa",
+      "tigrinya": "ዚክሪ ንግሆን ምሸትን",
+      "somali": "Dikriga subax iyo fiid"
     },
     {
       "key": "checklist_dhuhr",
@@ -102,7 +174,11 @@
       "amharic": "ዙህር + {pages} ገጾች አንብብ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "الظهر · اقرأ {pages} صفحات",
+      "oromo": "Zuhrii · Fuula {pages} dubbisi",
+      "tigrinya": "ዙህሪ · {pages} ገጻት ኣንብብ",
+      "somali": "Duhur · Akhri {pages} bog"
     },
     {
       "key": "checklist_fajr",
@@ -110,7 +186,11 @@
       "amharic": "ፈጅር + {pages} ገጾች አንብብ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "الفجر · اقرأ {pages} صفحات",
+      "oromo": "Fajrii · Fuula {pages} dubbisi",
+      "tigrinya": "ፈጅሪ · {pages} ገጻት ኣንብብ",
+      "somali": "Subax · Akhri {pages} bog"
     },
     {
       "key": "checklist_isha",
@@ -118,7 +198,11 @@
       "amharic": "ኢሻ + {pages} ገጾች አንብብ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "العشاء · اقرأ {pages} صفحات",
+      "oromo": "Ishaaʼii · Fuula {pages} dubbisi",
+      "tigrinya": "ዒሻ · {pages} ገጻት ኣንብብ",
+      "somali": "Cishe · Akhri {pages} bog"
     },
     {
       "key": "checklist_maghrib",
@@ -126,7 +210,11 @@
       "amharic": "መግሪብ + {pages} ገጾች አንብብ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "المغرب · اقرأ {pages} صفحات",
+      "oromo": "Maghriba · Fuula {pages} dubbisi",
+      "tigrinya": "መግሪብ · {pages} ገጻት ኣንብብ",
+      "somali": "Maqrib · Akhri {pages} bog"
     },
     {
       "key": "checklist_taraweeh",
@@ -134,7 +222,11 @@
       "amharic": "ተራዊህ/ተሐጅዱ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "التراويح والتهجد",
+      "oromo": "Taraawiihaa fi Tahajjudaa",
+      "tigrinya": "ተራዊሕን ተሃጁድን",
+      "somali": "Taraawiix iyo Tahajud"
     },
     {
       "key": "continuous_playback_active",
@@ -142,7 +234,11 @@
       "amharic": "ቀጥታ መቀጠል በመጫወት ላይ... (ረዥም ጫን እና ቀጥታ አቁም ምረጥ)",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "التشغيل المستمر نشط... (اضغط لفترة طويلة واختر إيقاف التشغيل المستمر)",
+      "oromo": "Taphachuu walitti fufiinsa qabu socho'aa jira... (yeroo dheeraa dhiibiitii Tapha walitti fufiinsa qabu Dhaabi filadhu)",
+      "tigrinya": "ቀጻሊ ምጽዋት ንጡፍ... (ነዊሕ ግዜ ጸቒጥካ ቀጻሊ ምጽዋት ደው ኣቢልካ ምረጽ)",
+      "somali": "Dib u ciyaar joogto ah oo firfircoon... (Riix dheer oo dooro Jooji ciyaarta Joogtada ah"
     },
     {
       "key": "continuous_playback_finished",
@@ -150,7 +246,11 @@
       "amharic": "ቀጥታ መጫወት ተጠናቀቀ።",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "انتهى التشغيل المستمر.",
+      "oromo": "Taphachuun walitti fufiinsaan xumurame.",
+      "tigrinya": "ቀጻሊ ምጽዋት ተዛዚሙ።",
+      "somali": "Dib u ciyaarista joogtada ah way dhammaatay"
     },
     {
       "key": "continuous_tap_play_off",
@@ -158,7 +258,11 @@
       "amharic": "በመንካት ቀጥታ ማጫወት: ጠፍቷል",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "تشغيل النقر المستمر: إيقاف",
+      "oromo": "Taphachuu Tuqaa Walitti Fufaa: Cufaadha",
+      "tigrinya": "ቀጻሊ ምጥዋቕ ምጽዋት: ምጥፋእ",
+      "somali": "Ciyaarta taabo-gashiga oo joogto ah: Off"
     },
     {
       "key": "continuous_tap_play_on",
@@ -166,7 +270,11 @@
       "amharic": "በመንካት ቀጥታ ማጫወት: በርቷል",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "تشغيل النقر المستمر: تشغيل",
+      "oromo": "Taphachuu Itti Fufiinsa Qabu: Irratti",
+      "tigrinya": "ቀጻሊ ምጥዋቕ ምጽዋት: On",
+      "somali": "Ciyaar taabo joogto ah: shid"
     },
     {
       "key": "could_not_continue",
@@ -174,7 +282,11 @@
       "amharic": "መቀጠል አልተቻለም።",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "لا يمكن متابعة التشغيل.",
+      "oromo": "Taphachuu itti fufuu hin dandeenye.",
+      "tigrinya": "ምጽዋት ክቕጽል ኣይከኣለን።",
+      "somali": "Ma sii wadi karin dib u ciyaarista"
     },
     {
       "key": "could_not_play_verse",
@@ -182,7 +294,11 @@
       "amharic": "የዚህ አያት ድምጽ ማጫወት አልተቻለም።",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "تعذر تشغيل صوت هذه الآية.",
+      "oromo": "Caqasa kana sagalee taphachiisuu hin dandeenye.",
+      "tigrinya": "ነዛ ጥቕሲ ብድምጺ ክጻወታ ኣይከኣለን።",
+      "somali": "Ma daari karo codka aayaddan."
     },
     {
       "key": "could_not_start_continuous",
@@ -190,7 +306,11 @@
       "amharic": "ቀጥታ ድምጽ መጀመር አልተቻለም።",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "لا يمكن بدء الصوت المستمر.",
+      "oromo": "Sagalee walitti fufiinsa qabu jalqabuu hin dandeenye.",
+      "tigrinya": "ቀጻሊ ድምጺ ክጅምር ኣይከኣለን።",
+      "somali": "Ma bilaabi karo maqal joogto ah"
     },
     {
       "key": "custom_dhikr",
@@ -198,7 +318,11 @@
       "amharic": "ራስህ ምርጫ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "مخصص",
+      "oromo": "Aadaa",
+      "tigrinya": "ልምዲ",
+      "somali": "Caado"
     },
     {
       "key": "daily_checklist",
@@ -206,7 +330,11 @@
       "amharic": "የዕለት ተዕለት ዝርዝር",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "قائمة اليوم",
+      "oromo": "Hojii guyyaa",
+      "tigrinya": "ዕለታዊ ዝርዝር",
+      "somali": "Liiska maanta"
     },
     {
       "key": "daily_goal",
@@ -214,7 +342,11 @@
       "amharic": "ዕለታዊ ግብ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "الهدف اليومي",
+      "oromo": "Galma guyyaa",
+      "tigrinya": "ዕለታዊ ዕላማ",
+      "somali": "Hadafka maalinlaha ah"
     },
     {
       "key": "daily_niyyah",
@@ -222,7 +354,11 @@
       "amharic": "የዕለት ነድያህ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "نية يومية",
+      "oromo": "GUYYAA NIYYAA",
+      "tigrinya": "መዓልታዊ ንያህ",
+      "somali": "MAALIN NIYYAH"
     },
     {
       "key": "daily_quran_target",
@@ -230,7 +366,11 @@
       "amharic": "የዕለት ቁርአን ግብ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "هدف القرآن اليومي",
+      "oromo": "Target Qur'aana Guyyaa Guyyaa",
+      "tigrinya": "መዓልታዊ ዕላማ ቁርኣን",
+      "somali": "Bartilmaameedka Quraanka maalinlaha ah"
     },
     {
       "key": "daily_reading_schedule",
@@ -238,7 +378,11 @@
       "amharic": "የዕለት ንባብ ሰሌዳ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "جدول القراءة اليومي",
+      "oromo": "Sagantaa Dubbisa Guyyaa Guyyaa",
+      "tigrinya": "መዓልታዊ መደብ ንባብ",
+      "somali": "Jadwalka Akhriska Maalinlaha ah"
     },
     {
       "key": "default_translation",
@@ -246,7 +390,11 @@
       "amharic": "ነባሪ ትርጉም",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "الترجمة الافتراضية",
+      "oromo": "Hiikkaa durtii",
+      "tigrinya": "ነባሪ ትርጉም",
+      "somali": "Turjumaada caadiga ah"
     },
     {
       "key": "download_audio",
@@ -254,7 +402,11 @@
       "amharic": "ድምጽ አውርድ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "تحميل الصوت",
+      "oromo": "Sagalee buufadhaa",
+      "tigrinya": "ድምጺ ኣውርድ",
+      "somali": "Soo deji codka"
     },
     {
       "key": "download_failed",
@@ -262,7 +414,11 @@
       "amharic": "ማውረድ አልተሳካም፦ {error}",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "فشل التنزيل: {error}",
+      "oromo": "Buufanni hin milkoofne: {error}",
+      "tigrinya": "ምውራድ ኣይተዓወተን: {error}",
+      "somali": "Soo dejintu way guuldareysatay: {error}"
     },
     {
       "key": "download_scope",
@@ -270,7 +426,11 @@
       "amharic": "የማውረድ ወሰን",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "تحميل النطاق",
+      "oromo": "Download Daangaa Daangaa",
+      "tigrinya": "Download ስኮፕ",
+      "somali": "Soo deji Baaxadda"
     },
     {
       "key": "download_translations",
@@ -278,7 +438,11 @@
       "amharic": "ትርጉሞችን አውርድ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "تحميل الترجمات",
+      "oromo": "Hiikkaawwan buufadhaa",
+      "tigrinya": "ትርጉማት ኣውርድ",
+      "somali": "Soo deji tarjumaada"
     },
     {
       "key": "downloading_audio",
@@ -286,7 +450,11 @@
       "amharic": "ድምጽ በማውረድ ላይ (ሱራ {surah})...",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "تحميل الصوت (سورة {surah})...",
+      "oromo": "Sagalee buufachuu (Suuraa {surah})...",
+      "tigrinya": "ድምጺ ምውራድ (ሱራ {surah})...",
+      "somali": "Soo dejinta codka (Surah {surah})..."
     },
     {
       "key": "downloading_translation",
@@ -294,7 +462,11 @@
       "amharic": "ትርጉም {key} በማውረድ ላይ (ሱራ {surah})...",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "تحميل الترجمة {key} (سورة {surah})...",
+      "oromo": "Hiika {key} (Suuratu {surah}) buufachuu...",
+      "tigrinya": "ትርጉም ምውራድ {key} (ሱራ {surah})...",
+      "somali": "Soo dejinaya tarjumaada {key} (Surah {surah})..."
     },
     {
       "key": "downloads_complete",
@@ -302,7 +474,11 @@
       "amharic": "ማውረድ ተጠናቀቀ።",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "اكتملت التنزيلات.",
+      "oromo": "Downloads xumurameera.",
+      "tigrinya": "ዳውንሎድስ ተዛዚሙ።",
+      "somali": "Soodejintu waa dhammaatay"
     },
     {
       "key": "english",
@@ -310,7 +486,11 @@
       "amharic": "እንግሊዝኛ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "الإنجليزية",
+      "oromo": "Afaan Ingilizii",
+      "tigrinya": "እንግሊዝኛ",
+      "somali": "Ingiriisi"
     },
     {
       "key": "enter_page_error",
@@ -318,7 +498,11 @@
       "amharic": "1 እስከ 604 ያለ ቁጥር ያስገቡ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "أدخل رقمًا من 1 إلى 604",
+      "oromo": "Lakkoofsa 1 hanga 604 galchi",
+      "tigrinya": "ካብ 1 ክሳብ 604 ቁጽሪ ኣእቱ",
+      "somali": "Geli nambar laga bilaabo 1 ilaa 604"
     },
     {
       "key": "fasting",
@@ -326,7 +510,11 @@
       "amharic": "ጾም",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "الصوم",
+      "oromo": "SOOMAA",
+      "tigrinya": "ጾም",
+      "somali": "SOOMKA"
     },
     {
       "key": "go_button",
@@ -334,7 +522,11 @@
       "amharic": "ሂድ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "اذهب",
+      "oromo": "Deemi",
+      "tigrinya": "ኪድ",
+      "somali": "Tag"
     },
     {
       "key": "go_to_bookmark",
@@ -342,7 +534,11 @@
       "amharic": "ወደ ምልክት ሂድ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "انتقل إلى الإشارة المرجعية",
+      "oromo": "Gara Bookmark deemaa",
+      "tigrinya": "ናብ Bookmark ኪድ",
+      "somali": "Tag Bookmark"
     },
     {
       "key": "go_to_page",
@@ -350,7 +546,11 @@
       "amharic": "ወደ ገጽ ሂድ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "اذهب إلى الصفحة",
+      "oromo": "Gara Fuulaatti deemaa",
+      "tigrinya": "ናብ ገጽ ኪድ",
+      "somali": "Tag bogga"
     },
     {
       "key": "go_to_page_title",
@@ -358,15 +558,35 @@
       "amharic": "ወደ ገጽ ሂድ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "اذهب إلى الصفحة",
+      "oromo": "Gara Fuulaatti deemaa",
+      "tigrinya": "ናብ ገጽ ኪድ",
+      "somali": "Tag bogga"
+    },
+    {
+      "key": "go_to_reading",
+      "english": "Go to Reading",
+      "amharic": "ወደ ንባብ ሂድ",
+      "translator_draft": "",
+      "manual_review": "",
+      "notes": "",
+      "arabic": "اذهب إلى القراءة",
+      "oromo": "Gara Dubbisuu deemaa",
+      "tigrinya": "ናብ ንባብ ኪድ",
+      "somali": "Aad Akhriska"
     },
     {
       "key": "goal_set_message",
-      "english": "Goal set to {value} Round{s}!",
+      "english": "Goal set to {value} Round{plural}!",
       "amharic": "ግብ ተዘጋጅቷል፦ {value} ዙር{plural}!",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "هدف الختمات {value}{plural}",
+      "oromo": "Galmi khatmaa {value}{plural}",
+      "tigrinya": "ዕላማ ኽትመት {value}{plural}",
+      "somali": "Hadafka khatmadaha {value}{plural}"
     },
     {
       "key": "hero_dhikr",
@@ -374,7 +594,11 @@
       "amharic": "ዝክር",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "الذكر",
+      "oromo": "Zikrii",
+      "tigrinya": "ዚክሪ",
+      "somali": "Dikri"
     },
     {
       "key": "hero_dua",
@@ -382,7 +606,11 @@
       "amharic": "ዱዓ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "الدعاء",
+      "oromo": "Duʼaaʼii",
+      "tigrinya": "ዱዓ",
+      "somali": "Duco"
     },
     {
       "key": "hero_month_message",
@@ -390,7 +618,11 @@
       "amharic": "በ{month} የቁርአን ልምድዎን ይጠብቁ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "حافظ على إيقاع القرآن في {month}",
+      "oromo": "Sirba Qur'aana keessan {month} keessa eegaa",
+      "tigrinya": "ህርመት ቁርኣንካ ኣብ {month} ኣቐምጦ",
+      "somali": "Ku xafid laxanka Qur'aanka {month}"
     },
     {
       "key": "hero_ramadan_message",
@@ -398,7 +630,11 @@
       "amharic": "በረመዳን {day} ቀን በጽናት ቆዩ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "كونوا ثابتين في اليوم {day} من رمضان",
+      "oromo": "Guyyaa {day} Ramadaanaa irratti tasgabbaa'aa",
+      "tigrinya": "ኣብ መዓልቲ {day} ሮሞዳን ርጉእ ኩኑ",
+      "somali": "U joogso maalinta {day} ee Ramadaan"
     },
     {
       "key": "hero_read",
@@ -406,7 +642,11 @@
       "amharic": "ንባብ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "قرأت",
+      "oromo": "Dubbisi",
+      "tigrinya": "ኣንብብ",
+      "somali": "Akhri"
     },
     {
       "key": "hide_translation",
@@ -414,7 +654,11 @@
       "amharic": "ትርጉም ደብቅ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "إخفاء الترجمة",
+      "oromo": "Hiikkaa Dhoksaa",
+      "tigrinya": "ትርጉም ሕባእ",
+      "somali": "Qari Turjumaada"
     },
     {
       "key": "highlight_short",
@@ -422,7 +666,11 @@
       "amharic": "አድምቅ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "تسليط الضوء",
+      "oromo": "Caalbaasii",
+      "tigrinya": "ኣጉልሕ",
+      "somali": "Iftiimin"
     },
     {
       "key": "highlight_verse",
@@ -430,7 +678,11 @@
       "amharic": "አድምቅ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "تسليط الضوء على الآية",
+      "oromo": "Caqasa",
+      "tigrinya": "ጥቕሲ ኣጕልሕ",
+      "somali": "Iftiimin Aayadda"
     },
     {
       "key": "hijri_date",
@@ -438,7 +690,11 @@
       "amharic": "{month} {day}, {year} አህ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "{month} {day}، {year}هـ",
+      "oromo": "{month} {day}, {year} Hijiraatti",
+      "tigrinya": "{month} {day}፣ {year} ዓ.ም",
+      "somali": "{month} {day}, {year} Hijriyada"
     },
     {
       "key": "jump_to_any_page",
@@ -446,7 +702,11 @@
       "amharic": "ወደ ማንኛውም ገጽ ይሂዱ (1-604)",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "انتقل إلى أي صفحة (1-604)",
+      "oromo": "Fuula kamiyyuutti utaali (1-604) .",
+      "tigrinya": "ናብ ዝኾነ ገጽ ዘልል (1-604)",
+      "somali": "U bood bog kasta (1-604)"
     },
     {
       "key": "juz_label",
@@ -454,7 +714,11 @@
       "amharic": "ጁዝ {juz}",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "الجزء {juz}",
+      "oromo": "Juzʼii {juz}",
+      "tigrinya": "ጁዝእ {juz}",
+      "somali": "Juska {juz}"
     },
     {
       "key": "keep_playing_subtitle",
@@ -462,7 +726,11 @@
       "amharic": "ቀጣይ አያቶችን በራሱ ይቀጥላል",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "يستمر في تشغيل الآيات التالية تلقائيًا",
+      "oromo": "Caqasoota itti aanan ofumaan taphachuu itti fufa",
+      "tigrinya": "ቀጻሊ ጥቕስታት ብኣውቶማቲክ ምጽዋት ይቕጽል",
+      "somali": "Si toos ah ayuu u ciyaarayaa aayadaha xiga"
     },
     {
       "key": "language",
@@ -470,7 +738,11 @@
       "amharic": "ቋንቋ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "اللغة",
+      "oromo": "Afaan",
+      "tigrinya": "ቋንቋ",
+      "somali": "Luqad"
     },
     {
       "key": "last_location_updated",
@@ -478,7 +750,11 @@
       "amharic": "የመጨረሻ የአካባቢ ዝመና: {time}",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "آخر تحديث للموقع: {time}",
+      "oromo": "Bakki yeroo dhumaaf fooyya'e: {time}",
+      "tigrinya": "ናይ መወዳእታ ዝተሓደሰ ቦታ፡ {time}",
+      "somali": "Goobta ugu dambeysay ee la cusbooneysiiyay: {time}"
     },
     {
       "key": "last_ten_nights",
@@ -486,7 +762,11 @@
       "amharic": "የመጨረሻ 10 ሌሊቶች",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "آخر 10 ليال",
+      "oromo": "HALKAN 10 DAMMAA",
+      "tigrinya": "ዝሓለፈ 10 ለይቲ",
+      "somali": "10 HABEEN EE UGU DAMBEEYAY"
     },
     {
       "key": "local_time",
@@ -494,7 +774,11 @@
       "amharic": "አካባቢ ሰዓት",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "التوقيت المحلي",
+      "oromo": "Sa'aatii Naannoo",
+      "tigrinya": "ናይ ከባቢ ሰዓት",
+      "somali": "Waqtiga maxaliga ah"
     },
     {
       "key": "location_denied_forever_message",
@@ -502,7 +786,11 @@
       "amharic": "የአካባቢ ፍቃድ ለዘላቂ ተከልክሏል። ትክክለኛ የሶላት ጊዜ ለማግኘት ቅንብሮች ይክፈቱ።",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "تم رفض إذن الموقع بشكل دائم. افتح الإعدادات للسماح لها بمواقيت الصلاة الدقيقة.",
+      "oromo": "Hayyamni iddoo dhaabbataadhaan dhorkameera. Yeroo kadhannaa sirrii ta'eef akka hayyamuuf setting banaa.",
+      "tigrinya": "ናይ ቦታ ፍቓድ ንሓዋሩ ይኽልከል። ንልክዕ ናይ ጸሎት ግዜ ንኽፍቀደሉ ቅጥዕታት ክፈት።",
+      "somali": "Oggolaanshaha goobta si joogto ah ayaa loo diiday. Furo dejinta si aad ugu oggolaato waqtiyada salaadda saxda ah."
     },
     {
       "key": "location_denied_message",
@@ -510,7 +798,11 @@
       "amharic": "ትክክለኛ የሶላት ጊዜ ለማስረጃ የአካባቢ ፍቃድ ያስፈልጋል።",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "مطلوب إذن الموقع لأوقات الصلاة دقيقة.",
+      "oromo": "Yeroo kadhannaa sirrii ta’eef hayyamni iddoo barbaachisa.",
+      "tigrinya": "ንልክዕ ናይ ጸሎት ግዜ ፍቓድ ቦታ የድሊ።",
+      "somali": "Oggolaanshaha goobta ayaa loo baahan yahay waqtiyada salaadda saxda ah."
     },
     {
       "key": "location_required_message",
@@ -518,7 +810,11 @@
       "amharic": "ትክክለኛ የሶላት ጊዜ ለማስረጃ አካባቢ ያስፈልጋል።",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "الموقع مطلوب لأوقات الصلاة دقيقة.",
+      "oromo": "Yeroo kadhannaa sirrii ta’eef bakki barbaachisa.",
+      "tigrinya": "ንልክዕ ናይ ጸሎት ግዜ ቦታ የድሊ።",
+      "somali": "Goobta ayaa loo baahan yahay waqtiyada salaadda saxda ah."
     },
     {
       "key": "location_required_title",
@@ -526,7 +822,11 @@
       "amharic": "ትክክለኛ የሶላት ጊዜ ለመሆን አካባቢ ያስፈልጋል",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "أوقات الصلاة الدقيقة تحتاج إلى الموقع",
+      "oromo": "Yeroon Kadhannaa Sirrii Bakka Barbaachisa",
+      "tigrinya": "ቅኑዕ ናይ ጸሎት ግዜ ቦታ የድሊ",
+      "somali": "Waqtiyada Salaadda saxda ah waxay u baahan yihiin Goob"
     },
     {
       "key": "location_service_off_message",
@@ -534,7 +834,11 @@
       "amharic": "ትክክለኛ የሶላት ጊዜ ለማስረጃ የአካባቢ አገልግሎት አብራሩ።",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "تمكين خدمات الموقع من حساب أوقات الصلاة بدقة.",
+      "oromo": "Tajaajiloonni iddoo yeroo kadhannaa sirritti akka shallagdan dandeessisi.",
+      "tigrinya": "ናይ ቦታ ኣገልግሎታት ግዜ ጸሎት ብትኽክል ንኽሕስቡ ኣኽእሉ።",
+      "somali": "U oggolow adeegyada goobta si aad u xisaabiso waqtiyada salaadda si sax ah."
     },
     {
       "key": "location_settings",
@@ -542,7 +846,11 @@
       "amharic": "የአካባቢ ቅንብሮች",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "إعدادات الموقع",
+      "oromo": "Sajoo Bakka",
+      "tigrinya": "ቅጥዕታት ቦታ",
+      "somali": "Dejinta Goobta"
     },
     {
       "key": "location_unable_message",
@@ -550,7 +858,23 @@
       "amharic": "አሁን ትክክለኛ አካባቢ ማግኘት አልተቻለም። እባክዎ ደግመው ይሞክሩ።",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "يتعذر الحصول على الموقع الدقيق الآن. يرجى إعادة المحاولة.",
+      "oromo": "Yeroo ammaa kana bakka sirrii argachuu hin dandeenye. Mee irra deebi'aa yaalaa.",
+      "tigrinya": "ኣብዚ ሕጂ እዋን ቅኑዕ ቦታ ክትረክብ ኣይከኣለትን። በጃኹም ዳግማይ ፈትኑ።",
+      "somali": "Lama heli karo hadda meel sax ah Fadlan isku day."
+    },
+    {
+      "key": "meaning_unavailable",
+      "english": "Translation unavailable for this verse.",
+      "amharic": "የዚህ አንቀጽ ትርጉም አይገኝም።",
+      "translator_draft": "",
+      "manual_review": "",
+      "notes": "",
+      "arabic": "الترجمة غير متوفرة لهذه الآية.",
+      "oromo": "Keeyyata kanaaf hiikni hin argamne.",
+      "tigrinya": "ትርጉም ነዛ ጥቕሲ ኣይተረኽበን።",
+      "somali": "Turjumaada uma heli karo aayaddan."
     },
     {
       "key": "monthly_progress",
@@ -558,7 +882,11 @@
       "amharic": "ወርሃዊ እድገት",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "التقدم الشهري",
+      "oromo": "Adeemsa Ji'aa",
+      "tigrinya": "ወርሓዊ ምዕባለ",
+      "somali": "Horumarka bilaha ah"
     },
     {
       "key": "monthly_quran_target",
@@ -566,7 +894,11 @@
       "amharic": "ወርሃዊ ቁርአን ግብ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "هدف القرآن الشهري",
+      "oromo": "Target Qur'aana Ji'aa",
+      "tigrinya": "ወርሓዊ ዕላማ ቁርኣን",
+      "somali": "Bartilmaameedka Quraanka bishii"
     },
     {
       "key": "nav_dhikr",
@@ -574,7 +906,11 @@
       "amharic": "ዝክር",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "الذكر",
+      "oromo": "Zikrii",
+      "tigrinya": "ዚክሪ",
+      "somali": "Dikri"
     },
     {
       "key": "nav_home",
@@ -582,7 +918,11 @@
       "amharic": "ቤት",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "الرئيسية",
+      "oromo": "Mana",
+      "tigrinya": "መበገሲ",
+      "somali": "Guriga"
     },
     {
       "key": "nav_planner",
@@ -590,7 +930,11 @@
       "amharic": "እቅድ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "المخطط",
+      "oromo": "Karoora",
+      "tigrinya": "መደብ",
+      "somali": "Qorshe"
     },
     {
       "key": "nav_quran",
@@ -598,7 +942,11 @@
       "amharic": "ቁርአን",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "القرآن",
+      "oromo": "Qurʼaana",
+      "tigrinya": "ቁርኣን",
+      "somali": "Quraan"
     },
     {
       "key": "niyyah_text",
@@ -606,7 +954,11 @@
       "amharic": "“ይህን የረመዳን ቀን ለአላህ ስለማድረግ ለመጾም እቆማለሁ።”",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "نويت صيام هذا اليوم من رمضان لله تعالى.",
+      "oromo": "Guyyaa Ramadaanaa kana Rabbiif jedhee soomuuf niyyadhe.",
+      "tigrinya": "ነዛ መዓልቲ ረመዳን ንኣላህ ኢለ ክጸውም ነይተ።",
+      "somali": "Waxaan niyeystay inaan maanta oo Ramadaan ah Alle dartii u soomo."
     },
     {
       "key": "no",
@@ -614,7 +966,11 @@
       "amharic": "አይ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "لا",
+      "oromo": "Lakki",
+      "tigrinya": "ኣይፋል",
+      "somali": "Maya"
     },
     {
       "key": "no_bookmark_saved",
@@ -622,7 +978,11 @@
       "amharic": "ምንም ምልክት የለም",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "لم يتم حفظ أي إشارة مرجعية",
+      "oromo": "Bookmark hin qusatamne",
+      "tigrinya": "ዝኾነ ዕልባት ኣይተቐመጠን።",
+      "somali": "Ma jiro buug la kaydiyay"
     },
     {
       "key": "offline_downloads",
@@ -630,7 +990,11 @@
       "amharic": "የመስመር ውጭ ማውረድ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "التنزيلات",
+      "oromo": "Buufata",
+      "tigrinya": "ዝወረዱ",
+      "somali": "Soo dejinta"
     },
     {
       "key": "offline_not_available_web",
@@ -638,7 +1002,11 @@
       "amharic": "በድር ላይ የመስመር ውጭ ማውረድ አይቻልም። ለመስመር ውጭ ማከማቻ የሞባይል ወይም ዴስክቶፕ ግንባታ ይጠቀሙ።",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "التنزيلات دون اتصال بالإنترنت غير متوفرة على الويب. استخدم إصدارات الهاتف المحمول أو سطح المكتب للتخزين في وضع عدم الاتصال.",
+      "oromo": "Toora ala buufachuun Web irratti hin argamu. Kuusaa sarara ala ta'eef ijaarsa moobaayilaa ykn deeskitooppii fayyadami.",
+      "tigrinya": "ካብ መስመር ወጻኢ ዝግበር ምውራድ ኣብ መርበብ ሓበሬታ ኣይርከብን እዩ። ካብ መስመር ወጻኢ ንመኽዘን ናይ ሞባይል ወይ ናይ ዴስክቶፕ ህንጻታት ተጠቐም።",
+      "somali": "Soo dajisyada khadka tooska ah lagama heli karo Shabkada. U isticmaal dhismooyinka mobilada ama desktop si aad u kaydiso khadka tooska ah."
     },
     {
       "key": "offline_not_supported_web",
@@ -646,7 +1014,11 @@
       "amharic": "በድር ላይ የመስመር ውጭ ማውረድ አይቻልም።",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "التنزيلات دون اتصال بالإنترنت غير مدعومة على الويب.",
+      "oromo": "Toora ala buufachuun weeb irratti hin deeggaramu.",
+      "tigrinya": "ካብ መስመር ወጻኢ ዝግበር ምውራድ ኣብ መርበብ ሓበሬታ ኣይድገፍን እዩ።",
+      "somali": "Soo dejinta khadka tooska ah lagama taageero shabakada"
     },
     {
       "key": "ok",
@@ -654,7 +1026,11 @@
       "amharic": "እሺ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "موافق",
+      "oromo": "Tole",
+      "tigrinya": "ሕራይ",
+      "somali": "Haye"
     },
     {
       "key": "page_label",
@@ -662,7 +1038,11 @@
       "amharic": "ገጽ {page}",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "الصفحة {page}",
+      "oromo": "Fuula {page}",
+      "tigrinya": "ገጽ {page}",
+      "somali": "Bogga {page}"
     },
     {
       "key": "page_not_found",
@@ -670,7 +1050,11 @@
       "amharic": "ገጽ አልተገኘም",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "لم يتم العثور على الصفحة",
+      "oromo": "Fuulli hin argamne",
+      "tigrinya": "ገጽ ኣይተረኽበን።",
+      "somali": "Bogga lama helin"
     },
     {
       "key": "page_number_hint",
@@ -678,7 +1062,11 @@
       "amharic": "1 - 604",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "1 - 604",
+      "oromo": "1 - 604",
+      "tigrinya": "1 - 604",
+      "somali": "1 - 604"
     },
     {
       "key": "page_number_label",
@@ -686,7 +1074,11 @@
       "amharic": "የገጽ ቁጥር",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "رقم الصفحة",
+      "oromo": "Lakkoofsa fuula",
+      "tigrinya": "ቁጽሪ ገጽ",
+      "somali": "lambarka bogga"
     },
     {
       "key": "pages",
@@ -694,7 +1086,11 @@
       "amharic": "ገጾች",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "الصفحات",
+      "oromo": "Fuulota",
+      "tigrinya": "ገጻት",
+      "somali": "Bogag"
     },
     {
       "key": "play_audio",
@@ -702,7 +1098,11 @@
       "amharic": "ድምጽ አጫውት",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "تشغيل الصوت",
+      "oromo": "Sagalee Taphachiisi",
+      "tigrinya": "ድምጺ ምጽዋት",
+      "somali": "Daar maqal"
     },
     {
       "key": "play_continuously",
@@ -710,7 +1110,11 @@
       "amharic": "ከዚህ ጀምሮ ቀጥታ አጫውት",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "العب بشكل مستمر من هنا",
+      "oromo": "Asirraa Itti Fufiinsaan Taphadhaa",
+      "tigrinya": "ካብዚ ብቐጻሊ ተጻወቱ",
+      "somali": "Halkan ka ciyaar si joogto ah"
     },
     {
       "key": "play_continuously_short",
@@ -718,7 +1122,11 @@
       "amharic": "ቀጥታ አጫውት",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "العب بشكل مستمر",
+      "oromo": "Walitti fufiinsaan Taphachuu",
+      "tigrinya": "ብቐጻሊ ተጻወት።",
+      "somali": "Si joogto ah u ciyaar"
     },
     {
       "key": "playing_verse",
@@ -726,7 +1134,11 @@
       "amharic": "የአያት ድምጽ በመጫወት ላይ... (ረዥም ጫን እና አቁም ምረጥ)",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "تشغيل صوت الآية... (اضغط مطولاً واختر إيقاف الصوت)",
+      "oromo": "Sagalee keeyyata taphachuu... (yeroo dheeraa dhiibiitii Sagalee Dhaabi filadhu)",
+      "tigrinya": "ድምጺ ጥቕሲ ምጽዋት... (ነዊሕ ግዜ ጸቒጥካ ድምጺ ደው ምባል ምረጽ)",
+      "somali": "Ku ciyaarista codka codka... (dheer-riix oo dooro Jooji Maqalka)"
     },
     {
       "key": "prayer_asr",
@@ -734,7 +1146,11 @@
       "amharic": "አስር",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "العصر",
+      "oromo": "Asrii",
+      "tigrinya": "ዓስሪ",
+      "somali": "Casar"
     },
     {
       "key": "prayer_dhuhr",
@@ -742,7 +1158,11 @@
       "amharic": "ዙህር",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "الظهر",
+      "oromo": "Zuhrii",
+      "tigrinya": "ዙህሪ",
+      "somali": "Duhur"
     },
     {
       "key": "prayer_fajr",
@@ -750,7 +1170,11 @@
       "amharic": "ፈጅር",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "الفجر",
+      "oromo": "Fajrii",
+      "tigrinya": "ፈጅሪ",
+      "somali": "Subax"
     },
     {
       "key": "prayer_isha",
@@ -758,7 +1182,11 @@
       "amharic": "ኢሻ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "العشاء",
+      "oromo": "Ishaaʼii",
+      "tigrinya": "ዒሻ",
+      "somali": "Cishe"
     },
     {
       "key": "prayer_maghrib",
@@ -766,7 +1194,11 @@
       "amharic": "መግሪብ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "المغرب",
+      "oromo": "Maghriba",
+      "tigrinya": "መግሪብ",
+      "somali": "Maqrib"
     },
     {
       "key": "quran_completion_goal",
@@ -774,7 +1206,11 @@
       "amharic": "የቁርአን ማጠናቀቂያ ግብ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "هدف ختم القرآن",
+      "oromo": "Galma Xumura Qur'aanaa",
+      "tigrinya": "ዕላማ ምዝዛም ቁርኣን",
+      "somali": "Hadafka Dhamaystirka Quraanka"
     },
     {
       "key": "ramadan_day",
@@ -782,7 +1218,11 @@
       "amharic": "የረመዳን ቀን {day}",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "يوم رمضان {day}",
+      "oromo": "Guyyaa Ramadaanaa {day}",
+      "tigrinya": "መዓልቲ ሮሞዳን {day}",
+      "somali": "Maalinta Ramadaan {day}"
     },
     {
       "key": "ramadan_planner",
@@ -790,7 +1230,11 @@
       "amharic": "የረመዳን እቅድ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "مخطط رمضان",
+      "oromo": "Karoora Ramadaanaa",
+      "tigrinya": "መደብ ረመዳን",
+      "somali": "Qorshaha Ramadaan"
     },
     {
       "key": "read_daily_progress",
@@ -798,7 +1242,11 @@
       "amharic": "ይህን መደርደሪያ ለመሙላት {read} / {target} ገጾች አንብብ።",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "اقرأ {read} / {target} صفحة من القرآن لملء هذا الشريط.",
+      "oromo": "Barruu kana guutuuf Qur'aana keessatti fuula {read} / {target} dubbisi.",
+      "tigrinya": "ነዚ ባር ንምምላእ {read} / {target} ገጻት ኣብ ቁርኣን ኣንብብ።",
+      "somali": "Akhri {read} / {target} bog oo quraanka ah si aad u buuxiso barkan."
     },
     {
       "key": "read_monthly_progress",
@@ -806,7 +1254,11 @@
       "amharic": "በዚህ ወር {read} / {target} ገጾች አንብብ።",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "اقرأ {read} / {target} صفحة هذا الشهر.",
+      "oromo": "Ji'a kana fuula {read} / {target} dubbisaa.",
+      "tigrinya": "ኣብዚ ወርሒ {read} / {target} ገጻት ኣንብቡ።",
+      "somali": "Bishaan akhri {read}/{target} bogag."
     },
     {
       "key": "reciter",
@@ -814,7 +1266,11 @@
       "amharic": "ቃርኢ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "القارئ",
+      "oromo": "Dubbisaa",
+      "tigrinya": "ኣንባቢ",
+      "somali": "Akhriste"
     },
     {
       "key": "remove_bookmark",
@@ -822,7 +1278,11 @@
       "amharic": "ምልክት አንሳ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "إزالة الإشارة المرجعية",
+      "oromo": "Bookmark haqi",
+      "tigrinya": "ዕልባት ኣወግድ",
+      "somali": "Ka saar Bookmark"
     },
     {
       "key": "remove_highlight",
@@ -830,7 +1290,11 @@
       "amharic": "አድምቅን አንሳ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "إزالة التمييز",
+      "oromo": "Caalbaasii balleessi",
+      "tigrinya": "Highlight ኣውጽእዎ።",
+      "somali": "Ka saar Highlight"
     },
     {
       "key": "reset_counter",
@@ -838,7 +1302,11 @@
       "amharic": "ቆጣሪውን ይጀምሩ?",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "إعادة ضبط العداد؟",
+      "oromo": "Lakkaawwii Irra Deebi'i?",
+      "tigrinya": "ቆጻሪ ዳግማይ ምትካል?",
+      "somali": "Dib u dajin Counter?"
     },
     {
       "key": "retry",
@@ -846,15 +1314,35 @@
       "amharic": "ደግመው ይሞክሩ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "إعادة المحاولة",
+      "oromo": "Irra deebi'ii yaali",
+      "tigrinya": "ዳግማይ ፈትን።",
+      "somali": "Isku day"
+    },
+    {
+      "key": "return_to_previous_page_action",
+      "english": "Back to reading",
+      "amharic": "ወደ ንባብ ተመለስ",
+      "translator_draft": "",
+      "manual_review": "",
+      "notes": "",
+      "arabic": "العودة إلى القراءة",
+      "oromo": "Gara dubbisaatti deebi'a",
+      "tigrinya": "ናብ ንባብ ንመለስ",
+      "somali": "U laabo akhriska"
     },
     {
       "key": "round_label",
-      "english": "{value} Round{s} (Khatam)",
+      "english": "{value} Round{plural} (Khatam)",
       "amharic": "{value} ዙር{plural} (ከተም)",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "عدد الختمات {value}{plural}",
+      "oromo": "Khatmaa {value}{plural}",
+      "tigrinya": "ብዝሒ ኽትመት {value}{plural}",
+      "somali": "Khatmado {value}{plural}"
     },
     {
       "key": "save_bookmark",
@@ -862,7 +1350,11 @@
       "amharic": "ምልክት አስቀምጥ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "حفظ العلامة",
+      "oromo": "Mallattoo fuulaa olkaaʼi",
+      "tigrinya": "ዕልባት ዕቅብ",
+      "somali": "Kaydi calaamadda"
     },
     {
       "key": "scope_all",
@@ -870,7 +1362,11 @@
       "amharic": "ሁሉም",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "الكل",
+      "oromo": "Hunda",
+      "tigrinya": "ኩሉ",
+      "somali": "Dhammaan"
     },
     {
       "key": "scope_juz",
@@ -878,7 +1374,11 @@
       "amharic": "ጁዝ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "جزء",
+      "oromo": "Juzʼii",
+      "tigrinya": "ጁዝእ",
+      "somali": "Jus"
     },
     {
       "key": "scope_surah",
@@ -886,7 +1386,11 @@
       "amharic": "ሱራ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "سورة",
+      "oromo": "Suuraa",
+      "tigrinya": "ሱራ",
+      "somali": "Suurad"
     },
     {
       "key": "select_at_least_one",
@@ -894,7 +1398,11 @@
       "amharic": "ቢያንስ አንድ ሱራ ወይም ጁዝ ይምረጡ።",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "اختر سورة أو جزء واحد على الأقل.",
+      "oromo": "Yoo xiqqaate suura ykn juz tokko filadhu.",
+      "tigrinya": "እንተወሓደ ሓንቲ ሱራ ወይ ጁዝ ምረጽ።",
+      "somali": "Dooro ugu yaraan hal suurad ama juz."
     },
     {
       "key": "select_juz",
@@ -902,7 +1410,11 @@
       "amharic": "ጁዝ ይምረጡ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "حدد الجزء",
+      "oromo": "Juz filadhu",
+      "tigrinya": "ጁዝ ምረጽ",
+      "somali": "Dooro Juz"
     },
     {
       "key": "select_surahs",
@@ -910,7 +1422,11 @@
       "amharic": "ሱራዎችን ይምረጡ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "اختر السور",
+      "oromo": "Suuraalee filadhu",
+      "tigrinya": "ሱራታት ምረጹ",
+      "somali": "Suuradaha dooro"
     },
     {
       "key": "sets_completed",
@@ -918,7 +1434,11 @@
       "amharic": "{count} የ33 ስብስቦች ተጠናቀቁ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "{count} مجموعات من 33 مكتملة",
+      "oromo": "{count} Tuuta 33 Xumurame",
+      "tigrinya": "{count} ስብስባት ናይ 33 ተዛዚሞም",
+      "somali": "{count} Qaybood oo 33 ah oo la dhammaystiray"
     },
     {
       "key": "show_translation",
@@ -926,7 +1446,11 @@
       "amharic": "ትርጉም አሳይ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "عرض الترجمة",
+      "oromo": "Hiikaa Agarsiisi",
+      "tigrinya": "ትርጉም ኣርእዩ",
+      "somali": "Muuji Turjumaada"
     },
     {
       "key": "start_download",
@@ -934,7 +1458,11 @@
       "amharic": "ማውረድ ጀምር",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "ابدأ التنزيل",
+      "oromo": "Download Jalqabaa",
+      "tigrinya": "ዳውንሎድ ጀምር",
+      "somali": "Bilow soo dejinta"
     },
     {
       "key": "starting_downloads",
@@ -942,7 +1470,11 @@
       "amharic": "ማውረድ ተጀምሯል...",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "جارٍ بدء التنزيلات...",
+      "oromo": "Buufachuuf jalqabuu...",
+      "tigrinya": "ምውራድ ምጅማር...",
+      "somali": "Bilaabida soo dejinta"
     },
     {
       "key": "stop_audio",
@@ -950,7 +1482,11 @@
       "amharic": "ድምጽ አቁም",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "إيقاف الصوت",
+      "oromo": "Sagalee Dhaabuu",
+      "tigrinya": "ድምጺ ደው ምባል",
+      "somali": "Jooji Maqalka"
     },
     {
       "key": "stop_continuous",
@@ -958,7 +1494,11 @@
       "amharic": "ቀጥታ አቁም",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "وقف اللعب المستمر",
+      "oromo": "Tapha Walitti Fufaa Dhaabi",
+      "tigrinya": "ቀጻሊ ጸወታ ኣቋርጽ",
+      "somali": "Jooji ciyaarta joogtada ah"
     },
     {
       "key": "stop_continuous_short",
@@ -966,7 +1506,11 @@
       "amharic": "ቀጥታ አቁም",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "توقف مستمر",
+      "oromo": "Itti Fufiinsa Dhaabi",
+      "tigrinya": "ቀጻሊ ደው ምባል",
+      "somali": "Joogso Joogta ah"
     },
     {
       "key": "sunnah_tip_evening",
@@ -974,7 +1518,11 @@
       "amharic": "ሱና፡ ጾምዎን በዘንባባ እና በውሃ ያፍቱ።",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "من السنة أن تفطر على تمر وماء.",
+      "oromo": "Sunnaa · Timiraa fi bishaaniin sooma kee furi.",
+      "tigrinya": "ሱና · ብተምርን ማይን ኣፍጥር።",
+      "somali": "Sunno · Timir iyo biyo ku afur."
     },
     {
       "key": "sunnah_tip_morning",
@@ -982,7 +1530,11 @@
       "amharic": "ሱና፡ በጾም ወቅት የአፍዎን ጠረን ለመጠበቅ ሚስዋክ ይጠቀሙ።",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "من السنة استعمال السواك أثناء الصيام.",
+      "oromo": "Sunnaa · Yeroo soomtu siwaaka fayyadami.",
+      "tigrinya": "ሱና · ኣብ ግዜ ጾም ሲዋክ ተጠቐም።",
+      "somali": "Sunno · Isticmaal cadayga miswaaka inta aad sooman tahay."
     },
     {
       "key": "surah_index",
@@ -990,7 +1542,11 @@
       "amharic": "የሱራ ማውጫ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "مؤشر السورة",
+      "oromo": "Indeeksii Suuraa",
+      "tigrinya": "ሱራ ኢንዴክስ",
+      "somali": "Tusmada Suuradda"
     },
     {
       "key": "tap_circle",
@@ -998,7 +1554,11 @@
       "amharic": "በክብ ላይ ይንኩ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "اضغط في أي مكان على الدائرة",
+      "oromo": "Geengoo irratti bakka kamiyyuu tuqi",
+      "tigrinya": "ኣብ ዝኾነ ቦታ ናይቲ ዓንኬል ምጥዋቕ",
+      "somali": "Taabo meel kasta oo goobada ah"
     },
     {
       "key": "tasbih",
@@ -1006,7 +1566,11 @@
       "amharic": "ጠስብህ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "التسبيح",
+      "oromo": "Tasbiiha",
+      "tigrinya": "ተስቢሕ",
+      "somali": "Tasbiix"
     },
     {
       "key": "tip_tap_verse",
@@ -1014,23 +1578,35 @@
       "amharic": "ጠቅ በማድረግ ድምጽ አጫውት • ለአማራጮች የአያት ምልክትን ረዥም ጫን",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "نصيحة: اضغط على الآية للعب • اضغط لفترة طويلة على علامة الآية للحصول على خيارات",
+      "oromo": "Gorsa: Taphachuuf keeyyata tuqi • Filannoodhaaf mallattoo ayah yeroo dheeraa dhiibaa",
+      "tigrinya": "ምኽሪ፦ ንምጽዋት ጥቕሲ ጠውቕ • ንኣማራጺታት ኣያህ ማርከር ነዊሕ ምጽቃጥ",
+      "somali": "Talo: Taabo aayadda si aad u ciyaarto • Riix dheeraha calaamadeeyaha si aad u doorato"
     },
     {
       "key": "todays_inspiration",
-      "english": "",
+      "english": "Today's Inspiration",
       "amharic": "ዛሬ መነሳሳት",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "إلهام اليوم",
+      "oromo": "Inspiration har'aa",
+      "tigrinya": "ናይ ሎሚ ምትብባዕ",
+      "somali": "Waxyiga Maanta"
     },
     {
       "key": "todays_progress",
-      "english": "",
+      "english": "Today's Progress",
       "amharic": "የዛሬ እድገት",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "التقدم اليوم",
+      "oromo": "Adeemsa Har'aa",
+      "tigrinya": "ናይ ሎሚ ገስጋስ",
+      "somali": "Horumarka Maanta"
     },
     {
       "key": "toggle_translation",
@@ -1038,7 +1614,11 @@
       "amharic": "ትርጉም አሳይ/ደብቅ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "تبديل الترجمة",
+      "oromo": "Toggle Hiikaa",
+      "tigrinya": "ትርጉም ምቕያር",
+      "somali": "Beddel Turjumaada"
     },
     {
       "key": "total_pages",
@@ -1046,7 +1626,11 @@
       "amharic": "ጠቅላላ ገጾች",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "إجمالي الصفحات",
+      "oromo": "Fuula Waliigalaa",
+      "tigrinya": "ጠቕላላ ገጻት።",
+      "somali": "Wadarta boggaga"
     },
     {
       "key": "translation_language",
@@ -1054,7 +1638,11 @@
       "amharic": "የትርጉም ቋንቋ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "لغة الترجمة",
+      "oromo": "Afaan Hiikkaa",
+      "tigrinya": "ቋንቋ ትርጉም",
+      "somali": "Turjumaada Luuqada"
     },
     {
       "key": "translation_short",
@@ -1062,7 +1650,11 @@
       "amharic": "ትርጉም",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "الترجمة",
+      "oromo": "Hiikaa",
+      "tigrinya": "ትርጉም",
+      "somali": "Turjumaada"
     },
     {
       "key": "translations",
@@ -1070,7 +1662,11 @@
       "amharic": "ትርጉሞች",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "ترجمات",
+      "oromo": "Hiikkaawwan",
+      "tigrinya": "ትርጉማት",
+      "somali": "Turjumaada"
     },
     {
       "key": "unhighlight_short",
@@ -1078,7 +1674,11 @@
       "amharic": "አድምቅን አንሳ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "إلغاء التمييز",
+      "oromo": "Hin calaqqisiisu",
+      "tigrinya": "ምጉላሕ",
+      "somali": "Iftiimin"
     },
     {
       "key": "until_prayer",
@@ -1086,7 +1686,11 @@
       "amharic": "እስከ {prayer}",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "حتى {prayer}",
+      "oromo": "hanga {prayer}tti",
+      "tigrinya": "ክሳብ {prayer}",
+      "somali": "ilaa {prayer}"
     },
     {
       "key": "use_downloaded_audio",
@@ -1094,7 +1698,11 @@
       "amharic": "የወረደ ድምጽ ሲኖር ተጠቀም",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "استخدم الصوت الذي تم تنزيله عندما يكون متاحًا",
+      "oromo": "Yeroo argamu sagalee buufame fayyadami",
+      "tigrinya": "ምስ ዝህሉ ዝወረደ ድምጺ ተጠቐም",
+      "somali": "Isticmaal codka la soo dejiyay marka la heli karo"
     },
     {
       "key": "use_downloaded_translations",
@@ -1102,7 +1710,11 @@
       "amharic": "የወረዱ ትርጉሞችን ተጠቀም",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "استخدم الترجمات التي تم تنزيلها",
+      "oromo": "Hiikkaawwan buufaman fayyadami",
+      "tigrinya": "ዝወረደ ትርጉማት ተጠቐም",
+      "somali": "Isticmaal turjumaada la soo dejiyey"
     },
     {
       "key": "vibration_off",
@@ -1110,7 +1722,11 @@
       "amharic": "ንዝረት: ጠፍቷል",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "الاهتزاز: إيقاف",
+      "oromo": "Raafamni: Off",
+      "tigrinya": "ምንቅጥቃጥ፦ ምጥፋእ እዩ።",
+      "somali": "Gariir: Off"
     },
     {
       "key": "vibration_on",
@@ -1118,7 +1734,11 @@
       "amharic": "ንዝረት: በርቷል",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "الاهتزاز: تشغيل",
+      "oromo": "Raafamni: Irratti",
+      "tigrinya": "ምንቅጥቃጥ፡ ኣብ",
+      "somali": "Gariir: Daar"
     },
     {
       "key": "yes",
@@ -1126,7 +1746,11 @@
       "amharic": "አዎ",
       "translator_draft": "",
       "manual_review": "",
-      "notes": ""
+      "notes": "",
+      "arabic": "نعم",
+      "oromo": "Eeyyee",
+      "tigrinya": "እወ",
+      "somali": "Haa"
     }
   ]
 }

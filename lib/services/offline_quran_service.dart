@@ -1,9 +1,38 @@
 import 'dart:convert';
+import 'alafasy_sizes.g.dart';
+import 'recitation_store.dart';
+import 'alafasy_preview.g.dart';
+import 'audio_chapter.dart';
+import 'resource_manifest.dart';
+import 'package:quran_flutter/quran_flutter.dart';
+import 'download_integrity.dart';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
+
+part 'recordings.g.dart';
+
+const englishRecording = 'en-sahih-international-ibrahim-walk-192kbps';
+final _chapters = <(String, int), Uint8List>{};
+Uint8List? _record(String key, AudioVerse v) {
+  final rows = _records[key];
+  if (rows == null || v.$1 < 1 || v.$1 > rows.length || v.$2 < 1) return null;
+  final chapter = _chapters.putIfAbsent((
+    key,
+    v.$1,
+  ), () => base64Decode(rows[v.$1 - 1]));
+  if (v.$2 > chapter.length ~/ 36) return null;
+  return Uint8List.sublistView(chapter, (v.$2 - 1) * 36, v.$2 * 36);
+}
+
+int recordingSize(String key, AudioVerse v) {
+  if (key == OfflineQuranService.defaultReciterKey) {
+    return alafasySizes[v.$1]![v.$2 - 1];
+  }
+  return ByteData.sublistView(_record(key, v)!).getUint32(0);
+}
 
 class TranslationOption {
   const TranslationOption({required this.key, required this.label});
@@ -42,19 +71,24 @@ class OfflineQuranService {
   static const List<ReciterOption> reciterOptions = [
     ReciterOption(
       key: 'alafasy_128kbps',
-      label: 'Alafasy (128 kbps)',
+      label: 'Mishary Rashid Alafasy (128 kbps)',
       baseUrl: 'https://everyayah.com/data/Alafasy_128kbps',
     ),
+    ..._editions,
   ];
 
   static const String _quranEncBaseUrl =
       'https://quranenc.com/api/v1/translation/sura';
   static const String _rootFolder = 'offline_quran';
 
+  Future<void> Function()? beforeDownload;
   final http.Client _client;
+  void close() => _client.close();
 
-  OfflineQuranService({http.Client? client})
-    : _client = client ?? http.Client();
+  final RecitationStore _store;
+  OfflineQuranService({http.Client? client, Directory? audioDirectory})
+    : _client = client ?? http.Client(),
+      _store = RecitationStore(directory: audioDirectory);
 
   Future<Directory> _baseDir() async {
     if (kIsWeb) {
@@ -68,7 +102,15 @@ class OfflineQuranService {
     return dir;
   }
 
+  void _validateKey(String key, bool audio) {
+    final valid = audio
+        ? reciterOptions.any((r) => r.key == key)
+        : translationOptions.any((t) => t.key == key);
+    if (!valid) throw ArgumentError('Unknown resource');
+  }
+
   Future<File> _translationFile(String key, int surah) async {
+    _validateKey(key, false);
     final dir = Directory('${(await _baseDir()).path}/translations/$key');
     if (!await dir.exists()) {
       await dir.create(recursive: true);
@@ -76,30 +118,16 @@ class OfflineQuranService {
     return File('${dir.path}/surah_$surah.json');
   }
 
-  Future<File> _audioFile(String reciterKey, int surah, int ayah) async {
-    final dir = Directory(
-      '${(await _baseDir()).path}/audio/$reciterKey/surah_$surah',
+  Future<AudioChapter> _chapter(String key, int surah) async {
+    _validateKey(key, true);
+    return AudioChapter(
+      Directory('${(await _baseDir()).path}/audio/$key/surah_$surah'),
     );
-    if (!await dir.exists()) {
-      await dir.create(recursive: true);
-    }
-    return File('${dir.path}/ayah_$ayah.mp3');
   }
 
-  Future<bool> translationExists(String key, int surah) async {
-    if (kIsWeb) {
-      return false;
-    }
-    final file = await _translationFile(key, surah);
-    return file.exists();
-  }
-
-  Future<bool> audioExists(String reciterKey, int surah, int ayah) async {
-    if (kIsWeb) {
-      return false;
-    }
-    final file = await _audioFile(reciterKey, surah, ayah);
-    return file.exists();
+  void _checkAudio(String key, int surah, int verse, List<int> bytes) {
+    checkResource('audio/$key/$surah/$verse', bytes);
+    if (!audioHeader(bytes)) throw const FormatException('Unexpected audio');
   }
 
   Future<void> downloadTranslationSurah({
@@ -109,15 +137,18 @@ class OfflineQuranService {
     if (kIsWeb) {
       throw UnsupportedError('Offline downloads are not supported on web.');
     }
-    final url = Uri.parse('$_quranEncBaseUrl/$key/$surah');
-    final response = await _client.get(url);
-    if (response.statusCode != 200) {
-      throw HttpException(
-        'Translation download failed (${response.statusCode}).',
-      );
-    }
-    final file = await _translationFile(key, surah);
-    await file.writeAsBytes(response.bodyBytes, flush: true);
+    _validateKey(key, false);
+    final count = Quran.getSurah(surah).verseCount;
+    requireAvailable('translation/$key/$surah');
+    final bytes = await fetchResource(
+      _client,
+      Uri.parse('$_quranEncBaseUrl/$key/$surah'),
+      audio: false,
+    );
+    await stageDownload(await _translationFile(key, surah), bytes, (data) {
+      checkResource('translation/$key/$surah', data);
+      decodeChapter(data, surah, count);
+    });
   }
 
   Future<void> downloadAudioSurah({
@@ -130,23 +161,38 @@ class OfflineQuranService {
       throw UnsupportedError('Offline downloads are not supported on web.');
     }
     final reciter = reciterOptions.firstWhere((r) => r.key == reciterKey);
-    final paddedSurah = surah.toString().padLeft(3, '0');
-
-    for (int ayah = 1; ayah <= verseCount; ayah++) {
-      final paddedAyah = ayah.toString().padLeft(3, '0');
-      final url = Uri.parse('${reciter.baseUrl}/$paddedSurah$paddedAyah.mp3');
-      final response = await _client.get(url);
-      if (response.statusCode != 200) {
-        throw HttpException(
-          'Audio download failed (${response.statusCode}) for $surah:$ayah.',
-        );
-      }
-      final file = await _audioFile(reciterKey, surah, ayah);
-      await file.writeAsBytes(response.bodyBytes, flush: true);
-      if (onProgress != null) {
-        onProgress(ayah / verseCount);
-      }
+    if (verseCount != Quran.getSurah(surah).verseCount) {
+      throw const FormatException('Incomplete chapter');
     }
+    if (kDebugMode && !resourceAvailable('audio/$reciterKey/$surah/1')) {
+      for (var verse = 1; verse <= verseCount; verse++) {
+        await playbackAudio(reciterKey, surah, verse, requireSaved: true);
+        onProgress?.call(verse / verseCount);
+      }
+      return;
+    }
+    for (var verse = 1; verse <= verseCount; verse++) {
+      requireAvailable('audio/$reciterKey/$surah/$verse');
+    }
+    final chapter = await _chapter(reciterKey, surah);
+    await chapter.install(
+      verseCount,
+      (verse) async {
+        final url = _audioUrl(reciter, surah, verse);
+        return fetchResource(_client, url, audio: true);
+      },
+      (verse, data) => _checkAudio(reciterKey, surah, verse, data),
+      progress: onProgress,
+    );
+  }
+
+  Uri _audioUrl(ReciterOption reciter, int chapter, int verse) {
+    if (verse < 1 || verse > Quran.getSurah(chapter).verseCount) {
+      throw const FormatException('Invalid verse');
+    }
+    final code =
+        chapter.toString().padLeft(3, '0') + verse.toString().padLeft(3, '0');
+    return Uri.parse('${reciter.baseUrl}/$code.mp3');
   }
 
   Future<Map<int, String>> loadTranslationMap({
@@ -161,37 +207,120 @@ class OfflineQuranService {
       return <int, String>{};
     }
 
-    final raw = await file.readAsString();
-    final decoded = jsonDecode(raw) as Map<String, dynamic>;
-    final result = decoded['result'] as List<dynamic>? ?? const [];
-    final Map<int, String> map = {};
-    for (final entry in result) {
-      final row = entry as Map<String, dynamic>;
-      final aya = int.tryParse(row['aya'].toString()) ?? 0;
-      if (aya <= 0) {
-        continue;
-      }
-      map[aya] = row['translation']?.toString() ?? '';
+    try {
+      if (await file.length() > 4000000) return {};
+      final bytes = await file.readAsBytes();
+      checkResource('translation/$key/$surah', bytes);
+      return decodeChapter(bytes, surah, Quran.getSurah(surah).verseCount);
+    } on FormatException {
+      return {};
+    } on FileSystemException {
+      return {};
     }
-    return map;
   }
 
-  Future<File?> getOfflineAudioFile({
+  Future<Uint8List?> offlineAudio({
     required String reciterKey,
     required int surah,
     required int ayah,
   }) async {
-    if (kIsWeb) {
-      return null;
+    final digest = pin(reciterKey, (surah, ayah));
+    if (kIsWeb || digest == null) return null;
+    final local = await _store.read(reciterKey, (surah, ayah), digest);
+    if (local != null || !resourceAvailable('audio/$reciterKey/$surah/$ayah')) {
+      return local;
     }
-    final file = await _audioFile(reciterKey, surah, ayah);
-    if (!await file.exists()) {
-      return null;
+    final chapter = await _chapter(reciterKey, surah);
+    return chapter.read(
+      ayah,
+      (bytes) => _checkAudio(reciterKey, surah, ayah, bytes),
+    );
+  }
+
+  // Published builds require independent approval even on disk. A
+  // withdrawal or replacement always wins over internal preview metadata.
+  static String? pin(String key, AudioVerse verse) {
+    final (chapter, ayah) = verse;
+    if (key != defaultReciterKey && !_records.containsKey(key)) return null;
+    final id = 'audio/$key/$chapter/$ayah';
+    if (approvedDigests.containsKey(id)) {
+      return resourceAvailable(id) ? approvedDigests[id] : null;
     }
-    return file;
+    if (!kDebugMode) return null;
+    if (key != defaultReciterKey) {
+      final data = _record(key, verse);
+      if (data == null) return null;
+      final hash = data
+          .skip(4)
+          .map((b) => b.toRadixString(16).padLeft(2, '0'))
+          .join();
+      return withdrawnDigests.contains(hash) ? null : hash;
+    }
+    final hashes = alafasyPreviewHashes[chapter];
+    if (hashes == null || ayah < 1 || ayah > hashes.length) return null;
+    final digest = hashes[ayah - 1];
+    return withdrawnDigests.contains(digest) ? null : digest;
+  }
+
+  Future<Map<AudioVerse, int>> savedVerses(String key) {
+    _validateKey(key, true);
+    return _store.inventory(key, (verse) => pin(key, verse));
+  }
+
+  Future<void> removeSavedVerse(String key, AudioVerse verse) async {
+    final digest = pin(key, verse);
+    if (digest != null) await _store.remove(key, verse, digest);
+  }
+
+  Future<Uint8List> playbackAudio(
+    String key,
+    int chapter,
+    int verse, {
+    bool requireSaved = false,
+  }) async {
+    final ref = (chapter, verse);
+    final digest = pin(key, ref);
+    if (digest == null) throw const FormatException('Unavailable recording');
+    final saved = await offlineAudio(
+      reciterKey: key,
+      surah: chapter,
+      ayah: verse,
+    );
+    if (saved != null) return saved;
+    if (requireSaved) await beforeDownload?.call();
+
+    final reciter = reciterOptions.singleWhere((r) => r.key == key);
+    final bytes = await fetchResource(
+      _client,
+      _audioUrl(reciter, chapter, verse),
+      audio: true,
+    ).timeout(downloadTimeout);
+    RecitationStore.verify(digest, bytes);
+    if (!kIsWeb) {
+      try {
+        await _store.save(key, ref, digest, bytes);
+      } on FileSystemException {
+        // A failed save must not suppress playback or claim a download.
+        if (requireSaved) rethrow;
+      }
+    }
+    return bytes;
+  }
+
+  Future<Uint8List> reviewedAudio(String key, int chapter, int verse) async {
+    final reciter = reciterOptions.firstWhere((r) => r.key == key);
+    requireAvailable('audio/$key/$chapter/$verse');
+    final bytes = await fetchResource(
+      _client,
+      _audioUrl(reciter, chapter, verse),
+      audio: true,
+    );
+    _checkAudio(key, chapter, verse, bytes);
+    return bytes;
   }
 
   Future<void> clearTranslations(String key) async {
+    _validateKey(key, false);
     if (kIsWeb) {
       return;
     }
@@ -202,8 +331,12 @@ class OfflineQuranService {
   }
 
   Future<void> clearAudio(String reciterKey) async {
+    _validateKey(reciterKey, true);
     if (kIsWeb) {
       return;
+    }
+    for (final verse in (await savedVerses(reciterKey)).keys) {
+      await removeSavedVerse(reciterKey, verse);
     }
     final dir = Directory('${(await _baseDir()).path}/audio/$reciterKey');
     if (await dir.exists()) {

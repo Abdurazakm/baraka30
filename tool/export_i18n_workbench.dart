@@ -1,43 +1,37 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:baraka30/services/language_catalog.dart';
+
 void main() {
-  final projectRoot = Directory.current.path;
-  final sourcePath = '$projectRoot/lib/services/app_language.dart';
-  final sourceFile = File(sourcePath);
-
-  if (!sourceFile.existsSync()) {
-    stderr.writeln('Could not find app language source at: $sourcePath');
-    exitCode = 1;
-    return;
-  }
-
-  final source = sourceFile.readAsStringSync();
-  final englishBlock = _extractLanguageBlock(source, 'english');
-  final amharicBlock = _extractLanguageBlock(source, 'amharic');
-
-  if (englishBlock == null || amharicBlock == null) {
-    stderr.writeln(
-      'Could not parse AppLanguage string maps from app_language.dart',
-    );
-    exitCode = 1;
-    return;
-  }
-
-  final english = _parsePairs(englishBlock);
-  final amharic = _parsePairs(amharicBlock);
-
-  final keys = <String>{...english.keys, ...amharic.keys}.toList()..sort();
-
-  final outDir = Directory('$projectRoot/assets/i18n');
+  final english = languageCatalog[AppLanguage.english]!;
+  final amharic = languageCatalog[AppLanguage.amharic]!;
+  final keys = {...english.keys, ...amharic.keys}.toList()..sort();
+  // A fresh export cannot overwrite a translator's working copy.
+  final outDir = Directory('build/i18n');
   outDir.createSync(recursive: true);
-
+  final tokens = RegExp(r'{[a-zA-Z_]+}');
+  String placeholders(String value) =>
+      (tokens.allMatches(value).map((m) => m[0]!).toList()..sort()).join(',');
+  for (final key in keys) {
+    final source = english[key] ?? '';
+    for (final lang in AppLanguage.values) {
+      final text = languageCatalog[lang]?[key] ?? '';
+      if (text.trim().isEmpty || placeholders(source) != placeholders(text)) {
+        throw FormatException(
+          'Missing text or mismatched placeholders for $key in ${lang.name}',
+        );
+      }
+    }
+  }
   final rows = <Map<String, String>>[];
   for (final key in keys) {
     rows.add({
       'key': key,
       'english': english[key] ?? '',
       'amharic': amharic[key] ?? '',
+      for (final l in AppLanguage.values.skip(2))
+        l.name: languageCatalog[l]![key]!,
       'translator_draft': '',
       'manual_review': '',
       'notes': '',
@@ -57,56 +51,6 @@ void main() {
   stdout.writeln('Total keys: ${keys.length}');
 }
 
-String? _extractLanguageBlock(String source, String languageName) {
-  final marker = 'AppLanguage.$languageName: {';
-  final start = source.indexOf(marker);
-  if (start == -1) {
-    return null;
-  }
-
-  var index = start + marker.length;
-  var depth = 1;
-  while (index < source.length) {
-    final char = source[index];
-    if (char == '{') {
-      depth++;
-    } else if (char == '}') {
-      depth--;
-      if (depth == 0) {
-        return source.substring(start + marker.length, index);
-      }
-    }
-    index++;
-  }
-
-  return null;
-}
-
-Map<String, String> _parsePairs(String block) {
-  final result = <String, String>{};
-  final pair = RegExp(
-    r"'((?:\\.|[^'])*)'\s*:\s*'((?:\\.|[^'])*)'",
-    multiLine: true,
-  );
-
-  for (final match in pair.allMatches(block)) {
-    final key = _unescape(match.group(1) ?? '');
-    final value = _unescape(match.group(2) ?? '');
-    result[key] = value;
-  }
-
-  return result;
-}
-
-String _unescape(String value) {
-  return value
-      .replaceAll(r"\'", "'")
-      .replaceAll(r'\\n', '\n')
-      .replaceAll(r'\\t', '\t')
-      .replaceAll(r'\\r', '\r')
-      .replaceAll(r'\\\\', r'\\');
-}
-
 String _escapeCsv(String value) {
   final normalized = value.replaceAll('\r\n', '\n').replaceAll('\r', '\n');
   final escaped = normalized.replaceAll('"', '""');
@@ -114,10 +58,11 @@ String _escapeCsv(String value) {
 }
 
 String _toCsv(List<Map<String, String>> rows) {
-  const headers = [
+  final headers = [
     'key',
     'english',
     'amharic',
+    for (final l in AppLanguage.values.skip(2)) l.name,
     'translator_draft',
     'manual_review',
     'notes',
