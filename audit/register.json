@@ -1955,7 +1955,7 @@
     "lib/services/offline_quran_service.dart": "ea7e699e687606f3b43308630c48f2395c6e3a0972aed5aff1d7c9b6ab077900",
     "lib/services/places.dart": "9f868f333b3475c470bc10ac0402487fdfab22b89ecebf00bded7702b02cc7b6",
     "lib/services/practice_schedule.dart": "4de343b68d0ee792621f29b3b0316bfebaabbf1aef6a1eca0e0854287a696fcf",
-    "lib/services/prayer_location.dart": "dff0d9411b1b93b3c8272c9d82211e31bc061d8ce0f97cdb2766c66bf81aed06",
+    "lib/services/prayer_location.dart": "2788deef92f495cec8168d23e7ce5ea578cfd430c46ae4f152d0d140e28ce7a3",
     "lib/services/prayer_schedule.dart": "2fa6b6f7664f1b908f1967f193e474f02fc31d7c07dbc71a94f41d63ba29d501",
     "lib/services/progress_reset_service.dart": "91d7dc031f886c596bab9ab238b1c35e2ce8f85e73bd56ef35940989d341851d",
     "lib/services/qibla.dart": "1821df586c661d331f4d33e32bb7b2543a9ced0508fb1eed39b9e00dfe9e3e35",

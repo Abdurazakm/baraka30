@@ -84,6 +84,22 @@ void main() {
     },
   );
 
+  test(
+    'A tap during an automatic check asks once and shares the fix',
+    () async {
+      phone.permission = LocationPermission.denied;
+      final automatic = location.refresh();
+      expect(location.status, LocationStatus.idle);
+      final tapped = location.refresh(explicit: true);
+      expect(location.status, LocationStatus.checking);
+      expect(await automatic, isTrue);
+      expect(await tapped, isTrue);
+      expect(phone.prompts, 1);
+      expect(phone.fixes, 1);
+      expect(location.status, LocationStatus.ready);
+    },
+  );
+
   Future<void> show(WidgetTester tester, Widget screen) async {
     await tester.pumpWidget(
       AppLanguageScope(

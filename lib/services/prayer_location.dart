@@ -53,23 +53,32 @@ class PrayerLocation extends ChangeNotifier {
       return Future.value(false);
     }
     final pending = _pending;
-    if (pending != null) return pending;
+    if (pending != null) {
+      // A tap during the automatic permission check can authorize a prompt
+      // without starting a second location lookup.
+      if (explicit && _status != LocationStatus.checking) {
+        _status = LocationStatus.checking;
+        notifyListeners();
+      }
+      return pending;
+    }
     final revision = _revision;
     // Some platform adapters throw synchronously. Publish the pending state
     // first so even that failure can clear the checking indicator.
-    final request =
-        Future.microtask(
-          () => _locate(revision, previous, explicit),
-        ).whenComplete(() {
+    final request = Future.microtask(() => _locate(revision, previous))
+        .whenComplete(() {
           if (_revision == revision) _pending = null;
         });
     _pending = request;
-    _status = LocationStatus.checking;
-    notifyListeners();
+    // Keep both actions available during a silent foreground refresh.
+    if (explicit) {
+      _status = LocationStatus.checking;
+      notifyListeners();
+    }
     return request;
   }
 
-  Future<bool> _locate(int revision, String? previous, bool explicit) async {
+  Future<bool> _locate(int revision, String? previous) async {
     bool active() => revision == _revision && _city == previous;
     bool finish(LocationStatus result) {
       if (revision != _revision) return false;
@@ -85,6 +94,7 @@ class PrayerLocation extends ChangeNotifier {
       }
       var permission = await Geolocator.checkPermission();
       if (!active()) return finish(LocationStatus.idle);
+      final explicit = _status == LocationStatus.checking;
       if (explicit && permission == LocationPermission.denied) {
         permission = await Geolocator.requestPermission();
       }
