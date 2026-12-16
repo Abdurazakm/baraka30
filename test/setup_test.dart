@@ -73,6 +73,10 @@ void main() {
       await tester.tap(find.text('ጀምር'));
       await tester.pumpAndSettle();
       expect(finished, false);
+      expect(find.textContaining('5 ሙሉ አዛን'), findsOneWidget);
+      // The reminder switches can put the prayer rows below the fold.
+      await tester.drag(find.byType(ListView).first, const Offset(0, -520));
+      await tester.pumpAndSettle();
       expect(find.text('ሙሉ አዛን'), findsWidgets);
       await tester.tap(find.text('ዝለል'));
       await tester.pumpAndSettle();
