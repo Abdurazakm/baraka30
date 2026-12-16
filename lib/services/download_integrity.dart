@@ -34,6 +34,7 @@ Future<Uint8List> fetchResource(
     buffer.add(chunk);
   }
   if (response.contentLength != null &&
+      response.headers['content-encoding'] == null &&
       buffer.length != response.contentLength) {
     throw const FormatException('Incomplete response');
   }

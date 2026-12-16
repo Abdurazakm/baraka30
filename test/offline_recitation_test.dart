@@ -60,6 +60,9 @@ void main() {
         verse: mp3.length,
       });
       final file = dir.listSync(recursive: true).whereType<File>().single;
+      await file.writeAsBytes([...mp3.take(mp3.length - 1), 3]);
+      final scanner = RecitationStore(directory: dir);
+      expect(await scanner.inventory('reciter', (_) => pin), isEmpty);
       await file.writeAsBytes([...mp3, 3]);
       expect(await restarted.read('reciter', verse, pin), isNull);
       await restarted.save('reciter', verse, pin, mp3);

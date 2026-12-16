@@ -23,3 +23,20 @@ The three-dot menu opens comparison, book downloads, search, word study and shor
 Run `flutter test --no-pub` for local tests and `flutter test --no-pub tool/verify_study_sources.dart` for the opt-in network check. The latter uses a temporary cache and checks both Arabic and English Ibn Kathir for 1:1, the citation of 15:87 and the Bukhari collection.
 
 Unapproved remote commentary and Hadith are limited to debug previews. Profile and release builds require the existing reviewed digest manifest for the catalog, individual entries and Hadith chapter, including cached reads. For Quran.com and QuranEnc the manifest IDs use the prefix study/ followed by the API path after /api/v4/ or /api/v1/ respectively. CDN resource IDs are `study/` followed by the exact CDN path after `/gh/`. Independent content and rights review remain outstanding. Keep the existing publication and audio checks in place.
+
+
+## Switching and offline copies
+
+**Deep Tafsir** and **Offline downloads → Tafsir** share five primary work names. They remain visible if the catalog cannot load. The reading screen preserves the ayah while changing works. Other languages are listed only for the chosen work. The Arabic IDs for the default entries are shown below.
+
+| Work | Spa5k edition | Publisher metadata |
+| --- | --- | --- |
+| Ibn Kathir | ar-tafsir-ibn-kathir | [QUL 22](https://qul.tarteel.ai/resources/tafsir/22) |
+| Al-Tabari | ar-tafsir-al-tabari | [QUL 37](https://qul.tarteel.ai/resources/tafsir/37) |
+| As-Sa'di | ar-tafsir-as-saadi | [QUL 308](https://qul.tarteel.ai/resources/tafsir/308) |
+| Al-Jalalayn | ar-tafsir-al-jalalayn | [QUL 523](https://qul.tarteel.ai/resources/tafsir/523) |
+| Al-Qurtubi | ar-tafseer-al-qurtubi | [QUL 23](https://qul.tarteel.ai/resources/tafsir/23) |
+
+Each saved chapter displays entry coverage. A chapter with missing entries cannot hide a separately saved ayah. Arabic and English reports from the bundled Bukhari Book 65 are offered separately if the selected commentary is unavailable. The app distinguishes citations of this verse from other citations in the same surah.
+
+On Android, **Import my chapter** accepts a permitted UTF-8 JSON array up to 8 MiB with one entry per available ayah. Each entry has integer `surah` and `ayah` and nonempty `text`. Choose the matching work, language and surah first. The app checks the coordinates and labels the file as a private, unverified copy. Only reviewed provider content may be treated as a publisher download in production.

@@ -36,7 +36,12 @@ class TafsirRepository {
   static const _timeout = Duration(seconds: 12);
   static const _limit = 2000000;
   final Map<String, Map<int, String>> _chapters = {};
-  final _absent = <String>{};
+  // Another route can save, replace or remove a chapter using its own
+  // repository. Never cache a miss or reuse text from an obsolete revision.
+  static final _chapterRevision = <String, int>{};
+  final _seenRevision = <String, int>{};
+  static bool get catalogAvailable =>
+      kDebugMode || resourceAvailable('study/$_base/editions.json');
   String _chapterPath(Edition edition, int surah) =>
       '$_base/${edition.slug}/$surah.json';
   Future<Map<int, String>?> chapter(
@@ -53,8 +58,12 @@ class TafsirRepository {
     bool refresh = false,
   }) async {
     final path = _chapterPath(edition, surah);
-    if (!refresh && _chapters.containsKey(path)) return _chapters[path];
-    if (!fetch && _absent.contains(path)) return null;
+    final revision = _chapterRevision[path] ?? 0;
+    if (!refresh &&
+        _seenRevision[path] == revision &&
+        _chapters.containsKey(path)) {
+      return _chapters[path];
+    }
     final result = await _get(
       path,
       (json) =>
@@ -63,12 +72,10 @@ class TafsirRepository {
       refresh: refresh,
       limit: 24000000,
     );
-    if (result == null) {
-      _absent.add(path);
-      return null;
-    }
+    if (result == null) return null;
     if (!result.$2) throw const FileSystemException('Could not save chapter');
-    _absent.remove(path);
+    if (fetch) _chapterRevision[path] = (_chapterRevision[path] ?? 0) + 1;
+    _seenRevision[path] = fetch ? _chapterRevision[path]! : revision;
     if (_chapters.length >= 2) _chapters.remove(_chapters.keys.first);
     return _chapters[path] = result.$1;
   }
@@ -81,11 +88,104 @@ class TafsirRepository {
     return File('${dir.path}/study/$hash.json');
   }
 
+  static bool canDownload(Edition ed, int? chapter) {
+    if (kDebugMode) return true;
+    if (chapter == null) {
+      return List.generate(114, (i) => i + 1).every((n) => canDownload(ed, n));
+    }
+    return resourceAvailable('study/$_base/${ed.slug}/$chapter.json');
+  }
+
+  // User-selected chapters are kept in a different directory and never
+  // treated as a reviewed publisher edition, even after an app update.
+  Future<File> _personalFile(Edition edition, int chapter) async {
+    RangeError.checkValueInInterval(chapter, 1, 114);
+    final dir = _directory ?? await getApplicationSupportDirectory();
+    final hash = sha256.convert(utf8.encode(_chapterPath(edition, chapter)));
+    return File('${dir.path}/study/personal/$hash.json');
+  }
+
+  static Map<int, String> _privateChapter((String, int, int) args) {
+    final data = jsonDecode(args.$1);
+    return decodeStudyChapter(data, args.$2, args.$3);
+  }
+
+  Future<Map<int, String>> _parsePersonal(String raw, int chapter) async {
+    if (raw.isEmpty || raw.length > 8388608) {
+      throw const FormatException('Size');
+    }
+    final args = (raw, chapter, Quran.getSurah(chapter).verseCount);
+    return raw.length > 100000
+        ? compute(_privateChapter, args)
+        : _privateChapter(args);
+  }
+
+  Future<void> importPersonal(Edition ed, int chapter, String raw) async {
+    final file = await _personalFile(ed, chapter);
+    await _parsePersonal(raw, chapter);
+    final bytes = utf8.encode(raw);
+    if (bytes.length > 8388608 ||
+        withdrawnDigests.contains(sha256.convert(bytes).toString())) {
+      throw const FormatException('File not supported');
+    }
+    await file.parent.create(recursive: true);
+    await stageDownload(file, bytes, (_) {});
+  }
+
+  Future<Map<int, String>?> personalChapter(Edition ed, int chapter) async {
+    try {
+      final file = await _personalFile(ed, chapter);
+      if (!await file.exists() || await file.length() > 8388608) return null;
+      final bytes = await file.readAsBytes();
+      if (withdrawnDigests.isNotEmpty &&
+          withdrawnDigests.contains(sha256.convert(bytes).toString())) {
+        return null;
+      }
+      return await _parsePersonal(utf8.decode(bytes), chapter);
+    } on Exception {
+      return null;
+    }
+  }
+
+  final _coverage = <(String, int, bool), int>{};
+
+  int? coverage(Edition edition, int surah, {bool personal = false}) =>
+      _coverage[(edition.slug, surah, personal)];
+
+  Future<Map<int, int>> personalSizes(Edition ed) async {
+    final sizes = <int, int>{};
+    for (int n = 1; n <= 114; n++) {
+      final file = await _personalFile(ed, n);
+      _coverage.remove((ed.slug, n, true));
+      if (!await file.exists()) continue;
+      final book = await personalChapter(ed, n);
+      if (book != null) {
+        _coverage[(ed.slug, n, true)] = book.length;
+        sizes[n] = await file.length();
+      }
+    }
+    return sizes;
+  }
+
+  Future<void> removePersonal(Edition ed, int n) async {
+    final file = await _personalFile(ed, n);
+    if (await file.exists()) await file.delete();
+    _coverage.remove((ed.slug, n, true));
+  }
+
   Future<Map<int, int>> sizes(Edition ed) async {
     final sizes = <int, int>{};
     for (int n = 1; n <= 114; n++) {
       final file = await _chapterFile(ed, n);
-      if (await file.exists()) sizes[n] = await file.length();
+      _coverage.remove((ed.slug, n, false));
+      if (!await file.exists()) continue;
+      // Validate what is actually on disk, including after a failed write.
+      _chapters.remove(_chapterPath(ed, n));
+      final book = await chapter(ed, n);
+      if (book != null) {
+        _coverage[(ed.slug, n, false)] = book.length;
+        sizes[n] = await file.length();
+      }
     }
     return sizes;
   }
@@ -93,8 +193,11 @@ class TafsirRepository {
   Future<void> removeChapter(Edition ed, int n) async {
     final file = await _chapterFile(ed, n);
     if (await file.exists()) await file.delete();
+    _coverage.remove((ed.slug, n, false));
     _chapters.remove(_chapterPath(ed, n));
-    _absent.remove(_chapterPath(ed, n));
+    final path = _chapterPath(ed, n);
+    _chapterRevision[path] = (_chapterRevision[path] ?? 0) + 1;
+    _seenRevision.remove(path);
   }
 
   void close() => _client.close();
@@ -186,17 +289,42 @@ class TafsirRepository {
 
   Future<List<Edition>> catalog() async {
     final response = await _get('$_base/editions.json', Edition.catalog);
-    if (response == null) throw const FormatException('Catalog missing');
+    if (response == null || response.$1.isEmpty) {
+      throw const FormatException('Catalog missing');
+    }
     return response.$1;
   }
 
-  Future<Reading?> read(Edition edition, Ayah ayah) async {
+  Future<Reading?> read(Edition edition, Ayah ayah) =>
+      _read(edition, ayah, cacheOnly: false);
+
+  Future<Reading?> savedReading(Edition edition, Ayah ayah) =>
+      _read(edition, ayah, cacheOnly: true);
+
+  Future<Reading?> _read(
+    Edition edition,
+    Ayah ayah, {
+    required bool cacheOnly,
+  }) async {
+    final personal = await personalChapter(edition, ayah.surah);
+    if (personal != null && personal.containsKey(ayah.verse)) {
+      return Reading(
+        edition,
+        personal[ayah.verse]!,
+        true,
+        personal: true,
+        range: sharedRange(personal, ayah.verse),
+      );
+    }
     final book = await chapter(edition, ayah.surah);
-    if (book != null) {
-      final text = book[ayah.verse];
-      return text == null
-          ? null
-          : Reading(edition, text, true, range: sharedRange(book, ayah.verse));
+    // A partial chapter must not shadow a separately saved verse.
+    if (book != null && book.containsKey(ayah.verse)) {
+      return Reading(
+        edition,
+        book[ayah.verse]!,
+        true,
+        range: sharedRange(book, ayah.verse),
+      );
     }
     final response = await _get(
       '$_base/${edition.slug}/${ayah.surah}/${ayah.verse}.json',
@@ -211,6 +339,7 @@ class TafsirRepository {
         }
         throw const FormatException('Invalid commentary');
       },
+      cacheOnly: cacheOnly,
     );
     return response == null ? null : Reading(edition, response.$1, response.$2);
   }

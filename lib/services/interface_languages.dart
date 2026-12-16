@@ -2,6 +2,42 @@
 const interfaceCodes = ['ar', 'om', 'ti', 'so'];
 const interfaceNames = ['العربية', 'Afaan Oromoo', 'ትግርኛ', 'Soomaali'];
 const interfaceLabels = <String, List<String>>{
+  'Recite each Dhikr': [
+    'تشغيل صوت الذكر',
+    'Zikrii hunda sagaleen dubbisi',
+    'ነፍሲ ወከፍ ዚክሪ ብድምጺ ኣስምዕ',
+    'Cod ku akhri dikri kasta',
+  ],
+  'Play the matching recording with a banner or lock-screen notification. Personal phrases have no recording.': [
+    'إظهار تنبيه وتشغيل تسجيل الذكر نفسه حتى عند قفل الشاشة. الأذكار الشخصية بلا تسجيل.',
+    'Bilbilli cufamee illee beeksisa agarsiisi, sagalee zikrii sanaas taphachiisi. Zikriin dhuunfaa waraabbii hin qabu.',
+    'ስልኪ ተዓጽዩ እውን መተሓሳሰቢ ኣርኢኻ ድምጺ እቲ ዚክሪ ኣስምዕ። ናይ ውልቂ ዚክሪ ቅዳሕ የብሉን።',
+    'Muuji ogeysiis oo daar codka dikrigaas xitaa marka taleefanku xiran yahay. Dikriyada gaarka ahi cod ma laha.',
+  ],
+  'Pop-up banner': [
+    'تنبيه منبثق',
+    'Beeksisa ol baʼu',
+    'ብቕ ዝብል ምልክታ',
+    'Ogeysiis soo booda',
+  ],
+  'Update prayer times while locked': [
+    'تحديث مواقيت الصلاة عند قفل الشاشة',
+    'Yeroo bilbilli cufamu saʼaatii salaataa haaromsi',
+    'ስልኪ ተዓጽዩ እውን ግዜ ሰላት ኣሐድስ',
+    'Cusboonaysii waqtiyada salaadda marka shaashaddu xiran tahay',
+  ],
+  'Use device location as you travel, even with the screen off. Android shows an ongoing notification.': [
+    'استخدم موقع جهازك أثناء السفر حتى مع إطفاء الشاشة. يعرض أندرويد إشعارًا مستمرًا.',
+    'Yeroo imaltu iskiriiniin dhaamee illee bakka bilbila keetii fayyadami. Android beeksisa itti fufiinsa qabu agarsiisa.',
+    'ክትገይሽ ከለኻ እቲ መርኣዪ ጠፊኡ እውን ቦታ መሳርሒኻ ተጠቐም። Android ቀጻሊ ምልክታ የርኢ።',
+    'Isticmaal goobta qalabka inta aad safrayso xitaa marka shaashaddu dansan tahay. Android wuxuu muujiyaa ogeysiis joogto ah.',
+  ],
+  'Updating prayer times as you travel': [
+    'يجري تحديث مواقيت الصلاة أثناء تنقلك',
+    'Yeroo imaltu saʼaatiin salaataa haaromaa jira',
+    'ኣብ ጉዕዞ ግዜ ሰላት ይሕደስ ኣሎ',
+    'Waqtiyada salaadda ayaa la cusboonaysiinayaa inta aad safrayso',
+  ],
   'Home': ['الرئيسية', 'Mana', 'መበገሲ', 'Guriga'],
   'Prayer': ['الصلاة', 'Salaata', 'ሰላት', 'Salaad'],
   'Quran': ['القرآن', 'Qurʼaana', 'ቁርኣን', 'Quraan'],

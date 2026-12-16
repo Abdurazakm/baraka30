@@ -42,7 +42,7 @@ class _StudyTafsirState extends State<StudyTafsir> {
 
   void changed() {
     if (!mounted) return;
-    if (!study.loading && study.selected != null) {
+    if (!study.loading && study.works.contains(study.work)) {
       if (widget.prefs.getString(preference) != study.work) {
         widget.prefs.setString(preference, study.work);
       }

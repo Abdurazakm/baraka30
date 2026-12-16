@@ -1,6 +1,6 @@
 # Perpetual Dhikr on Android
 
-Open **Daily reminders → Perpetual Dhikr → Phrases, timing & delivery**. The switch starts off. Settings can be changed before granting notification permission. The default is hourly from 07:00 until 22:00 on the device clock. The first eligible slot is the start time, and the end time is excluded. An earlier end time means the following day. Custom intervals accept 15–1440 minutes.
+Open **Daily reminders → Perpetual Dhikr → Phrases, timing & delivery**. New Android setups preselect Perpetual Dhikr. Saving requires notification permission. Skip leaves it unscheduled, and prior opt-outs survive updates. Settings can be changed before granting notification permission. The default is hourly from 07:00 until 22:00 on the device clock. The first eligible slot is the start time, and the end time is excluded. An earlier end time means the following day. Custom intervals accept 15–1440 minutes.
 
 ## Quick actions
 
@@ -25,9 +25,13 @@ Weekly reflection shows the current local day and six preceding days. Android st
 
 ## Delivery
 
+**Recite each Dhikr** is preselected in new Android setups. An upgrade preserves existing sound choices. It switches delivery to the pop-up banner and uses the recording for the phrase actually chosen at delivery, including snoozes and test notifications. Android 8 and later use a separate high-importance channel per built-in recording. Older releases set the sound on the notification. The nine `res/raw/dhikr_*.mp3` files are unmodified copies of the credited Quick Tasbih recordings. Tests compare their bytes with the verified source files. Personal phrases use the regular notification sound. Switching to vibration or silent turns off recitation.
+
+With the screen locked, Android can show the notification card and play the recording. A floating banner is for an unlocked screen. The app does not wake the display or bypass notification volume, Do Not Disturb or channel settings. To turn off all reminders, disable **Send reminders**.
+
 The existing NotificationService serializes edits, requests permission through flutter_local_notifications and creates a separate Android channel for each delivery style. Android can override channel choices. The selected prayer city and timezone determine Friday Maghrib boundaries. The active hours and daily tally follow the device clock.
 
-DhikrReceiver uses one inexact AlarmManager alarm so it can check quiet hours at delivery, skip stale alerts and keep rotating without a periodic worker or a running Flutter engine. The receiver also handles restart, package update and changes to the device clock or time zone. Notification ID 4810 replaces the previous card. Recited +1 consumes a unique token and updates a daily tally independent of guided Tasbih sets. The tally appears in Daily reminders and Tasbih counter settings.
+DhikrReceiver uses one AlarmManager alarm, exact when authorized and inexact otherwise, so it can check quiet hours at delivery, skip stale alerts and keep rotating without a periodic worker or a running Flutter engine. The receiver also handles restart, package update and changes to the device clock or time zone. Notification ID 4810 replaces the previous card. Recited +1 consumes a unique token and updates a daily tally independent of guided Tasbih sets. The tally appears in Daily reminders and Tasbih counter settings.
 
 A single shared preference holds the settings and card content. Android owns the cursor, outstanding action tokens and counts separately. A personal phrase stays on the device. Android visibility and channel settings can further restrict lock-screen content.
 

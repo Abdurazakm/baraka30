@@ -103,6 +103,7 @@ class HomeScreenState extends State<HomeScreen>
     dailyChanges.removeListener(_reloadChecklist);
     locationChanges.removeListener(_reloadPlace);
     _location?.removeListener(_reloadPlace);
+    _location?.stopWatching();
     _timer?.cancel();
 
     widget.roundsGoalListenable?.removeListener(_onRoundsGoalChanged);
@@ -133,7 +134,6 @@ class HomeScreenState extends State<HomeScreen>
     if (state == AppLifecycleState.resumed) {
       _tickAtMinute();
       _refreshNow();
-      _location?.refresh();
     } else {
       _timer?.cancel();
     }
@@ -159,9 +159,7 @@ class HomeScreenState extends State<HomeScreen>
     _prefsReady = true;
     _location = PrayerLocation.of(_prefs)..addListener(_reloadPlace);
     _reloadPlace();
-    if (_location!.status != LocationStatus.ready) {
-      unawaited(_location!.refresh());
-    }
+    _location!.startWatching();
   }
 
   Future<void> _refreshCalendarProgressIfNeeded() async {

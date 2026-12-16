@@ -22,12 +22,19 @@ class SeerahRecordings(private val activity: Activity, messenger: BinaryMessenge
     init {
         channel.setMethodCallHandler { call, reply ->
             val key = call.argument<String>("key") ?: ""
-            val localRecitation = key == "personal-recitation"
+            val localRecitation = key == "personal-recitation" ||
+                Regex("personal-recitation-([1-9]|[1-9][0-9]|10[0-9]|11[0-4])").matches(key)
+            if (call.method == "localChapters") {
+                reply.success((1..114).filter {
+                    File(activity.noBackupFilesDir, "personal-recitation-$it.audio").isFile
+                })
+                return@setMethodCallHandler
+            }
             if (!localRecitation && !Regex("(en|ar|am)-([1-9]|[1-9][0-9]|10[0-8])").matches(key)) {
                 reply.error("id", "Invalid episode", null)
                 return@setMethodCallHandler
             }
-            val file = if (localRecitation) File(activity.noBackupFilesDir, "personal-recitation.audio")
+            val file = if (localRecitation) File(activity.noBackupFilesDir, "$key.audio")
                 else File(folder, "$key.audio")
             if (pending != null) {
                 reply.error("busy", "Selection in progress", null)

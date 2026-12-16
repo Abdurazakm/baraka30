@@ -16,6 +16,46 @@ class Edition {
   }.contains(language);
   String get label => language[0].toUpperCase() + language.substring(1);
 
+  // Stable switcher order and source IDs, independent of catalog order.
+  // These are metadata only. Text still requires validation on every read.
+  static const core = <Edition>[
+    Edition(
+      'Ibn Kathir',
+      'ar-tafsir-ibn-kathir',
+      'arabic',
+      'Tafsir Ibn Kathir',
+      'https://qul.tarteel.ai/resources/tafsir/22',
+    ),
+    Edition(
+      'Al-Tabari',
+      'ar-tafsir-al-tabari',
+      'arabic',
+      'Tafsir al-Tabari',
+      'https://qul.tarteel.ai/resources/tafsir/37',
+    ),
+    Edition(
+      "As-Sa'di",
+      'ar-tafsir-as-saadi',
+      'arabic',
+      "Tafsir as-Sa'di",
+      'https://qul.tarteel.ai/resources/tafsir/308',
+    ),
+    Edition(
+      'Al-Jalalayn',
+      'ar-tafsir-al-jalalayn',
+      'arabic',
+      'Tafsir al-Jalalayn',
+      'https://qul.tarteel.ai/resources/tafsir/523',
+    ),
+    Edition(
+      'Al-Qurtubi',
+      'ar-tafseer-al-qurtubi',
+      'arabic',
+      'Tafsir al-Qurtubi',
+      'https://qul.tarteel.ai/resources/tafsir/23',
+    ),
+  ];
+
   // Identify works separately from translations. Slug prefixes are unreliable.
   static List<Edition> catalog(Object? json) {
     if (json is! List) throw const FormatException('Invalid catalog');
@@ -69,7 +109,14 @@ class Edition {
 }
 
 class Reading {
-  Reading(this.edition, this.text, this.saved, {this.range});
+  Reading(
+    this.edition,
+    this.text,
+    this.saved, {
+    this.range,
+    this.personal = false,
+  });
+  final bool personal;
   final (int, int)? range;
   final Edition edition;
   final String text;

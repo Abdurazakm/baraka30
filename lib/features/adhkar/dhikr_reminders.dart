@@ -355,6 +355,27 @@ class _DhikrRemindersState extends State<DhikrReminders> {
                   child: Column(
                     children: [
                       master,
+                      SwitchListTile(
+                        secondary: const Icon(Icons.volume_up_outlined),
+                        title: Text(
+                          t(
+                            'Recite each Dhikr',
+                            'እያንዳንዱን ዚክር በድምፅ አሰማ',
+                            'تشغيل صوت الذكر',
+                          ),
+                        ),
+                        subtitle: Text(
+                          t(
+                            'Play the matching recording with a banner or lock-screen notification. Personal phrases have no recording.',
+                            'ስልኩ ተቆልፎም ዚክሩን በማሳወቂያ ያሳዩና ቅጂውን ያጫውቱ። የግል ዚክሮች ቅጂ የላቸውም።',
+                            'إظهار تنبيه وتشغيل تسجيل الذكر نفسه حتى عند قفل الشاشة. الأذكار الشخصية بلا تسجيل.',
+                          ),
+                        ),
+                        value: s.recite,
+                        onChanged: busy
+                            ? null
+                            : (v) => save(s.copyWith(recite: v)),
+                      ),
                       Container(
                         margin: const EdgeInsets.fromLTRB(12, 0, 12, 12),
                         padding: const EdgeInsets.all(16),
@@ -889,9 +910,9 @@ class _DhikrRemindersState extends State<DhikrReminders> {
                             value: style,
                             title: Text(switch (style) {
                               DhikrDelivery.banner => t(
-                                'Standard banner',
-                                'መደበኛ ማሳወቂያ',
-                                'إشعار عادي',
+                                'Pop-up banner',
+                                'ብቅ የሚል ማሳወቂያ',
+                                'تنبيه منبثق',
                               ),
                               DhikrDelivery.vibration => t(
                                 'Gentle vibration',

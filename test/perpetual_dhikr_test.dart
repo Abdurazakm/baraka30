@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:baraka30/appearance.dart';
 import 'package:baraka30/features/adhkar/dhikr_reminders.dart';
@@ -61,7 +62,16 @@ void main() {
           normalize(phrase.arabic),
           reason: file,
         );
-        expect(await dhikrAudio(phrase.id), isNotEmpty);
+        final audio = await dhikrAudio(phrase.id);
+        expect(audio, isNotEmpty);
+        final notification = File(
+          'android/app/src/main/res/raw/dhikr_${phrase.id}.mp3',
+        );
+        expect(
+          notification.readAsBytesSync(),
+          orderedEquals(audio),
+          reason: phrase.id,
+        );
         for (final language in AppLanguage.values) {
           expect(dhikrMeaning(phrase.id, language.code), isNotEmpty);
         }
@@ -293,6 +303,32 @@ void main() {
     ]);
   });
 
+  test(
+    'Recitation is opt-in, follows the selected phrase and respects silent delivery',
+    () async {
+      final p = await SharedPreferences.getInstance();
+      final original = PerpetualDhikr(enabled: true, ids: {'glory'});
+      expect(original.recite, isFalse);
+      final voice = original.copyWith(recite: true);
+      await p.setString(PerpetualDhikr.key, voice.encode(p, DateTime.now()));
+      expect(PerpetualDhikr.read(p).recite, isTrue);
+      await NotificationService.instance.testDhikr(voice, 'glory');
+      final test = calls.singleWhere((c) => c.method == 'test').arguments;
+      expect(test['id'], 'glory');
+      final plan = jsonDecode(test['plan']);
+      expect(plan['cards'].single['id'], 'glory');
+      expect(plan['recite'], true);
+      for (final mode in [DhikrDelivery.silent, DhikrDelivery.vibration]) {
+        final quiet = voice.copyWith(delivery: mode);
+        expect(quiet.recite, isFalse);
+        expect(quiet.copyWith(delivery: DhikrDelivery.banner).recite, isFalse);
+        expect(quiet.copyWith(recite: true).delivery, DhikrDelivery.banner);
+      }
+      expect(voice.copyWith(recite: false).enabled, true);
+      expect(voice.copyWith(recite: false).recite, isFalse);
+    },
+  );
+
   test('test card does not opt in or write a schedule', () async {
     final p = await SharedPreferences.getInstance();
     await NotificationService.instance.testDhikr(PerpetualDhikr(), 'glory');
@@ -437,6 +473,8 @@ void main() {
       );
       await tap('Send reminders');
       expect(PerpetualDhikr.read(p).enabled, true, reason: calls.toString());
+      await tap('Recite each Dhikr');
+      expect(PerpetualDhikr.read(p).recite, isTrue);
       await tester.scrollUntilVisible(
         find.byType(DhikrStatus),
         220,
@@ -464,6 +502,7 @@ void main() {
       expect(PerpetualDhikr.read(p).friday, true);
       await tap('Silent lock-screen card');
       expect(PerpetualDhikr.read(p).delivery, DhikrDelivery.silent);
+      expect(PerpetualDhikr.read(p).recite, isFalse);
       await tester.pageBack();
       await tester.pumpAndSettle();
       await tap('Perpetual Dhikr');

@@ -85,6 +85,7 @@ class PerpetualDhikr {
   final int pauseUntil;
   final int start, end, interval;
   final DhikrDelivery delivery;
+  final bool recite;
   final Set<String> ids;
   final Map<String, String> library;
   final Set<String> favorites;
@@ -118,11 +119,13 @@ class PerpetualDhikr {
     this.end = 1320,
     this.interval = 60,
     this.delivery = DhikrDelivery.banner,
+    bool recite = false,
     Set<String>? ids,
     String personal = '',
     Map<String, String>? library,
     Set<String> favorites = const {},
-  }) : ids = Set.unmodifiable(ids ?? all),
+  }) : recite = recite && delivery == DhikrDelivery.banner,
+       ids = Set.unmodifiable(ids ?? all),
        favorites = Set.unmodifiable(favorites),
        library = Map.unmodifiable(
          library ?? {if (personal.isNotEmpty) 'personal': personal},
@@ -184,6 +187,7 @@ class PerpetualDhikr {
     int? end,
     int? interval,
     DhikrDelivery? delivery,
+    bool? recite,
     Set<String>? ids,
     Map<String, String>? library,
     Set<String>? favorites,
@@ -198,7 +202,9 @@ class PerpetualDhikr {
     start: start ?? this.start,
     end: end ?? this.end,
     interval: interval ?? this.interval,
-    delivery: delivery ?? this.delivery,
+    delivery:
+        delivery ?? (recite == true ? DhikrDelivery.banner : this.delivery),
+    recite: recite ?? this.recite,
     ids: ids ?? this.ids,
     library: library ?? this.library,
     favorites: favorites ?? this.favorites,
@@ -221,6 +227,7 @@ class PerpetualDhikr {
         end: m['end'],
         interval: m['interval'],
         delivery: DhikrDelivery.values.byName(m['delivery']),
+        recite: m['recite'] == true,
         ids: Set<String>.from(m['ids']),
         personal: m['personal'] ?? '',
         library: m['library'] == null
@@ -254,6 +261,7 @@ class PerpetualDhikr {
       'end': end,
       'interval': interval,
       'delivery': delivery.name,
+      'recite': recite,
       'ids': ids.toList(),
       'library': library,
       'favorites': favorites.toList(),

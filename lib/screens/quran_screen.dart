@@ -215,6 +215,10 @@ class _QuranScreenState extends State<QuranScreen>
   }
 
   Future<void> _listenFromStudy((int, int) ref) async {
+    if (OfflineQuranService.pin(audio.edition, ref) == null) {
+      await _listen(ref);
+      return;
+    }
     await audio.begin(ref, onward: false);
     if (mounted && audio.current == ref) await _listen(ref);
   }
@@ -571,6 +575,11 @@ class _QuranScreenState extends State<QuranScreen>
       await audio.stop();
       return;
     }
+    if (OfflineQuranService.pin(audio.edition, (surahNumber, verseNumber)) ==
+        null) {
+      await _listen((surahNumber, verseNumber));
+      return;
+    }
     await audio.begin((surahNumber, verseNumber), onward: false);
     if (mounted) await _markAudioHintSeenOnce();
   }
@@ -579,6 +588,11 @@ class _QuranScreenState extends State<QuranScreen>
     required int surahNumber,
     required int verseNumber,
   }) async {
+    if (OfflineQuranService.pin(audio.edition, (surahNumber, verseNumber)) ==
+        null) {
+      await _listen((surahNumber, verseNumber));
+      return;
+    }
     await audio.begin((surahNumber, verseNumber));
     if (mounted) await _markAudioHintSeenOnce();
   }

@@ -217,6 +217,7 @@ void main() {
       await save();
       expect(requests.last.method, 'requestExactAlarmsPermission');
       expect(PerpetualDhikr.read(p).enabled, isTrue);
+      expect(PerpetualDhikr.read(p).recite, isTrue);
       expect(p.getString('azkar.am.time'), '07:00');
       expect(p.getString('listen.reminder'), '19:00');
       expect(p.getStringList('seerah.alerts'), prayerKeys);

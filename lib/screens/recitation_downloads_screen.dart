@@ -1,3 +1,7 @@
+import 'package:flutter/foundation.dart'
+    show kDebugMode, defaultTargetPlatform, kIsWeb;
+import '../services/resource_manifest.dart';
+import 'local_recordings.dart';
 import 'package:baraka30/services/interface_text.dart';
 import '../widgets/recovery.dart';
 import '../services/offline_quran_service.dart';
@@ -24,11 +28,20 @@ class RecitationDownloadsScreen extends StatefulWidget {
 class _DownloadsState extends State<RecitationDownloadsScreen>
     with RecoverableLoad {
   late final queue = widget.downloads ?? RecitationDownloads.shared;
+  bool get localOnly =>
+      !kIsWeb &&
+      defaultTargetPlatform == TargetPlatform.android &&
+      !kDebugMode &&
+      widget.downloads == null &&
+      !approvedDigests.keys.any(
+        (id) => id.startsWith('audio/') && resourceAvailable(id),
+      );
   AudioScope scope = AudioScope.surah;
   bool savedOnly = false;
   @override
   void initState() {
     super.initState();
+    if (localOnly) return;
     if (widget.downloads != null) {
       queue.refresh();
     } else {
@@ -160,6 +173,7 @@ class _DownloadsState extends State<RecitationDownloadsScreen>
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: queue,
     builder: (context, _) {
+      if (localOnly) return const LocalRecordings();
       if (loadFailure != null) {
         return Scaffold(appBar: AppBar(), body: loadFailure);
       }

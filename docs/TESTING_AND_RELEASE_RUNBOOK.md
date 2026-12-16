@@ -8,7 +8,7 @@
 
 ## Local QA build
 
-The Android [product flavors](https://docs.flutter.dev/deployment/flavors) separate QA data from production. The `qaRelease` variant uses AOT, R8, resource shrinking and the local Android debug certificate. Its launcher label is **Baraka Test**, ID `app.baraka30.worship.qa`, version `1.0.1-qa` (1005). It exercises release content restrictions. The proposed production ID is `app.baraka30.worship`. Confirm it with the publisher before committing to a listing. Neither ID replaces the old `com.example.baraka30` installation.
+The Android [product flavors](https://docs.flutter.dev/deployment/flavors) separate QA data from production. The `qaRelease` variant uses AOT, R8, resource shrinking and the local Android debug certificate. Its launcher label is **Baraka Test**, ID `app.baraka30.worship.qa`, version `1.0.1-qa` (1006). It exercises release content restrictions. The proposed production ID is `app.baraka30.worship`. Confirm it with the publisher before committing to a listing. Neither ID replaces the old `com.example.baraka30` installation.
 
 ```powershell
 flutter build apk --flavor qa --release
@@ -28,12 +28,23 @@ Use Python 3.11+ for the APK verifier. Finish other Flutter commands before buil
 
 ### Verified QA update on 16 December 2026
 
-### Playback and reminders in build 1005
+### Tafsir and offline storage in build 1006
+
+Open **Offline downloads → Tafsir**. Select Ibn Kathir, Al-Tabari, As-Sa'di, Al-Jalalayn and Al-Qurtubi in turn. Check the edition, language, publisher source, availability and chapter counts separately. A saved chapter can have gaps. In the live Arabic edition of Al-Jalalayn, surah 114 returned five entries and the separate 114:2 request returned 404. Leave missing entries unfilled.
+
+1. In a development build, run `flutter test --no-pub tool/verify_tafsir_switching.dart`. For each Arabic work, the check reads 1:1 and 2:255 and saves surahs 1 and 114. A second repository with networking disabled verifies the stored text. The check deletes the temporary copies. It cannot grant publication rights.
+2. Verify **Download**, **Update**, **Remove** and cancellation. A release build must disable a download without the required reviewed hashes. The **Complete edition** action requires coverage for every chapter. Check the five work names and source identifiers with the catalog blocked.
+3. Import a permitted chapter, switch authors, return and reopen the saved chapter. Confirm the exact edition and a covered verse are selected. Try a wrong-surah file and an empty list. Neither can replace a valid copy. The bundled Bukhari section is a separate source and uses only explicit citations.
+4. In **Recitation downloads**, choose a local recording for each of two surahs. Verify playback after restart, replacement, cancellation and removal. Listen while navigating away, pause and resume from Android media controls, and disconnect headphones. A file chosen for a surah is a personal recording with no verse synchronization.
+
+### Playback and reminders from build 1005
+
+On the Android 16 x86-64 emulator, updating the 1004 QA installation to universal build 1005 reached the welcome screen, Home and Listening. Android DocumentsUI became unresponsive on the host during file selection. Repeat the picker and playback flow on a physical phone before release.
 
 Build the universal APK. Build 1004 advertised three Android architectures through a plugin but packaged the Flutter engine and compiled app only for ARM64. An x86-64 Android 16 emulator installed it and then failed to load the engine at launch. The verifier now requires both libraries for each architecture.
 
-- Check the Android file picker, cancel, play a local recording, leave the reader, pause from media controls, return, stop and remove the copy. Local playback stores a single audio-only file up to 32 MiB in app-private no-backup storage. It does not populate verse history or the verified cache. Remote recordings still require approved digests.
-- On first setup, review the preselected prayer, Perpetual Dhikr and daily/weekly reminder switches before saving. Skip or deny notifications to leave alerts unscheduled. Hourly Dhikr runs during the 07:00–22:00 window and respects reader focus and pauses. Android may delay alarms. Check both exact-alarm permission states. Existing installations only gain Dhikr if no prior Dhikr preference exists and prayer alerts and Android notifications are enabled.
+- Check the Android file picker, cancel, play a local recording, leave the reader, pause from media controls, return, stop and remove the copy. From build 1006, local playback stores one audio-only file per surah up to 32 MiB each in app-private no-backup storage. It does not populate verse history or the verified cache. Remote recordings still require approved digests.
+- On first setup, review the preselected prayer, Perpetual Dhikr, spoken Dhikr and daily/weekly reminder switches before saving. Skip or deny notifications to leave alerts unscheduled. Hourly Dhikr runs during the 07:00–22:00 window and respects reader focus and pauses. Android may delay alarms. Check both exact-alarm permission states. Existing installations only gain Dhikr if no prior Dhikr preference exists and prayer alerts and Android notifications are enabled.
 - With a prayer location, verify Suhoor reminders 30 minutes before calculated Fajr and Iftar at calculated Maghrib. Change each to a fixed time and disable it. Check that old alarms are removed. Morning and evening Azkar default to 07:00 and 18:00, listening to 19:00, Friday Al-Kahf to 09:00 and Monday and Thursday fasting reminders to 06:00. Check reading and Seerah reminders separately after prayer. Personal schedules still use the user's own times.
 
 ### Historical build 1004

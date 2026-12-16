@@ -16,7 +16,7 @@ import '../services/notification_service.dart';
 import '../services/azan.dart';
 import 'passage_screen.dart';
 import 'azkar_screen.dart' show dayKey, words;
-import 'setup_screen.dart' show choosePrayerLocation;
+import 'setup_screen.dart' show choosePrayerLocation, usePrayerDevice;
 import '../services/prayer_location.dart';
 import 'journal_screen.dart';
 
@@ -279,6 +279,7 @@ class RoutineSettings extends StatefulWidget {
 
 class _RoutineState extends State<RoutineSettings> {
   int _pickerVersion = 0;
+  bool _changingTravel = false;
   SharedPreferences get p => widget.p;
   String t(String a, String b) => words(context, a, b);
   String? zone;
@@ -291,6 +292,31 @@ class _RoutineState extends State<RoutineSettings> {
 
   void _refreshLocation() {
     if (mounted) setState(() {});
+  }
+
+  Future<void> _setTravel(bool value) async {
+    setState(() => _changingTravel = true);
+    try {
+      final location = PrayerLocation.of(p);
+      if (value &&
+          location.status != LocationStatus.ready &&
+          !await usePrayerDevice(context, p)) {
+        return;
+      }
+      if (!await location.setTravel(value)) {
+        throw StateError('Location updates unavailable');
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppStrings.of(context).locationUnableMessage()),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _changingTravel = false);
+    }
   }
 
   @override
@@ -436,6 +462,23 @@ class _RoutineState extends State<RoutineSettings> {
               }
             },
           ),
+          if (PrayerLocation.supportsTravel && PrayerLocation.of(p).automatic)
+            SwitchListTile(
+              title: Text(
+                t(
+                  'Update prayer times while locked',
+                  'ስልኩ ሲቆለፍም የሰላት ሰዓትን ያዘምኑ',
+                ),
+              ),
+              subtitle: Text(
+                t(
+                  'Use device location as you travel, even with the screen off. Android shows an ongoing notification.',
+                  'በጉዞ ላይ ማያ ገጹ ሲጠፋም ያሉበትን ቦታ ይጠቀማል። Android ቋሚ ማሳወቂያ ያሳያል።',
+                ),
+              ),
+              value: PrayerLocation.of(p).travel,
+              onChanged: _changingTravel ? null : _setTravel,
+            ),
           SwitchListTile(
             title: Text(t('Check for time zone changes', 'የሰዓት ለውጥ ያረጋግጡ')),
             subtitle: Text(

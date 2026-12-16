@@ -18,7 +18,7 @@ import 'azkar_screen.dart';
 class PassageScreen extends StatefulWidget {
   final int surah, ayah;
   final bool tafsir;
-  final String? initialWork;
+  final String? initialWork, initialEdition;
   final TafsirRepository Function()? repositoryFactory;
   final SharedPreferences prefs;
   final QuranLanguage language;
@@ -30,6 +30,7 @@ class PassageScreen extends StatefulWidget {
     required this.language,
     this.tafsir = false,
     this.initialWork,
+    this.initialEdition,
     this.repositoryFactory,
   });
   @override
@@ -49,9 +50,17 @@ class _PassageState extends State<PassageScreen>
     widget.repositoryFactory?.call() ?? TafsirRepository(),
     (surah: chapter, verse: verse),
     code == 'en' ? 'english' : 'amharic',
+    initialEdition: widget.initialEdition,
   );
   void refresh() {
-    if (mounted) setState(() {});
+    if (!mounted) return;
+    if (!study.loading &&
+        study.works.contains(study.work) &&
+        study.ayah == (surah: chapter, verse: verse) &&
+        widget.prefs.getString('study.tafsir.$ref') != study.work) {
+      widget.prefs.setString('study.tafsir.$ref', study.work);
+    }
+    setState(() {});
   }
 
   void showStudy(bool related) {
@@ -72,7 +81,12 @@ class _PassageState extends State<PassageScreen>
   void initState() {
     super.initState();
     study.addListener(refresh);
-    if (tafsir) study.load(scholar: widget.initialWork);
+    if (tafsir) {
+      study.load(
+        scholar:
+            widget.initialWork ?? widget.prefs.getString('study.tafsir.$ref'),
+      );
+    }
     widget.prefs.setString('reader.studied', ref);
   }
 

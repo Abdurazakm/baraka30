@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:quran_flutter/quran_flutter.dart';
 import '../screens/azkar_screen.dart';
 import 'controller.dart';
+import 'offline_commentary.dart';
 import 'models.dart';
 import 'repository.dart';
 
@@ -54,8 +55,11 @@ List<Widget> studyBody(
   }
 
   return [
-    if (study.catalog.isNotEmpty)
+    if (study.works.contains(study.work))
       DropdownButton<String>(
+        key: const ValueKey('tafsir-work'),
+        underline: const Divider(),
+        menuMaxHeight: 420,
         value: study.work,
         isExpanded: true,
         items: [
@@ -109,33 +113,50 @@ List<Widget> studyBody(
       const SizedBox(height: 12),
       Row(
         children: [
-          Expanded(child: Text(edition.title, style: styles.titleMedium)),
+          Expanded(
+            child: Text(
+              reading!.personal
+                  ? t('My copy · Unverified', 'የግል ቅጂ · ያልተረጋገጠ')
+                  : edition.title,
+              style: styles.titleMedium,
+            ),
+          ),
           IconButton(
             icon: Icon(
-              reading!.saved ? Icons.offline_pin_outlined : Icons.info_outline,
+              reading.saved ? Icons.offline_pin_outlined : Icons.info_outline,
             ),
             tooltip: t('Source and storage', 'ምንጭ'),
             onPressed: () => showDialog<void>(
               context: context,
               builder: (ctx) => AlertDialog(
-                title: Text(edition.title),
+                title: Text(
+                  reading.personal
+                      ? t('Personal copy', 'የግል ቅጂ')
+                      : edition.title,
+                ),
                 content: SelectableText(
-                  '${edition.source}\nSpa5k ${TafsirRepository.version} · ${edition.slug}\n${reading.saved ? t("Saved offline", "ተቀምጧል") : t("Online only", "በበይነመረብ ብቻ")}',
+                  reading.personal
+                      ? t(
+                          'Imported from your device. The work and text have not been independently verified.',
+                          'ከመሣሪያዎ የገባ ያልተረጋገጠ ቅጂ።',
+                        )
+                      : '${edition.source}\nSpa5k ${TafsirRepository.version} · ${edition.slug}\n${reading.saved ? t("Saved offline", "ተቀምጧል") : t("Online only", "በበይነመረብ ብቻ")}',
                 ),
                 actions: [
-                  TextButton.icon(
-                    icon: const Icon(Icons.copy_outlined),
-                    label: Text(t('Copy source', 'ምንጭ ቅዳ')),
-                    onPressed: () {
-                      Clipboard.setData(
-                        ClipboardData(
-                          text:
-                              '${study.ayah.surah}:${study.ayah.verse} · ${edition.title} · ${edition.label} · ${edition.slug} · Spa5k ${TafsirRepository.version} · ${edition.source}',
-                        ),
-                      );
-                      Navigator.pop(ctx);
-                    },
-                  ),
+                  if (!reading.personal)
+                    TextButton.icon(
+                      icon: const Icon(Icons.copy_outlined),
+                      label: Text(t('Copy source', 'ምንጭ ቅዳ')),
+                      onPressed: () {
+                        Clipboard.setData(
+                          ClipboardData(
+                            text:
+                                '${study.ayah.surah}:${study.ayah.verse} · ${edition.title} · ${edition.label} · ${edition.slug} · Spa5k ${TafsirRepository.version} · ${edition.source}',
+                          ),
+                        );
+                        Navigator.pop(ctx);
+                      },
+                    ),
                   TextButton(
                     onPressed: () => Navigator.pop(ctx),
                     child: Text(MaterialLocalizations.of(ctx).closeButtonLabel),
@@ -159,7 +180,9 @@ List<Widget> studyBody(
         ),
         style: styles.bodySmall,
       ),
-    if (study.failed && !study.loading) ...[
+    if (study.failed &&
+        !study.loading &&
+        TafsirRepository.catalogAvailable) ...[
       Text(
         edition == null
             ? t(
@@ -172,8 +195,18 @@ List<Widget> studyBody(
               ),
       ),
       retry(() => study.load()),
-    ] else if (!study.loading && edition == null)
+    ] else if (!study.loading &&
+        edition == null &&
+        TafsirRepository.catalogAvailable)
       Text(t('This work has no entry for this verse.', 'ለዚህ አንቀጽ ተፍሲር የለም።')),
+    if (edition == null && !study.loading)
+      OfflineCommentary(
+        key: ValueKey(study.ayah),
+        ayah: study.ayah,
+        language: study.preferred,
+        work: study.work,
+        size: size,
+      ),
     const SizedBox(height: 18),
     if (!references && reading != null)
       for (final p in reading.paragraphs)

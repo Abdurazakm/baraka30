@@ -4,6 +4,12 @@ Baraka is a Flutter app for daily Quran reading, prayer, Adhkar and Islamic stud
 
 **Android release status · Blocked pending review and signing.** The feature guide below describes development capabilities. Network editions are subject to separate approval.
 
+## Quran study and offline listening
+
+Long-press an ayah and select **Deep Tafsir**. The work selector keeps the same ayah when switching between Ibn Kathir, Al-Tabari, As-Sa'di, Al-Jalalayn and Al-Qurtubi. **Offline downloads → Tafsir** shows edition sources, available languages, saved chapter coverage and import controls. [Study sources and file format](lib/tafsir/README.md) explain the review status and how to use permitted private copies. Unreviewed remote editions remain unavailable in release builds.
+
+On Android, **Recitation downloads** supports personal recordings where the online library is unavailable. Choose a file for each surah and return to **Listening** to play it. A personal file plays from its beginning without verse tracking.
+
 ## Test Baraka on Android
 
 The **Baraka Test** build uses release-mode Flutter code, a local test signature and the separate package `app.baraka30.worship.qa`. It installs alongside earlier Baraka packages. Use sample data and keep your existing installation. This build supports Android 7.0 or later on ARM64, 32-bit ARM and x86-64.
@@ -69,7 +75,11 @@ Use Baraka if you can read Quran well but want:
 
 ## Azan and prayer reminders
 
-Prayer times default to **Current location**. Confirm setup to allow location access, or choose a city without GPS. With permission, Baraka checks your location when you open or return to the app. If it cannot refresh, it labels the saved position **Last GPS location**. A city you select stays in effect until you tap the location on Home or Prayer and choose **Use my location**. The city stays selected if the phone cannot get a fresh location.
+Prayer times default to **Current location**. With permission, Baraka checks your location on open and resume, then updates prayer times and reminders as you move about 1 km. It saves the last fix on your device. Select a city on Home or Prayer to stop automatic updates. Choose **Use my location** to switch back after a fresh fix.
+
+On Android, **Prayer → Daily routines → Travel → Update prayer times while locked** keeps location updates running with an ongoing notification while the screen is off. This is optional. If Android stops Baraka, reopen it to resume updates. Selecting a city turns off this option.
+
+For spoken reminders, open **Daily reminders → Perpetual Dhikr → Phrases, timing & delivery**. Enable **Send reminders** and **Recite each Dhikr**. Pick one or more built-in phrases, then try **Test notification**. Android controls banners, lock-screen visibility and notification volume.
 
 During first setup, review **Azan alerts**. Android starts with full Azan selected for the five daily prayers and **Full screen when locked** switched on. Tap **Allow and save** to review notification, alarm and full-screen permissions, or **Skip** to continue without alerts. If you decline full-screen access, the Azan can still play with a notification. iOS offers prayer notifications.
 

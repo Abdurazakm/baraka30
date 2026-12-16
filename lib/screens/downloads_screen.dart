@@ -387,7 +387,7 @@ class _DownloadsScreenState extends State<DownloadsScreen>
                   for (final (title, caption, icon, screen) in [
                     (
                       'Tafsir',
-                      'Download, update and remove editions',
+                      "Ibn Kathir, Al-Tabari, As-Sa'di, Al-Jalalayn and Al-Qurtubi",
                       Icons.collections_bookmark_outlined,
                       const StudyDownloads(),
                     ),
@@ -426,10 +426,11 @@ class _DownloadsScreenState extends State<DownloadsScreen>
                     ),
                   ),
                 if (!_isWeb &&
-                    (kDebugMode ||
+                    (defaultTargetPlatform == TargetPlatform.android ||
+                        kDebugMode ||
                         approvedDigests.keys.any(
                           (id) =>
-                              id.startsWith('audio/') && resourceAvailable(id),
+                              id.startsWith("audio/") && resourceAvailable(id),
                         )))
                   Card(
                     child: ListTile(
@@ -440,11 +441,20 @@ class _DownloadsScreenState extends State<DownloadsScreen>
                             : interfaceText(context, "Recitation downloads"),
                       ),
                       subtitle: Text(
-                        strings.language == AppLanguage.amharic
+                        !kDebugMode &&
+                                !approvedDigests.keys.any(
+                                  (id) =>
+                                      id.startsWith('audio/') &&
+                                      resourceAvailable(id),
+                                )
+                            ? (strings.language == AppLanguage.amharic
+                                  ? 'የግል ቅጂዎችን በሱራ ያስቀምጡ'
+                                  : 'Save your own recordings by surah')
+                            : strings.language == AppLanguage.amharic
                             ? 'ሱራ ወይም ጁዝ ያውርዱ'
                             : interfaceText(
                                 context,
-                                "Save a Surah or Juz for offline listening",
+                                'Save a Surah or Juz for offline listening',
                               ),
                       ),
                       trailing: const Icon(Icons.chevron_right),

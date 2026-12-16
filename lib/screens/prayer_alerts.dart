@@ -26,7 +26,7 @@ class _PrayerAlerts extends State<PrayerAlerts> with WidgetsBindingObserver {
   late int early = widget.prefs.getInt('prayer.early') ?? 0;
   Map<String, bool> status = {};
   bool busy = false;
-  bool daily = true, dhikr = true;
+  bool daily = true, dhikr = true, reciteDhikr = true;
   bool get offerDefaults =>
       widget.firstSetup &&
       android &&
@@ -103,6 +103,7 @@ class _PrayerAlerts extends State<PrayerAlerts> with WidgetsBindingObserver {
         await NotificationService.instance.configureDefaults(
           widget.prefs,
           dhikr: dhikr,
+          reciteDhikr: reciteDhikr,
           daily: daily,
         );
       }
@@ -481,6 +482,23 @@ class _PrayerAlerts extends State<PrayerAlerts> with WidgetsBindingObserver {
                     value: dhikr,
                     onChanged: busy ? null : (v) => setState(() => dhikr = v),
                   ),
+                  if (dhikr)
+                    SwitchListTile(
+                      secondary: const Icon(Icons.volume_up_outlined),
+                      title: Text(
+                        t('Recite each Dhikr', 'እያንዳንዱን ዚክር በድምፅ አሰማ'),
+                      ),
+                      subtitle: Text(
+                        t(
+                          'Play the matching recording with a banner or lock-screen notification. Personal phrases have no recording.',
+                          'ስልኩ ተቆልፎም ዚክሩን በማሳወቂያ ያሳዩና ቅጂውን ያጫውቱ። የግል ዚክሮች ቅጂ የላቸውም።',
+                        ),
+                      ),
+                      value: reciteDhikr,
+                      onChanged: busy
+                          ? null
+                          : (v) => setState(() => reciteDhikr = v),
+                    ),
                   SwitchListTile(
                     title: Text(
                       t('Daily and weekly reminders', 'ዕለታዊና ሳምንታዊ ማሳሰቢያዎች'),

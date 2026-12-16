@@ -168,11 +168,16 @@ class NotificationService {
     SharedPreferences p, {
     required bool dhikr,
     required bool daily,
+    bool reciteDhikr = true,
   }) => _queueDaily(() async {
     if (!supportsDhikr || p.containsKey(defaultsKey)) return;
     if (dhikr || daily) await _permission();
     if (!p.containsKey(PerpetualDhikr.key)) {
-      await _writeDhikr(p, PerpetualDhikr(enabled: dhikr), edited: true);
+      await _writeDhikr(
+        p,
+        PerpetualDhikr(enabled: dhikr, recite: dhikr && reciteDhikr),
+        edited: true,
+      );
     }
     if (daily) {
       final city = selectedPlace(p) != null;

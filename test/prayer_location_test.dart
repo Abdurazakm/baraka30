@@ -6,8 +6,11 @@ import 'package:baraka30/screens/setup_screen.dart';
 import 'package:baraka30/services/app_language.dart';
 import 'package:baraka30/services/prayer_location.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart'
+    show debugDefaultTargetPlatformOverride;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _Phone extends GeolocatorPlatform {
@@ -17,6 +20,9 @@ class _Phone extends GeolocatorPlatform {
   LocationPermission permission = LocationPermission.whileInUse;
   LocationPermission answer = LocationPermission.whileInUse;
   Completer<Position>? waiting;
+  late final moves = StreamController<Position>.broadcast();
+  LocationSettings? watchSettings;
+  DateTime? timestamp;
   double lat = 9.03, lng = 38.74;
 
   @override
@@ -43,10 +49,16 @@ class _Phone extends GeolocatorPlatform {
     return waiting?.future ?? Future.value(position);
   }
 
+  @override
+  Stream<Position> getPositionStream({LocationSettings? locationSettings}) {
+    watchSettings = locationSettings;
+    return moves.stream;
+  }
+
   Position get position => Position(
     latitude: lat,
     longitude: lng,
-    timestamp: DateTime.now(),
+    timestamp: timestamp ?? DateTime.now(),
     accuracy: 500,
     altitude: 0,
     altitudeAccuracy: 0,
@@ -59,12 +71,16 @@ class _Phone extends GeolocatorPlatform {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(() => initializeDateFormatting());
   late _Phone phone;
   late SharedPreferences prefs;
   late PrayerLocation location;
   setUp(() async {
     final original = GeolocatorPlatform.instance;
     phone = _Phone();
+    addTearDown(() {
+      unawaited(phone.moves.close());
+    });
     GeolocatorPlatform.instance = phone;
     addTearDown(() => GeolocatorPlatform.instance = original);
     SharedPreferences.setMockInitialValues({});
@@ -190,6 +206,86 @@ void main() {
     expect(phone.prompts, 1);
     expect(selectedPlace(prefs)!.longitude, phone.lng);
     expect(prefs.containsKey('prayer.city'), isFalse);
+  });
+
+  Future<void> startTravelTest() async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    addTearDown(() => debugDefaultTargetPlatformOverride = null);
+    location.startWatching();
+    addTearDown(location.stopWatching);
+    location.didChangeAppLifecycleState(AppLifecycleState.resumed);
+    await location.refresh();
+  }
+
+  test(
+    'Movement recalculates times and alerts, but jitter and late updates do not',
+    () async {
+      await startTravelTest();
+      final time = DateTime.utc(2026, 6, 1);
+      DateTime fajr() => alertPlan(prefs, time, {'fajr'}, 0).first.time;
+      final first = fajr();
+      final version = locationChanges.value;
+      expect(phone.watchSettings!.distanceFilter, 1000);
+      phone.lat += .0001;
+      phone.moves.add(phone.position);
+      await Future<void>.delayed(Duration.zero);
+      expect(locationChanges.value, version);
+      phone.lat = 24.71;
+      phone.lng = 46.68;
+      phone.timestamp = DateTime.now().add(const Duration(seconds: 5));
+      phone.moves.add(phone.position);
+      await Future<void>.delayed(Duration.zero);
+      expect(fajr(), isNot(first));
+      expect(locationChanges.value, version + 1);
+      phone.timestamp = DateTime.now().subtract(const Duration(hours: 1));
+      phone.lat = 40;
+      phone.moves.add(phone.position);
+      await Future<void>.delayed(Duration.zero);
+      expect(selectedPlace(prefs)!.latitude, 24.71);
+      await location.selectCity('Makkah');
+      await Future<void>.delayed(Duration.zero);
+      expect(phone.moves.hasListener, isFalse);
+      expect(selectedPlace(prefs)!.latitude, cities['Makkah']!.$1);
+    },
+  );
+
+  test('Locked travel is opt-in and shuts down with a city override', () async {
+    await startTravelTest();
+    expect(location.travel, isFalse);
+    expect(
+      (phone.watchSettings as AndroidSettings).foregroundNotificationConfig,
+      isNull,
+    );
+    location.didChangeAppLifecycleState(AppLifecycleState.paused);
+    await Future<void>.delayed(Duration.zero);
+    expect(phone.moves.hasListener, isFalse);
+    location.didChangeAppLifecycleState(AppLifecycleState.resumed);
+    await Future<void>.delayed(Duration.zero);
+    expect(await location.setTravel(true), isTrue);
+    expect(
+      (phone.watchSettings as AndroidSettings).foregroundNotificationConfig,
+      isNotNull,
+    );
+    location.didChangeAppLifecycleState(AppLifecycleState.paused);
+    await Future<void>.delayed(Duration.zero);
+    expect(phone.moves.hasListener, isTrue);
+    phone.lat = 21.39;
+    phone.lng = 39.86;
+    phone.timestamp = DateTime.now().add(const Duration(minutes: 2));
+    phone.moves.add(phone.position);
+    await Future<void>.delayed(Duration.zero);
+    expect(selectedPlace(prefs)!.latitude, 21.39);
+    location.didChangeAppLifecycleState(AppLifecycleState.resumed);
+    await Future<void>.delayed(Duration.zero);
+    expect(await location.setTravel(false), isTrue);
+    expect(
+      (phone.watchSettings as AndroidSettings).foregroundNotificationConfig,
+      isNull,
+    );
+    expect(await location.setTravel(true), isTrue);
+    await location.selectCity('Riyadh');
+    expect(location.travel, isFalse);
+    expect(phone.moves.hasListener, isFalse);
   });
 
   testWidgets('Home follows the device on resume, then respects a saved city', (

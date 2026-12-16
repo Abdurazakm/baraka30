@@ -42,7 +42,7 @@ class _PrayerState extends State<PrayerScreen>
     loadPreferences((value) {
       prefs = value;
       location = PrayerLocation.of(value)..addListener(refresh);
-      if (widget.active) location!.refresh();
+      location!.startWatching();
     });
     WidgetsBinding.instance.addObserver(this);
     _scheduleTick();
@@ -74,7 +74,6 @@ class _PrayerState extends State<PrayerScreen>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
-      if (widget.active) location?.refresh();
       refresh();
       _scheduleTick();
     } else {
@@ -92,6 +91,7 @@ class _PrayerState extends State<PrayerScreen>
     timer?.cancel();
     locationChanges.removeListener(refresh);
     location?.removeListener(refresh);
+    location?.stopWatching();
     dailyChanges.removeListener(refresh);
     super.dispose();
   }

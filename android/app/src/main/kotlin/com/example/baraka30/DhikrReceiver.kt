@@ -2,6 +2,8 @@ package com.example.baraka30
 
 import android.app.*
 import android.content.*
+import android.media.AudioAttributes
+import android.net.Uri
 import android.os.Build
 import java.time.LocalDate
 import java.time.ZoneId
@@ -116,10 +118,8 @@ class DhikrReceiver : BroadcastReceiver() {
                         "test" -> {
                             val snapshot = JSONObject(args?.get("plan") as String)
                             val cards = cards(snapshot)
-                            if (!allowed(app, snapshot)) false else {
+                            allowed(app, snapshot) &&
                                 post(app, snapshot, cards.first { it.getString("id") == id }, 120_000, true)
-                                true
-                            }
                         }
                         "snooze" -> {
                             val minutes = args?.get("minutes") as? Int ?: 0
@@ -284,13 +284,39 @@ class DhikrReceiver : BroadcastReceiver() {
             return true
         }
 
-        private fun post(context: Context, plan: JSONObject, card: JSONObject, timeout: Long, test: Boolean) {
+        // Android keeps a channel's sound after its first creation. Use a
+        // stable, named resource for each built-in phrase, even across updates.
+        private val recordings = setOf("salawat", "repent", "glory", "praise", "tahlil",
+            "greater", "thanks", "hawqalah", "pair")
+
+        private fun post(context: Context, plan: JSONObject, card: JSONObject, timeout: Long, test: Boolean): Boolean {
             val manager = context.getSystemService(NotificationManager::class.java)
-            val channel = plan.getString("channel")
+            val phraseId = card.getString("id")
+            val style = plan.getString("delivery")
+            val recite = style == "banner" && plan.optBoolean("recite") && phraseId in recordings
+            val channel = if (recite) "baraka_dhikr_voice_$phraseId" else plan.getString("channel")
+            val sound = if (recite)
+                Uri.parse("android.resource://${context.packageName}/raw/dhikr_$phraseId") else null
+            val attributes = AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_NOTIFICATION_EVENT)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()
+            if (Build.VERSION.SDK_INT >= 26 && sound != null) {
+                if (manager.getNotificationChannel(channel) == null) {
+                    manager.createNotificationChannel(NotificationChannel(channel,
+                        "Dhikr · ${card.getString("latin")}", NotificationManager.IMPORTANCE_HIGH).apply {
+                        setSound(sound, attributes)
+                        setShowBadge(false)
+                        enableVibration(false)
+                    })
+                }
+                if (manager.getNotificationChannel(channel)?.importance == NotificationManager.IMPORTANCE_NONE) {
+                    return false
+                }
+            }
             val notificationId = if (test) TEST else ID
             val key = if (test) "test" else "posted"
             val token = java.util.UUID.randomUUID().mostSignificantBits and Long.MAX_VALUE
-            val personal = card.getString("id").startsWith("personal")
+            val personal = phraseId.startsWith("personal")
             val text = card.getString("text")
             val body = if (personal) text else card.getString("latin")
             val expanded = listOf(text, card.getString("latin"), card.optString("meaning"), card.getString("note"))
@@ -302,13 +328,16 @@ class DhikrReceiver : BroadcastReceiver() {
                 .setData(android.net.Uri.parse("baraka:dhikr/$token")).putExtra("token", token)
             val count = PendingIntent.getBroadcast(context, notificationId, action,
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_ONE_SHOT)
-            val style = plan.getString("delivery")
             @Suppress("DEPRECATION")
             val builder = if (Build.VERSION.SDK_INT >= 26)
                 Notification.Builder(context, channel).setTimeoutAfter(timeout)
             else Notification.Builder(context).apply {
                 when (style) {
-                    "banner" -> setDefaults(Notification.DEFAULT_SOUND).setPriority(Notification.PRIORITY_HIGH)
+                    "banner" -> {
+                        setPriority(Notification.PRIORITY_HIGH)
+                        if (sound != null) setSound(sound, attributes)
+                        else setDefaults(Notification.DEFAULT_SOUND)
+                    }
                     "vibration" -> setVibrate(longArrayOf(0, 90))
                     else -> setPriority(Notification.PRIORITY_LOW)
                 }
@@ -326,12 +355,13 @@ class DhikrReceiver : BroadcastReceiver() {
                 .setStyle(Notification.BigTextStyle().setBigContentTitle("Baraka").bigText(expanded))
                 .setVisibility(when {
                     personal && plan.optBoolean("hidePersonal", true) -> Notification.VISIBILITY_SECRET
-                    style == "silent" -> Notification.VISIBILITY_PUBLIC
+                    recite || style == "silent" -> Notification.VISIBILITY_PUBLIC
                     else -> Notification.VISIBILITY_PRIVATE
                 })
                 .setContentIntent(tap).setAutoCancel(true).build()
             manager.notify(notificationId, notification)
             state(context).edit().putLong(key, token).putString(key + "Id", card.getString("id")).apply()
+            return true
         }
     }
 }

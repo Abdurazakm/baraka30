@@ -58,6 +58,11 @@ class MediaControls {
     if (action != null) await action(const MethodCall('stop'));
   }
 
+  static Future<void> stopForLocalPreview() async {
+    await startQuran();
+    await _stopReader?.call();
+  }
+
   static Future<void> takeAdhkar(
     Object owner,
     Future<void> Function(MethodCall) command,

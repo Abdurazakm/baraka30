@@ -1,6 +1,6 @@
 import 'package:baraka30/services/interface_text.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'local_recordings.dart';
 import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
 import 'package:quran_flutter/quran_flutter.dart';
 import '../services/listening.dart';
@@ -12,9 +12,6 @@ import '../services/practice_schedule.dart';
 import '../widgets/word_follower.dart';
 import 'recitation_downloads_screen.dart';
 import 'azkar_screen.dart' show words;
-
-// The native picker keeps this private copy separate from Seerah episodes.
-const _personalAudio = MethodChannel('baraka30/seerahAudio');
 
 String clockText(int seconds) =>
     '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, "0")}';
@@ -199,13 +196,10 @@ class _ListeningScreenState extends State<ListeningScreen> {
   }) async {
     if (picking || a.busy) return;
     setState(() => picking = true);
-    const args = {'key': Listening.personalKey};
     try {
       if (remove) {
         if (a.personal) await a.stop();
-        if (await _personalAudio.invokeMethod<bool>('forget', args) != true) {
-          throw StateError('File unavailable');
-        }
+        await PersonalAudio.remove(verse.$1);
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(content: Text(t('Private copy removed', 'የግል ቅጂ ተሰርዟል'))),
@@ -214,10 +208,8 @@ class _ListeningScreenState extends State<ListeningScreen> {
         return;
       }
       final path =
-          (replace
-              ? null
-              : await _personalAudio.invokeMethod<String>('find', args)) ??
-          await _personalAudio.invokeMethod<String>('choose', args);
+          (replace ? null : await PersonalAudio.file(verse.$1)) ??
+          await PersonalAudio.file(verse.$1, choose: true);
       if (mounted && path != null) await a.playPersonal(verse, path);
     } catch (_) {
       if (mounted) {
@@ -453,8 +445,8 @@ class _ListeningScreenState extends State<ListeningScreen> {
                       title: Text(t('Play my recording', 'የእኔን ቅጂ አጫውት')),
                       subtitle: Text(
                         t(
-                          'One private copy, up to 32 MB. No verse tracking.',
-                          'አንድ የግል ቅጂ፣ እስከ 32 ሜባ።',
+                          'One private copy per surah, up to 32 MB. No verse tracking.',
+                          'ለእያንዳንዱ ሱራ አንድ የግል ቅጂ፣ እስከ 32 ሜባ።',
                         ),
                       ),
                       onTap: picking || a.busy ? null : () => personalFile(v),
