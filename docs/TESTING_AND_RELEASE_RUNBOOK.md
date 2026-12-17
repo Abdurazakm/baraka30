@@ -8,7 +8,7 @@
 
 ## Local QA build
 
-The Android [product flavors](https://docs.flutter.dev/deployment/flavors) separate QA data from production. The `qaRelease` variant uses AOT, R8, resource shrinking and the local Android debug certificate. Its launcher label is **Baraka Test**, ID `app.baraka30.worship.qa`, version `1.0.1-qa` (1008). It permits the internal recitation preview catalog. Check production audio restrictions separately. The proposed production ID is `app.baraka30.worship`. Confirm it with the publisher before committing to a listing. Neither ID replaces the old `com.example.baraka30` installation.
+The Android [product flavors](https://docs.flutter.dev/deployment/flavors) separate QA data from production. The `qaRelease` variant uses AOT, R8, resource shrinking and the local Android debug certificate. Its launcher label is **Baraka Test**, ID `app.baraka30.worship.qa`, version `1.0.1-qa` (1009). It permits the internal recitation preview catalog. Check production audio restrictions separately. The proposed production ID is `app.baraka30.worship`. Confirm it with the publisher before committing to a listing. Neither ID replaces the old `com.example.baraka30` installation.
 
 ```powershell
 flutter build apk --flavor qa --release
@@ -28,7 +28,9 @@ Use Python 3.11+ for the APK verifier. Finish other Flutter commands before buil
 
 ### Verified QA update on 16 December 2026
 
-### Mushaf playback in build 1008
+### Mushaf playback in build 1009
+
+Build 1008 exposed an Android crash when a Google Play Services settings check failed while recitation was running. The prayer and Qibla screens now query Android’s location setting directly. Test with location disabled and Play Services unavailable, including after backgrounding and resuming the reader.
 
 1. On a phone with no imported files, hold an ayah, choose a reciter, then hold the ayah and play. Verify that playback starts on the page, that Continue advances to the next ayah and that expanding the mini player opens Listening.
 2. Open Downloads and choose a surah. Pause, resume, and confirm offline availability. Check the estimated size before downloading an entire recording.

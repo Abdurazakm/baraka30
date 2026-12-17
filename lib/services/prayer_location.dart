@@ -6,6 +6,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'places.dart';
+import 'location_service_status.dart';
 import 'language_catalog.dart';
 
 // Schedule listeners also renew alarms. Permission checks alone must not do so.
@@ -252,7 +253,7 @@ class PrayerLocation extends ChangeNotifier with WidgetsBindingObserver {
     try {
       if (!active()) return finish(LocationStatus.idle);
       _authorized = false;
-      if (!await Geolocator.isLocationServiceEnabled()) {
+      if (!await locationServicesEnabled()) {
         return finish(LocationStatus.serviceOff);
       }
       var permission = await Geolocator.checkPermission();

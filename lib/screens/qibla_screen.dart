@@ -9,6 +9,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:intl/intl.dart';
 
 import '../services/places.dart';
+import '../services/location_service_status.dart';
 import '../services/qibla.dart';
 import '../services/qibla_room.dart';
 import '../widgets/prayer_mat.dart';
@@ -217,7 +218,7 @@ class _Qibla extends State<QiblaScreen> with WidgetsBindingObserver {
 
     late final Position pos;
     try {
-      if (!await Geolocator.isLocationServiceEnabled()) {
+      if (!await locationServicesEnabled()) {
         fail(_LocationIssue.disabled);
         return;
       }

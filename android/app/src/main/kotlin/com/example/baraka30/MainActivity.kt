@@ -1,6 +1,8 @@
 package com.example.baraka30
 
 import android.content.Intent
+import android.location.LocationManager
+import androidx.core.location.LocationManagerCompat
 import android.speech.RecognizerIntent
 import android.view.KeyEvent
 import android.view.WindowManager
@@ -41,6 +43,7 @@ class MainActivity : FlutterActivity() {
 
     private var volumeTurns = false
     private var reader: MethodChannel? = null
+    private var locationStatus: MethodChannel? = null
     private var khatmah: MethodChannel? = null
     private var dhikr: MethodChannel? = null
     private var dhikrReady = false
@@ -51,6 +54,20 @@ class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         ListeningBridge.attach(this, flutterEngine.dartExecutor.binaryMessenger)
+        locationStatus = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "baraka30/location")
+        locationStatus?.setMethodCallHandler { call, result ->
+            if (call.method != "enabled") {
+                result.notImplemented()
+                return@setMethodCallHandler
+            }
+            // Only check the device setting. This does not request a position.
+            try {
+                val manager = getSystemService(LocationManager::class.java)
+                result.success(manager != null && LocationManagerCompat.isLocationEnabled(manager))
+            } catch (_: RuntimeException) {
+                result.error("unavailable", "Cannot check location settings", null)
+            }
+        }
         dhikr = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "baraka30/dhikr")
         DhikrReceiver.state(this).registerOnSharedPreferenceChangeListener(countChanged)
         dhikr?.setMethodCallHandler { call, result ->
@@ -232,6 +249,8 @@ class MainActivity : FlutterActivity() {
         practice = null
         recitationQuery?.success(null)
         recitationQuery = null
+        locationStatus?.setMethodCallHandler(null)
+        locationStatus = null
         reader?.setMethodCallHandler(null)
         reader = null
         khatmah?.setMethodCallHandler(null)

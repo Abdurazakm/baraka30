@@ -1,6 +1,6 @@
 # Baraka engineering handbook
 
-[Project home](../README.md) · Android working tree reviewed 17 December 2026 · `1.0.1+1008`
+[Project home](../README.md) · Android working tree reviewed 17 December 2026 · `1.0.1+1009`
 
 Baraka helps people build a daily rhythm of worship. A reader can divide a Khatmah across prayers, resume a page, study its meaning, follow local prayer times, practise Adhkar and keep a private journal. Hadith, Seerah, listening and household goals support the same routine. The core reading and planning experience uses packaged content and device storage.
 
