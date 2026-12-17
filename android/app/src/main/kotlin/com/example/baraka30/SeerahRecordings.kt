@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Intent
 import android.media.MediaMetadataRetriever
 import android.net.Uri
+import android.widget.Toast
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodChannel
 import java.io.File
@@ -17,6 +18,10 @@ class SeerahRecordings(private val activity: Activity, messenger: BinaryMessenge
     private val folder = File(activity.noBackupFilesDir, "seerah-recordings")
     private val worker = Executors.newSingleThreadExecutor()
     private val request = 43812
+    // Android restores the picker request code after process death, but the
+    // Flutter callback and destination fields belong to the old process.
+    private val surahRequestBase = 44000
+    private var importing = false
     private var pending: MethodChannel.Result? = null
     private var destination: File? = null
     init {
@@ -36,7 +41,7 @@ class SeerahRecordings(private val activity: Activity, messenger: BinaryMessenge
             }
             val file = if (localRecitation) File(activity.noBackupFilesDir, "$key.audio")
                 else File(folder, "$key.audio")
-            if (pending != null) {
+            if (pending != null || importing) {
                 reply.error("busy", "Selection in progress", null)
                 return@setMethodCallHandler
             }
@@ -46,10 +51,12 @@ class SeerahRecordings(private val activity: Activity, messenger: BinaryMessenge
                 "choose" -> {
                     pending = reply
                     destination = file
+                    val chapter = if (localRecitation) key.substringAfterLast('-').toIntOrNull() else null
+                    val code = if (chapter != null) surahRequestBase + chapter else request
                     try {
                         activity.startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT)
                             .addCategory(Intent.CATEGORY_OPENABLE).setType("audio/*")
-                            .putExtra(Intent.EXTRA_LOCAL_ONLY, localRecitation), request)
+                            .putExtra(Intent.EXTRA_LOCAL_ONLY, localRecitation), code)
                     } catch (_: Exception) { complete(null, true) }
                 }
                 else -> reply.notImplemented()
@@ -64,16 +71,33 @@ class SeerahRecordings(private val activity: Activity, messenger: BinaryMessenge
         else response?.success(path)
     }
     fun result(code: Int, status: Int, data: Intent?): Boolean {
-        if (code != request) return false
-        val file = destination ?: return true
+        val chapter = code - surahRequestBase
+        if (code != request && chapter !in 1..114) return false
+        if (importing) return true
+        val recovered = pending == null
+        val file = if (chapter in 1..114) {
+            File(activity.noBackupFilesDir, "personal-recitation-$chapter.audio")
+        } else destination ?: return true
+        if (!recovered && destination != file) return true
         val uri = data?.data
         if (status != Activity.RESULT_OK || uri == null) {
             complete(null, false)
             return true
         }
+        importing = true
         worker.execute {
             val success = runCatching { importAudio(uri, file) }.isSuccess
-            activity.runOnUiThread { complete(if (success) file.path else null, !success) }
+            activity.runOnUiThread {
+                importing = false
+                if (recovered) {
+                    // The user should decide when to resume playback.
+                    val message = if (success) "Recording saved for surah $chapter. Open Listening to play."
+                        else "Could not save the recording. Choose the file again."
+                    Toast.makeText(activity.applicationContext, message, Toast.LENGTH_LONG).show()
+                } else {
+                    complete(if (success) file.path else null, !success)
+                }
+            }
         }
         return true
     }

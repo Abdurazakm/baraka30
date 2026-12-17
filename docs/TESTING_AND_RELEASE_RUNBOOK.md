@@ -8,7 +8,7 @@
 
 ## Local QA build
 
-The Android [product flavors](https://docs.flutter.dev/deployment/flavors) separate QA data from production. The `qaRelease` variant uses AOT, R8, resource shrinking and the local Android debug certificate. Its launcher label is **Baraka Test**, ID `app.baraka30.worship.qa`, version `1.0.1-qa` (1006). It exercises release content restrictions. The proposed production ID is `app.baraka30.worship`. Confirm it with the publisher before committing to a listing. Neither ID replaces the old `com.example.baraka30` installation.
+The Android [product flavors](https://docs.flutter.dev/deployment/flavors) separate QA data from production. The `qaRelease` variant uses AOT, R8, resource shrinking and the local Android debug certificate. Its launcher label is **Baraka Test**, ID `app.baraka30.worship.qa`, version `1.0.1-qa` (1007). It exercises release content restrictions. The proposed production ID is `app.baraka30.worship`. Confirm it with the publisher before committing to a listing. Neither ID replaces the old `com.example.baraka30` installation.
 
 ```powershell
 flutter build apk --flavor qa --release
@@ -27,6 +27,12 @@ Use Python 3.11+ for the APK verifier. Finish other Flutter commands before buil
 4. Confirm unapproved recitation and study content stays unavailable. Verify the local Quran and Hadith library still open.
 
 ### Verified QA update on 16 December 2026
+
+### Recording recovery in build 1007
+
+On the 2 GB Android emulator, Android reported low-memory terminations during startup and while the system picker was open on build 1006. A subsequent cold launch succeeded. A local recording continued playing when the app was backgrounded and brought back. Build 1007 associates the picker result with its original surah even if Android restarts the activity. The app saves a valid returned file without automatically playing it.
+
+To check recovery on an isolated QA device, open Listening for a known surah. Select the file picker and allow Android to reclaim the background app process before choosing a file. Reopen the same surah and confirm that the copy plays. Verify cancellation leaves a previous copy intact and stopping resets elapsed time. Repeat normal playback on a representative physical device before publication.
 
 ### Tafsir and offline storage in build 1006
 

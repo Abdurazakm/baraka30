@@ -203,9 +203,13 @@ void main() {
       expect(session.personal, isTrue);
       expect(session.playing, isTrue);
       expect(session.timed, isFalse);
+      session.duration.value = const Duration(minutes: 2);
+      session.position.value = const Duration(seconds: 45);
       await session.skip(1);
       await session.complete();
       expect(session.current, isNull);
+      expect(session.position.value, Duration.zero);
+      expect(session.duration.value, Duration.zero);
       expect(session.last, isNull);
       expect(files.requested, isEmpty);
       expect(session.list('history'), isEmpty);

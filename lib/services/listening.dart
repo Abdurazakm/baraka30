@@ -301,6 +301,7 @@ class Listening extends ChangeNotifier {
     sleep = 0;
     waiting = busy = playing = continuous = translated = false;
     current = null;
+    if (!closed) position.value = duration.value = Duration.zero;
     sample = null;
     queue = [];
     start = end = null;
