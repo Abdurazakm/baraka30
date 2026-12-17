@@ -18,10 +18,42 @@ migrate_working_dir/
 *.iws
 .idea/
 
-# The .vscode folder contains launch configuration and tasks you configure in
-# VS Code which you may wish to be included in version control, so this line
-# is commented out by default.
-#.vscode/
+# Keep machine-specific settings local. Shared tasks can still be tracked.
+.vscode/settings.json
+.vscode/launch.json
+
+# Local environment, Flutter build variables and service credentials.
+.env
+.env.*
+*.env
+.envrc
+.secrets/
+secrets/
+secrets.json
+*.secrets.json
+secrets.properties
+dart-define*.json
+dart_defines*.json
+google-services.json
+GoogleService-Info.plist
+*service-account*.json
+*service_account*.json
+*firebase-adminsdk*.json
+credentials.json
+play-publisher*.json
+
+# Android and iOS signing material.
+key.properties
+keystore.properties
+local.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.p8
+*.key
+*.pem
+*.mobileprovision
 
 # Flutter/Dart/Pub related
 **/doc/api/
