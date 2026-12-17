@@ -6,7 +6,7 @@
   },
   "EveryAyah": {
     "origin": "https://everyayah.com/data/{folder}/{SSSAAA}.mp3",
-    "review": "Review all 14 paths. Debug previews use Maqra pins. Profile and release require approved recording hashes. Confirm independent listening and distribution rights.",
+    "review": "Review all 14 paths. Debug and internal Android QA previews use Maqra pins. Production profile and release builds require approved recording hashes. Confirm independent listening and distribution rights.",
     "state": "pending"
   },
   "QuranFlutter": {

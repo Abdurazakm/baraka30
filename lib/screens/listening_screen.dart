@@ -76,6 +76,11 @@ class MiniListening extends StatelessWidget {
                     icon: const Icon(Icons.my_location),
                   ),
                 ...transport(context, a, null),
+                IconButton(
+                  tooltip: interfaceText(context, 'Stop'),
+                  onPressed: a.stop,
+                  icon: const Icon(Icons.stop_rounded),
+                ),
               ],
             ),
             Timeline(a, compact: true),
@@ -397,15 +402,18 @@ class _ListeningScreenState extends State<ListeningScreen> {
             IconButton(
               tooltip: t('Downloads', 'ውርዶች'),
               icon: const Icon(Icons.download_for_offline_outlined),
-              onPressed: () => Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => RecitationDownloadsScreen(
-                    edition: a.source,
-                    page: widget.page,
+              onPressed: () async {
+                await Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => RecitationDownloadsScreen(
+                      edition: a.edition,
+                      page: widget.page,
+                    ),
                   ),
-                ),
-              ),
+                );
+                if (mounted) a.syncReciter();
+              },
             ),
             if (a.current != null)
               IconButton(
@@ -438,35 +446,6 @@ class _ListeningScreenState extends State<ListeningScreen> {
                         'የመስመር ላይ ቅራአት ማረጋገጫ ይጠብቃል።',
                       ),
                       textAlign: TextAlign.center,
-                    ),
-                  if (local && (!available || a.personal))
-                    ListTile(
-                      leading: const Icon(Icons.audio_file_outlined),
-                      title: Text(t('Play my recording', 'የእኔን ቅጂ አጫውት')),
-                      subtitle: Text(
-                        t(
-                          'One private copy per surah, up to 32 MB. No verse tracking.',
-                          'ለእያንዳንዱ ሱራ አንድ የግል ቅጂ፣ እስከ 32 ሜባ።',
-                        ),
-                      ),
-                      onTap: picking || a.busy ? null : () => personalFile(v),
-                      trailing: PopupMenuButton<bool>(
-                        enabled: !picking && !a.busy,
-                        onSelected: (remove) =>
-                            personalFile(v, replace: true, remove: remove),
-                        itemBuilder: (_) => [
-                          PopupMenuItem(
-                            value: false,
-                            child: Text(t('Choose file', 'ፋይል ይምረጡ')),
-                          ),
-                          PopupMenuItem(
-                            value: true,
-                            child: Text(
-                              t('Remove private copy', 'የግል ቅጂ አስወግድ'),
-                            ),
-                          ),
-                        ],
-                      ),
                     ),
                   const SizedBox(height: 16),
                   if (a.hidden) ...[
@@ -539,11 +518,7 @@ class _ListeningScreenState extends State<ListeningScreen> {
                     children: transport(
                       context,
                       a,
-                      available
-                          ? () => a.begin(v, resume: v == a.last)
-                          : local && !picking
-                          ? () => personalFile(v)
-                          : null,
+                      available ? () => a.begin(v, resume: v == a.last) : null,
                     ),
                   ),
                   if (a.waiting)
@@ -575,7 +550,11 @@ class _ListeningScreenState extends State<ListeningScreen> {
                     Icons.graphic_eq,
                     t('Reciter & quality', 'ቃሪ እና ጥራት'),
                     [
-                      Text(interfaceText(context, "EveryAyah · Preview")),
+                      Text(
+                        OfflineQuranService.previewAudio
+                            ? interfaceText(context, "EveryAyah · Preview")
+                            : 'EveryAyah',
+                      ),
                       for (final favorite in [true, false])
                         for (final r in recordings.where(
                           (r) => favorites.contains(r.key) == favorite,
@@ -590,16 +569,10 @@ class _ListeningScreenState extends State<ListeningScreen> {
                               onPressed: () => a.toggleItem('favorites', r.key),
                             ),
                             title: Text(r.label),
-                            onTap: () async {
-                              final active = a.current != null;
-                              a.edition = r.key;
-                              a.prefs.setString('offline_reciter_key', r.key);
-                              if (active) {
-                                await a.begin(v);
-                              } else {
-                                a.update();
-                              }
-                            },
+                            enabled:
+                                !a.busy &&
+                                OfflineQuranService.pin(r.key, v) != null,
+                            onTap: () => a.chooseReciter(r.key),
                             trailing: IconButton(
                               tooltip: interfaceText(context, "Preview {v0}", [
                                 r.label,
@@ -624,6 +597,43 @@ class _ListeningScreenState extends State<ListeningScreen> {
                           ),
                     ],
                   ),
+                  if (local)
+                    section(
+                      Icons.folder_outlined,
+                      t('My recordings', 'የእኔ ቅጂዎች'),
+                      [
+                        ListTile(
+                          leading: const Icon(Icons.audio_file_outlined),
+                          title: Text(t('Play my recording', 'የእኔን ቅጂ አጫውት')),
+                          subtitle: Text(
+                            t(
+                              'One private copy per surah, up to 32 MB. No verse tracking.',
+                              'ለእያንዳንዱ ሱራ አንድ የግል ቅጂ፣ እስከ 32 ሜባ።',
+                            ),
+                          ),
+                          onTap: picking || a.busy
+                              ? null
+                              : () => personalFile(v),
+                          trailing: PopupMenuButton<bool>(
+                            enabled: !picking && !a.busy,
+                            onSelected: (remove) =>
+                                personalFile(v, replace: true, remove: remove),
+                            itemBuilder: (_) => [
+                              PopupMenuItem(
+                                value: false,
+                                child: Text(t('Choose file', 'ፋይል ይምረጡ')),
+                              ),
+                              PopupMenuItem(
+                                value: true,
+                                child: Text(
+                                  t('Remove private copy', 'የግል ቅጂ አስወግድ'),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
                   section(Icons.tune, t('Playback & timer', 'ማጫወቻ እና ሰዓት'), [
                     pick<double>('Speed', a.speed, {
                       for (final d in Listening.speeds) d: '$d×',

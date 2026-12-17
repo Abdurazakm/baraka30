@@ -149,6 +149,31 @@ class Listening extends ChangeNotifier {
       )
       ? key!
       : OfflineQuranService.defaultReciterKey;
+  // Do not change the reciter of a verse that is already playing.
+  void syncReciter() {
+    if (closed || current != null) return;
+    final next = validEdition(prefs.getString('offline_reciter_key'));
+    if (edition != next) {
+      edition = next;
+      update();
+    }
+  }
+
+  Future<void> chooseReciter(String key) async {
+    if (closed || busy || key != validEdition(key)) return;
+    final verse = current;
+    if (verse != null) checkpoint();
+    edition = key;
+    await prefs.setString('offline_reciter_key', key);
+    if (closed) return;
+    if (verse != null && current == verse && !personal) {
+      sample = null;
+      await play(verse);
+    } else {
+      update();
+    }
+  }
+
   AudioVerse? current, start, end;
   AudioVerse? get last => readVerse(prefs.getString('reader.listened'));
   bool get timed =>
@@ -308,6 +333,7 @@ class Listening extends ChangeNotifier {
     pass = 1;
     repeats = 1;
     limit = StopAt.off;
+    if (!closed) edition = validEdition(prefs.getString('offline_reciter_key'));
     update();
     publish();
     await guard(player.stop);

@@ -9,6 +9,7 @@ import 'download_integrity.dart';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show appFlavor;
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 
@@ -53,7 +54,30 @@ class ReciterOption {
   final String baseUrl;
 }
 
+// The internal Android flavor uses the same per-verse integrity catalog as
+// debug, including in AOT builds. Production still requires reviewed hashes.
+bool internalRecitationCatalog({
+  required bool debug,
+  required String? flavor,
+}) => debug || flavor == 'qa';
+
 class OfflineQuranService {
+  static final previewAudio = internalRecitationCatalog(
+    debug: kDebugMode,
+    flavor: appFlavor,
+  );
+  static bool get hasRecitations =>
+      previewAudio ||
+      approvedDigests.keys.any(
+        (id) => id.startsWith('audio/') && resourceAvailable(id),
+      );
+
+  static bool hasEdition(String key) =>
+      previewAudio ||
+      approvedDigests.keys.any(
+        (id) => id.startsWith('audio/$key/') && resourceAvailable(id),
+      );
+
   static const String defaultTranslationKey = 'english_saheeh';
   static const String defaultReciterKey = 'alafasy_128kbps';
 
@@ -164,7 +188,7 @@ class OfflineQuranService {
     if (verseCount != Quran.getSurah(surah).verseCount) {
       throw const FormatException('Incomplete chapter');
     }
-    if (kDebugMode && !resourceAvailable('audio/$reciterKey/$surah/1')) {
+    if (previewAudio && !resourceAvailable('audio/$reciterKey/$surah/1')) {
       for (var verse = 1; verse <= verseCount; verse++) {
         await playbackAudio(reciterKey, surah, verse, requireSaved: true);
         onProgress?.call(verse / verseCount);
@@ -246,7 +270,7 @@ class OfflineQuranService {
     if (approvedDigests.containsKey(id)) {
       return resourceAvailable(id) ? approvedDigests[id] : null;
     }
-    if (!kDebugMode) return null;
+    if (!previewAudio) return null;
     if (key != defaultReciterKey) {
       final data = _record(key, verse);
       if (data == null) return null;
@@ -272,6 +296,34 @@ class OfflineQuranService {
     if (digest != null) await _store.remove(key, verse, digest);
   }
 
+  // Rapid taps on the same ayah share the transfer. A failed attempt is
+  // never cached and every playback still checks the bytes against its pin.
+  final _transfers = <(String, int, int), Future<Uint8List>>{};
+  Future<Uint8List> _transfer(
+    String key,
+    int chapter,
+    int verse,
+    String digest,
+  ) {
+    final id = (key, chapter, verse);
+    return _transfers.putIfAbsent(id, () {
+      final reciter = reciterOptions.singleWhere((r) => r.key == key);
+      return fetchResource(
+            _client,
+            _audioUrl(reciter, chapter, verse),
+            audio: true,
+          )
+          .timeout(downloadTimeout)
+          .then((bytes) {
+            RecitationStore.verify(digest, bytes);
+            return bytes;
+          })
+          .whenComplete(() {
+            _transfers.remove(id);
+          });
+    });
+  }
+
   Future<Uint8List> playbackAudio(
     String key,
     int chapter,
@@ -289,13 +341,7 @@ class OfflineQuranService {
     if (saved != null) return saved;
     if (requireSaved) await beforeDownload?.call();
 
-    final reciter = reciterOptions.singleWhere((r) => r.key == key);
-    final bytes = await fetchResource(
-      _client,
-      _audioUrl(reciter, chapter, verse),
-      audio: true,
-    ).timeout(downloadTimeout);
-    RecitationStore.verify(digest, bytes);
+    final bytes = await _transfer(key, chapter, verse, digest);
     if (!kIsWeb) {
       try {
         await _store.save(key, ref, digest, bytes);

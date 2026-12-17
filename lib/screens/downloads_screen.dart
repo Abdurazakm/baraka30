@@ -425,13 +425,7 @@ class _DownloadsScreenState extends State<DownloadsScreen>
                       child: Text(strings.offlineNotAvailableWeb()),
                     ),
                   ),
-                if (!_isWeb &&
-                    (defaultTargetPlatform == TargetPlatform.android ||
-                        kDebugMode ||
-                        approvedDigests.keys.any(
-                          (id) =>
-                              id.startsWith("audio/") && resourceAvailable(id),
-                        )))
+                if (!_isWeb)
                   Card(
                     child: ListTile(
                       leading: const Icon(Icons.headphones_outlined),
@@ -441,16 +435,7 @@ class _DownloadsScreenState extends State<DownloadsScreen>
                             : interfaceText(context, "Recitation downloads"),
                       ),
                       subtitle: Text(
-                        !kDebugMode &&
-                                !approvedDigests.keys.any(
-                                  (id) =>
-                                      id.startsWith('audio/') &&
-                                      resourceAvailable(id),
-                                )
-                            ? (strings.language == AppLanguage.amharic
-                                  ? 'የግል ቅጂዎችን በሱራ ያስቀምጡ'
-                                  : 'Save your own recordings by surah')
-                            : strings.language == AppLanguage.amharic
+                        strings.language == AppLanguage.amharic
                             ? 'ሱራ ወይም ጁዝ ያውርዱ'
                             : interfaceText(
                                 context,

@@ -7,7 +7,7 @@ import '../services/listening.dart';
 import '../services/recitation_downloads.dart';
 import 'listening_screen.dart';
 import 'word_study.dart';
-import 'package:flutter/foundation.dart' show kDebugMode;
+import 'recitation_downloads_screen.dart';
 import 'package:flutter/services.dart';
 import '../widgets/reader_overlay.dart';
 import '../services/resource_manifest.dart';
@@ -128,6 +128,7 @@ class _QuranScreenState extends State<QuranScreen>
   }
 
   Future<void> _listen((int, int) v) async {
+    audio.syncReciter();
     await Navigator.push(
       context,
       MaterialPageRoute(
@@ -215,10 +216,7 @@ class _QuranScreenState extends State<QuranScreen>
   }
 
   Future<void> _listenFromStudy((int, int) ref) async {
-    if (OfflineQuranService.pin(audio.edition, ref) == null) {
-      await _listen(ref);
-      return;
-    }
+    audio.syncReciter();
     await audio.begin(ref, onward: false);
     if (mounted && audio.current == ref) await _listen(ref);
   }
@@ -575,11 +573,7 @@ class _QuranScreenState extends State<QuranScreen>
       await audio.stop();
       return;
     }
-    if (OfflineQuranService.pin(audio.edition, (surahNumber, verseNumber)) ==
-        null) {
-      await _listen((surahNumber, verseNumber));
-      return;
-    }
+    audio.syncReciter();
     await audio.begin((surahNumber, verseNumber), onward: false);
     if (mounted) await _markAudioHintSeenOnce();
   }
@@ -588,19 +582,14 @@ class _QuranScreenState extends State<QuranScreen>
     required int surahNumber,
     required int verseNumber,
   }) async {
-    if (OfflineQuranService.pin(audio.edition, (surahNumber, verseNumber)) ==
-        null) {
-      await _listen((surahNumber, verseNumber));
-      return;
-    }
+    audio.syncReciter();
     await audio.begin((surahNumber, verseNumber));
     if (mounted) await _markAudioHintSeenOnce();
   }
 
   Future<void> _stopContinuousPlayback() => audio.stop();
   String _audioFailure(AppStrings strings, Object error) {
-    if (!kDebugMode &&
-        !approvedDigests.keys.any((id) => id.startsWith('audio/'))) {
+    if (!OfflineQuranService.hasRecitations) {
       return words(
         context,
         'Recitation is unavailable until the audio is reviewed.',
@@ -805,6 +794,10 @@ class _QuranScreenState extends State<QuranScreen>
     final strings = AppStrings.of(context);
     final key = _verseKey(surahNumber, verseNumber);
     final isHighlighted = _highlightedVerses.contains(key);
+    audio.syncReciter();
+    final canPlay =
+        OfflineQuranService.pin(audio.edition, (surahNumber, verseNumber)) !=
+        null;
     final isPlaying = _playingVerseKey == key;
     final isContinuousPlaying = isPlaying && _isContinuousPlaybackActive;
 
@@ -853,6 +846,16 @@ class _QuranScreenState extends State<QuranScreen>
                           textAlign: TextAlign.center,
                         );
                       }
+                      if (!canPlay) {
+                        return Text(
+                          words(
+                            context,
+                            'This recording is unavailable in this build.',
+                            'ይህ ቅጂ በዚህ ስሪት አይገኝም።',
+                          ),
+                          textAlign: TextAlign.center,
+                        );
+                      }
                       final saved = status.data == true;
                       return Text(
                         saved
@@ -883,6 +886,32 @@ class _QuranScreenState extends State<QuranScreen>
                   ),
                 ),
                 _buildQuickAction(
+                  icon: isPlaying
+                      ? Icons.stop_circle_outlined
+                      : Icons.play_circle_fill,
+                  label: isPlaying ? strings.stopAudio() : strings.playAudio(),
+                  onTap: () => Navigator.pop(context, 'audio'),
+                ),
+                _buildQuickAction(
+                  icon: isContinuousPlaying
+                      ? Icons.repeat_one_on
+                      : Icons.playlist_play,
+                  label: isContinuousPlaying
+                      ? strings.stopContinuousShort()
+                      : words(context, 'Continue audio from here', 'ከዚህ ቀጥል'),
+                  onTap: () => Navigator.pop(context, 'continuous'),
+                ),
+                _buildQuickAction(
+                  icon: Icons.record_voice_over_outlined,
+                  label: words(context, 'Reciter', 'ቃሪ'),
+                  onTap: () => Navigator.pop(context, 'reciter'),
+                ),
+                _buildQuickAction(
+                  icon: Icons.download_for_offline_outlined,
+                  label: words(context, 'Downloads', 'ውርዶች'),
+                  onTap: () => Navigator.pop(context, 'audio-downloads'),
+                ),
+                _buildQuickAction(
                   icon: Icons.headphones,
                   label: words(context, 'Player', 'ማጫወቻ'),
                   onTap: () => Navigator.pop(context, 'listen'),
@@ -908,22 +937,6 @@ class _QuranScreenState extends State<QuranScreen>
                       ? strings.unhighlightShort()
                       : strings.highlightShort(),
                   onTap: () => Navigator.pop(context, 'highlight'),
-                ),
-                _buildQuickAction(
-                  icon: isPlaying
-                      ? Icons.stop_circle_outlined
-                      : Icons.play_circle_fill,
-                  label: isPlaying ? strings.stopAudio() : strings.playAudio(),
-                  onTap: () => Navigator.pop(context, 'audio'),
-                ),
-                _buildQuickAction(
-                  icon: isContinuousPlaying
-                      ? Icons.repeat_one_on
-                      : Icons.playlist_play,
-                  label: isContinuousPlaying
-                      ? strings.stopContinuousShort()
-                      : words(context, 'Continue audio from here', 'ከዚህ ቀጥል'),
-                  onTap: () => Navigator.pop(context, 'continuous'),
                 ),
                 _buildQuickAction(
                   icon: Icons.bookmark_added_outlined,
@@ -1024,6 +1037,60 @@ class _QuranScreenState extends State<QuranScreen>
           ),
         );
       }
+      return;
+    }
+    if (selected == 'reciter') {
+      final chosen = await showModalBottomSheet<String>(
+        context: context,
+        useSafeArea: true,
+        showDragHandle: true,
+        builder: (sheet) => SafeArea(
+          child: ListView(
+            shrinkWrap: true,
+            children: [
+              ListTile(
+                title: Text(
+                  words(context, 'Reciter', 'ቃሪ'),
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+              ),
+              for (final r in OfflineQuranService.reciterOptions)
+                if (r.key != englishRecording)
+                  ListTile(
+                    title: Text(r.label),
+                    selected: audio.edition == r.key,
+                    enabled:
+                        !audio.busy &&
+                        OfflineQuranService.pin(r.key, (
+                              surahNumber,
+                              verseNumber,
+                            )) !=
+                            null,
+                    trailing: audio.edition == r.key
+                        ? const Icon(Icons.check)
+                        : null,
+                    onTap: () => Navigator.pop(sheet, r.key),
+                  ),
+            ],
+          ),
+        ),
+      );
+      if (mounted && chosen != null && chosen != audio.edition) {
+        await audio.chooseReciter(chosen);
+      }
+      return;
+    }
+    if (selected == 'audio-downloads') {
+      await Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => RecitationDownloadsScreen(
+            edition: audio.edition,
+            page: _currentPage,
+          ),
+        ),
+      );
+      if (mounted) audio.syncReciter();
       return;
     }
     if (selected == 'listen') {
@@ -1330,6 +1397,7 @@ class _QuranScreenState extends State<QuranScreen>
                       await _openPlayer();
                       break;
                     case 'resume_listening':
+                      audio.syncReciter();
                       if (audio.last != null) {
                         await audio.begin(audio.last!, resume: true);
                       }

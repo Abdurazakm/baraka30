@@ -1,5 +1,6 @@
 import 'package:baraka30/screens/focus_reader.dart';
 import 'package:baraka30/widgets/madani_page.dart';
+import 'package:baraka30/widgets/edition_page.dart';
 import 'package:baraka30/services/listening.dart';
 import 'package:baraka30/services/recitation_downloads.dart';
 import 'package:baraka30/screens/listening_screen.dart';
@@ -430,6 +431,120 @@ void main() {
       },
     );
   }
+  testWidgets(
+    'Long press plays inside the Mushaf until the user expands the mini player',
+    (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      tester.view.physicalSize = const Size(360, 740);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+      final player = _Audio();
+      final files = _Files();
+      await tester.pumpWidget(
+        AppLanguageScope(
+          controller: AppLanguageController(),
+          child: MaterialApp(
+            home: QuranScreen(
+              createPlayer: () => player,
+              createService: () => files,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final page = find.byWidgetPredicate(
+        (w) => w is EditionPage && w.number == 1,
+      );
+      for (int i = 0; i < 200 && page.evaluate().isEmpty; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+        await tester.pump();
+      }
+      Future<void> hold() async {
+        final rect = tester.getRect(
+          find.descendant(of: page, matching: find.byType(Image)),
+        );
+        final r = tester.widget<EditionPage>(page).regions.first.bounds.center;
+        await tester.longPressAt(
+          rect.topLeft + Offset(rect.width * r.dx, rect.height * r.dy),
+        );
+        await tester.pumpAndSettle();
+      }
+
+      await hold();
+      await tester.tap(find.byIcon(Icons.record_voice_over_outlined));
+      await tester.pumpAndSettle();
+      final other = OfflineQuranService.reciterOptions[1];
+      await tester.tap(find.text(other.label));
+      await tester.pumpAndSettle();
+      await hold();
+      await tester.tap(find.byIcon(Icons.play_circle_fill));
+      await tester.pumpAndSettle();
+      expect(files.requested, [other.key]);
+      expect(player.played, [1]);
+      expect(find.byType(ListeningScreen), findsNothing);
+      expect(find.byType(MiniListening), findsOneWidget);
+      await tester.tap(
+        find.descendant(
+          of: find.byType(MiniListening),
+          matching: find.byType(TextButton),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(ListeningScreen), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+  testWidgets('Network failure stays in the reader and a new tap retries', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final player = _Audio();
+    final files = _Files()..pending = Completer<Uint8List>();
+    await tester.pumpWidget(
+      AppLanguageScope(
+        controller: AppLanguageController(),
+        child: MaterialApp(
+          home: QuranScreen(
+            createPlayer: () => player,
+            createService: () => files,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    Future<void> play() async {
+      await tester.tap(find.text('Ayah actions'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('verse-1-1')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.play_circle_fill));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+    }
+
+    await play();
+    expect(files.requested, hasLength(1));
+    files.pending!.completeError(const SocketException('Offline'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ListeningScreen), findsNothing);
+    expect(find.byType(QuranScreen), findsOneWidget);
+    expect(find.textContaining('Check your connection'), findsOneWidget);
+    files.pending = null;
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    // The reader hides its controls after 1.8 seconds of inactivity.
+    await tester.tapAt(tester.getCenter(find.byType(QuranScreen)));
+    await tester.pumpAndSettle();
+    await play();
+    await tester.pumpAndSettle();
+    expect(files.requested, hasLength(2));
+    expect(player.played, [1]);
+    expect(find.byType(MiniListening), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
   for (final continuous in [false, true]) {
     testWidgets('Play through the reader, continuous = $continuous', (
       tester,
@@ -458,6 +573,8 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(player.played, [1]);
+      expect(find.byType(ListeningScreen), findsNothing);
+      expect(find.byType(MiniListening), findsOneWidget);
       expect(prefs.getString('reader.listened'), '1:1');
       player.completed.add(null);
       await tester.pumpAndSettle();

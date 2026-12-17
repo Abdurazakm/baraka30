@@ -168,18 +168,38 @@ class RecitationDownloads extends ChangeNotifier {
     if (!busy && reciter == job.first) await run(RecitationGroup(scope, n));
   }
 
-  Future<void> select(String key) async {
-    if (busy) return;
-    if (reciter != key) saved = {};
+  Future<void> select(String key, {bool remember = false}) async {
+    if (busy || !OfflineQuranService.reciterOptions.any((r) => r.key == key)) {
+      return;
+    }
+    if (reciter != key) {
+      saved = {};
+      paused = null;
+    }
     reciter = key;
+    final choice = remember && key != englishRecording
+        ? prefs?.setString('offline_reciter_key', key)
+        : null;
     await refresh();
+    if (await choice == false) {
+      problem = DownloadProblem.storage;
+      notifyListeners();
+    }
   }
+
+  final _available = <(String, AudioScope, int), bool>{};
+  bool canSave(RecitationGroup group) => _available.putIfAbsent(
+    (reciter, group.scope, group.number),
+    () =>
+        OfflineQuranService.hasEdition(reciter) &&
+        group.verses.every((v) => OfflineQuranService.pin(reciter, v) != null),
+  );
 
   final OfflineQuranService service;
   Map<AudioVerse, int> saved = {};
   int get bytes => saved.values.fold(0, (a, b) => a + b);
   bool scanning = false, stopping = false, removing = false;
-  RecitationGroup? active, failed;
+  RecitationGroup? active, failed, paused;
   DownloadProblem? problem;
   int done = 0, total = 0;
   bool get busy => active != null || scanning;
@@ -206,6 +226,7 @@ class RecitationDownloads extends ChangeNotifier {
   }
 
   Future<void> pause() async {
+    if (active == null || stopping) return;
     stopping = true;
     notifyListeners();
     try {
@@ -225,12 +246,11 @@ class RecitationDownloads extends ChangeNotifier {
     failed = null;
     done = 0;
     total = targets.length;
+    paused = null;
     active = group;
     notifyListeners();
     try {
-      if (!remove &&
-          targets.isNotEmpty &&
-          OfflineQuranService.pin(reciter, targets.first) == null) {
+      if (!remove && !canSave(group)) {
         throw const FormatException('Recording not reviewed');
       }
       if (!remove && prefs != null) {
@@ -295,6 +315,9 @@ class RecitationDownloads extends ChangeNotifier {
         problem = DownloadProblem.storage;
       } finally {
         foreground = false;
+        if (stopping && !remove && done < total && problem == null) {
+          paused = group;
+        }
         active = null;
         notifyListeners();
       }

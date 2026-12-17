@@ -1,6 +1,4 @@
-import 'package:flutter/foundation.dart'
-    show kDebugMode, defaultTargetPlatform, kIsWeb;
-import '../services/resource_manifest.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
 import 'local_recordings.dart';
 import 'package:baraka30/services/interface_text.dart';
 import '../widgets/recovery.dart';
@@ -28,20 +26,11 @@ class RecitationDownloadsScreen extends StatefulWidget {
 class _DownloadsState extends State<RecitationDownloadsScreen>
     with RecoverableLoad {
   late final queue = widget.downloads ?? RecitationDownloads.shared;
-  bool get localOnly =>
-      !kIsWeb &&
-      defaultTargetPlatform == TargetPlatform.android &&
-      !kDebugMode &&
-      widget.downloads == null &&
-      !approvedDigests.keys.any(
-        (id) => id.startsWith('audio/') && resourceAvailable(id),
-      );
   AudioScope scope = AudioScope.surah;
   bool savedOnly = false;
   @override
   void initState() {
     super.initState();
-    if (localOnly) return;
     if (widget.downloads != null) {
       queue.refresh();
     } else {
@@ -83,7 +72,7 @@ class _DownloadsState extends State<RecitationDownloadsScreen>
   };
 
   Future<void> confirm(RecitationGroup group, {bool remove = false}) async {
-    if (queue.busy) return;
+    if (queue.busy || (!remove && !queue.canSave(group))) return;
     final amount = size(group.remainingBytes(queue.saved, queue.reciter));
     final action = remove ? t('Remove', 'አስወግድ') : t('Download', 'አውርድ');
     final accepted = await showDialog<bool>(
@@ -134,6 +123,8 @@ class _DownloadsState extends State<RecitationDownloadsScreen>
               Icons.offline_pin,
               color: Theme.of(context).colorScheme.primary,
             )
+          : group.scope == AudioScope.all
+          ? const Icon(Icons.library_music_outlined)
           : SizedBox(width: 32, child: Center(child: Text('${group.number}'))),
       title: Text(label),
       subtitle: Text(
@@ -148,7 +139,9 @@ class _DownloadsState extends State<RecitationDownloadsScreen>
             IconButton(
               tooltip: t('Check and repair', 'ፈትሽ'),
               icon: const Icon(Icons.build_outlined),
-              onPressed: queue.busy ? null : () => confirm(group),
+              onPressed: queue.busy || !queue.canSave(group)
+                  ? null
+                  : () => confirm(group),
             ),
           if (!complete)
             IconButton(
@@ -156,7 +149,9 @@ class _DownloadsState extends State<RecitationDownloadsScreen>
               icon: Icon(
                 count == 0 ? Icons.download_outlined : Icons.downloading,
               ),
-              onPressed: queue.busy ? null : () => confirm(group),
+              onPressed: queue.busy || !queue.canSave(group)
+                  ? null
+                  : () => confirm(group),
             ),
           if (count > 0)
             IconButton(
@@ -173,12 +168,14 @@ class _DownloadsState extends State<RecitationDownloadsScreen>
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: queue,
     builder: (context, _) {
-      if (localOnly) return const LocalRecordings();
       if (loadFailure != null) {
         return Scaffold(appBar: AppBar(), body: loadFailure);
       }
+      const all = RecitationGroup(AudioScope.all, 0);
       final groups = [
-        if (scope == AudioScope.page)
+        if (scope == AudioScope.all)
+          all
+        else if (scope == AudioScope.page)
           RecitationGroup(scope, page)
         else
           for (int i = 1; i <= (scope == AudioScope.juz ? 30 : 114); i++)
@@ -187,7 +184,6 @@ class _DownloadsState extends State<RecitationDownloadsScreen>
       if (savedOnly) {
         groups.removeWhere((g) => !g.verses.any(queue.saved.containsKey));
       }
-      final all = const RecitationGroup(AudioScope.all, 0);
       final active = queue.active;
       final colors = Theme.of(context).colorScheme;
       return Scaffold(
@@ -196,9 +192,23 @@ class _DownloadsState extends State<RecitationDownloadsScreen>
           actions: [
             PopupMenuButton<String>(
               enabled: !queue.busy,
-              onSelected: (item) => confirm(all, remove: item == 'clear'),
+              onSelected: (item) {
+                if (item == 'private') {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const LocalRecordings()),
+                  );
+                } else {
+                  confirm(all, remove: item == 'clear');
+                }
+              },
               itemBuilder: (_) => [
-                if (queue.saved.length < 6236)
+                if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android)
+                  PopupMenuItem(
+                    value: 'private',
+                    child: Text(t('My recordings', 'የእኔ ቅጂዎች')),
+                  ),
+                if (queue.saved.length < 6236 && queue.canSave(all))
                   PopupMenuItem(
                     value: 'all',
                     child: Text(
@@ -234,15 +244,19 @@ class _DownloadsState extends State<RecitationDownloadsScreen>
                             ),
                           ),
                       ],
-                      onChanged: queue.busy ? null : (v) => queue.select(v!),
+                      onChanged: queue.busy
+                          ? null
+                          : (v) => queue.select(v!, remember: true),
                     ),
                     Row(
                       children: [
                         Expanded(
                           child: Text(
-                            interfaceText(context, "EveryAyah · {v0}", [
-                              t("Preview", "ሙከራ"),
-                            ]),
+                            OfflineQuranService.previewAudio
+                                ? interfaceText(context, "EveryAyah · {v0}", [
+                                    t("Preview", "ሙከራ"),
+                                  ])
+                                : 'EveryAyah',
                           ),
                         ),
                         Text(t('Wi-Fi only', 'Wi-Fi ብቻ')),
@@ -250,12 +264,20 @@ class _DownloadsState extends State<RecitationDownloadsScreen>
                       ],
                     ),
                     const SizedBox(height: 12),
-                    Text(
-                      t(
-                        'Played verses save automatically. Saved audio plays offline.',
-                        'ያዳመጧቸው አንቀጾች በራስ ሰር ይቀመጣሉ። ያለ በይነመረብ ያዳምጡ።',
+                    if (!OfflineQuranService.hasEdition(queue.reciter))
+                      Text(
+                        t(
+                          'This edition is awaiting review. Choose another reciter.',
+                          'ይህ ቅጂ ማረጋገጫ ይጠብቃል።',
+                        ),
+                      )
+                    else
+                      Text(
+                        t(
+                          'Played verses save automatically. Saved audio plays offline.',
+                          'ያዳመጧቸው አንቀጾች በራስ ሰር ይቀመጣሉ። ያለ በይነመረብ ያዳምጡ።',
+                        ),
                       ),
-                    ),
                     const SizedBox(height: 10),
                     Text(
                       '${queue.saved.length} / 6236 · ${size(queue.bytes)}',
@@ -263,6 +285,14 @@ class _DownloadsState extends State<RecitationDownloadsScreen>
                         context,
                       ).textTheme.labelLarge?.copyWith(color: colors.primary),
                     ),
+                    if (!queue.busy && queue.paused != null)
+                      OutlinedButton.icon(
+                        icon: const Icon(Icons.download_rounded),
+                        label: Text(
+                          '${t("Resume", "ቀጥል")} · ${title(queue.paused!)}',
+                        ),
+                        onPressed: () => queue.run(queue.paused!),
+                      ),
                     if (queue.scanning)
                       const LinearProgressIndicator()
                     else if (active != null) ...[
@@ -315,11 +345,14 @@ class _DownloadsState extends State<RecitationDownloadsScreen>
                           AudioScope.surah,
                           AudioScope.juz,
                           AudioScope.page,
+                          AudioScope.all,
                         ])
                           ChoiceChip(
                             showCheckmark: false,
                             label: Text(
-                              option == AudioScope.page
+                              option == AudioScope.all
+                                  ? title(all)
+                                  : option == AudioScope.page
                                   ? t(
                                       interfaceText(context, "Page {v0}", [
                                         page,

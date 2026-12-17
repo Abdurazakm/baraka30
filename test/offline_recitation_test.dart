@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:typed_data';
 import 'package:baraka30/services/recitation_store.dart';
 import 'package:baraka30/services/recitation_downloads.dart';
@@ -42,6 +43,47 @@ class _FakeAudio extends OfflineQuranService {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(Quran.initialize);
+  test('Only debug and isolated QA use the internal recording catalog', () {
+    expect(internalRecitationCatalog(debug: false, flavor: 'qa'), isTrue);
+    expect(
+      internalRecitationCatalog(debug: false, flavor: 'production'),
+      isFalse,
+    );
+    expect(internalRecitationCatalog(debug: false, flavor: null), isFalse);
+    expect(internalRecitationCatalog(debug: true, flavor: null), isTrue);
+  });
+  test(
+    'Pause keeps finished verses and resumes without duplicate requests',
+    () async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+      final audio = _FakeAudio();
+      addTearDown(audio.close);
+      final queue = RecitationDownloads(audio);
+      addTearDown(queue.dispose);
+      await queue.restore(prefs);
+      const surah = RecitationGroup(AudioScope.surah, 1);
+      void pause() {
+        if (queue.done == 2 && !queue.stopping) queue.pause();
+      }
+
+      queue.addListener(pause);
+      await queue.run(surah);
+      queue.removeListener(pause);
+      expect(queue.paused, surah);
+      expect(queue.saved.length, 2);
+      expect(prefs.containsKey('listen.job'), isFalse);
+      await queue.run(queue.paused!);
+      expect(queue.paused, isNull);
+      expect(audio.requests, surah.verses);
+      expect(queue.saved.length, 7);
+      final other = OfflineQuranService.reciterOptions[1].key;
+      await queue.select(other, remember: true);
+      expect(prefs.getString('offline_reciter_key'), other);
+      await queue.select(englishRecording, remember: true);
+      expect(prefs.getString('offline_reciter_key'), other);
+    },
+  );
   test(
     'Saved audio persists across restarts, rejects altered bytes and clears selectively',
     () async {
@@ -118,6 +160,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    expect(find.text('Entire Quran'), findsOneWidget);
     await tester.tap(find.byIcon(Icons.download_outlined).first);
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(FilledButton, 'Download'));

@@ -29,6 +29,19 @@ def verify_architectures(names):
             f'Expected a universal Android APK, got {sorted(abis)}')
 
 
+def verify_recitation_catalog(archive):
+    # A release-mode QA build previously discarded these constants even
+    # though debug playback tests passed. Check samples in each AOT image.
+    source = (ROOT / 'lib/services/alafasy_preview.g.dart').read_bytes()
+    pins = re.findall(rb"'([0-9a-f]{64})'", source)
+    require(len(pins) == 6236, 'Incomplete default recitation manifest')
+    for name in archive.namelist():
+        if name.startswith('lib/') and name.endswith('/libapp.so'):
+            image = archive.read(name)
+            require(all(pin in image for pin in (pins[0], pins[len(pins)//2], pins[-1])),
+                    'Missing QA recitation verification data in ' + name)
+
+
 def verify(apk, tools):
     def run(binary, *args):
         return subprocess.check_output(
@@ -47,10 +60,12 @@ def verify(apk, tools):
                   f"versionName='{version[1]}-qa'", "native-code:"):
         require(value in info, 'Missing expected APK metadata ' + value)
     require('application-debuggable' not in info, 'Debuggable artifact')
+    require('android.permission.INTERNET' in info, 'Missing network permission')
     with ZipFile(apk) as archive:
         names = set(archive.namelist())
         prefix = 'assets/flutter_assets/'
         verify_architectures(names)
+        verify_recitation_catalog(archive)
         require(prefix + 'kernel_blob.bin' not in names, 'Expected an AOT APK')
         require(not any(n.endswith(('.jks', '.keystore', '.p12', 'key.properties'))
                         for n in names), 'Unexpected signing material')
@@ -76,7 +91,7 @@ def verify(apk, tools):
         require(set(DIGESTS.values()) <= recordings, 'Missing Azan or chime')
     with apk.open('rb') as stream:
         print('APK SHA-256', hashlib.file_digest(stream, 'sha256').hexdigest())
-    print('Verified QA signature, metadata, ZIP alignment, AOT and packaged content.')
+    print('Verified QA signature, metadata, ZIP alignment, AOT, recitation catalog and packaged content.')
 
 
 if __name__ == '__main__':

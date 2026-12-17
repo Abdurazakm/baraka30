@@ -8,7 +8,7 @@
 
 ## Local QA build
 
-The Android [product flavors](https://docs.flutter.dev/deployment/flavors) separate QA data from production. The `qaRelease` variant uses AOT, R8, resource shrinking and the local Android debug certificate. Its launcher label is **Baraka Test**, ID `app.baraka30.worship.qa`, version `1.0.1-qa` (1007). It exercises release content restrictions. The proposed production ID is `app.baraka30.worship`. Confirm it with the publisher before committing to a listing. Neither ID replaces the old `com.example.baraka30` installation.
+The Android [product flavors](https://docs.flutter.dev/deployment/flavors) separate QA data from production. The `qaRelease` variant uses AOT, R8, resource shrinking and the local Android debug certificate. Its launcher label is **Baraka Test**, ID `app.baraka30.worship.qa`, version `1.0.1-qa` (1008). It permits the internal recitation preview catalog. Check production audio restrictions separately. The proposed production ID is `app.baraka30.worship`. Confirm it with the publisher before committing to a listing. Neither ID replaces the old `com.example.baraka30` installation.
 
 ```powershell
 flutter build apk --flavor qa --release
@@ -27,6 +27,13 @@ Use Python 3.11+ for the APK verifier. Finish other Flutter commands before buil
 4. Confirm unapproved recitation and study content stays unavailable. Verify the local Quran and Hadith library still open.
 
 ### Verified QA update on 16 December 2026
+
+### Mushaf playback in build 1008
+
+1. On a phone with no imported files, hold an ayah, choose a reciter, then hold the ayah and play. Verify that playback starts on the page, that Continue advances to the next ayah and that expanding the mini player opens Listening.
+2. Open Downloads and choose a surah. Pause, resume, and confirm offline availability. Check the estimated size before downloading an entire recording.
+3. Restart offline and replay the same surah with the same reciter. Check that switching to an uncached reciter shows a connection error in the reader. Only explicit personal recording actions should invoke the Android file picker.
+4. Run `flutter test --no-pub tool/verify_recitation.dart` for a live provider check followed by replay with networking blocked.
 
 ### Recording recovery in build 1007
 

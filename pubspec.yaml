@@ -2,7 +2,7 @@ name: baraka30
 description: "Baraka helps readers plan Quran reading, follow prayer times and practise daily Adhkar."
 publish_to: "none"
 
-version: 1.0.1+1007
+version: 1.0.1+1008
 
 environment:
   sdk: ^3.10.7

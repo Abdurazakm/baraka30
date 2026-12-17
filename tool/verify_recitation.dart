@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:baraka30/services/recitation_downloads.dart';
 import 'package:baraka30/services/offline_quran_service.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -56,6 +57,17 @@ void main() {
         expect(bytes.length, recordingSize(item.key, (1, 1)), reason: item.key);
         final replay = await offline.playbackAudio(item.key, 1, 1);
         expect(replay, orderedEquals(bytes), reason: item.key);
+      }
+      const surah = RecitationGroup(AudioScope.surah, 1);
+      final queue = RecitationDownloads(service);
+      addTearDown(queue.dispose);
+      await queue.refresh();
+      await queue.run(surah);
+      expect(queue.problem, isNull);
+      expect(queue.done, 7);
+      for (final v in surah.verses) {
+        final bytes = await offline.playbackAudio(key, v.$1, v.$2);
+        expect(bytes.length, recordingSize(key, v));
       }
       expect(requests, 0);
       await offline.removeSavedVerse(key, (1, 1));
