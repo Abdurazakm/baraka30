@@ -19,7 +19,7 @@ import 'dua_card.dart';
 import 'hands_free.dart';
 
 const _credit =
-    "OpenDua dataset v0.0.5 (https://opendua.org), by Ihsan Labs at the Human Development Fund. Based on Hisn al-Muslim by Sa'id ibn Ali ibn Wahf al-Qahtani. OpenDua editorial text, dataset structure and the recitation by Muhammad Jumah are licensed CC BY 4.0. OpenDua makes no ownership claim over the underlying religious texts.\nhttps://creativecommons.org/licenses/by/4.0/";
+    "OpenDua (https://opendua.org), by Ihsan Labs at the Human Development Fund. Based on Hisn al-Muslim by Sa'id ibn Ali ibn Wahf al-Qahtani. OpenDua editorial text, organization and the recitation by Muhammad Jumah are licensed CC BY 4.0. OpenDua makes no ownership claim over the underlying religious texts.\nhttps://creativecommons.org/licenses/by/4.0/";
 
 Future<void> credits(BuildContext context) => showModalBottomSheet<void>(
   context: context,
@@ -38,7 +38,7 @@ Future<void> credits(BuildContext context) => showModalBottomSheet<void>(
           ),
           const SizedBox(height: 12),
           const SelectableText(
-            'Internal preview · Independent religious and language review pending.\n\n$_credit\n\nRecitation by Muhammad Jumah for OpenDua. Audio v0.0.3 · CC BY 4.0.\n\nBaraka adds short titles, artwork, filters and practice views. Full chapters preserve the edition’s order and variants. A single tap tracks one reading when no repeat count is given. Alternatives are separate choices.\n\nExtra supplications from Fitrahive\n$fitrahiveUrl/selected-dua/en.json\n$fitrahiveUrl/daily-dua/en.json',
+            'Preview · Independent religious and language review pending.\n\n$_credit\n\nRecitation by Muhammad Jumah for OpenDua. Audio · CC BY 4.0.\n\nBaraka adds short titles, artwork, filters and practice views. Full chapters preserve the edition’s order and variants. A single tap tracks one reading when no repeat count is given. Alternatives are separate choices.\n\nExtra supplications from Fitrahive\nSelected dua · Daily dua',
           ),
           ExpansionTile(
             title: Text(interfaceText(context, "Fitrahive · MIT")),
@@ -463,7 +463,7 @@ class _Reader extends State<AdhkarDetailScreen>
   }
 
   String get sourceCredit => c.id >= 136
-      ? 'Fitrahive · $fitrahiveUrl/${c.id == 138 ? "daily-dua" : "selected-dua"}/en.json\n$fitrahiveLicense'
+      ? 'Fitrahive · ${c.id == 138 ? "Daily dua" : "Selected dua"}\n$fitrahiveLicense'
       : _credit;
   Future<void> send(Entry entry, bool share) async {
     final source = sourceCredit;

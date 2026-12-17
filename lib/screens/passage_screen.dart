@@ -1,5 +1,9 @@
 import 'package:baraka30/services/interface_text.dart';
 import '../tafsir/annotated_meaning.dart';
+import '../tafsir/navigation.dart';
+import '../tafsir/reading_widgets.dart';
+import '../services/quran_finder.dart';
+import 'quran_search.dart' show rtlMeaning;
 import '../tafsir/study_tools.dart';
 import '../tafsir/models.dart';
 import '../tafsir/library.dart';
@@ -18,6 +22,8 @@ import 'azkar_screen.dart';
 class PassageScreen extends StatefulWidget {
   final int surah, ayah;
   final bool tafsir;
+  final StudyText? studyText;
+  final StudySection initialSection;
   final String? initialWork, initialEdition;
   final TafsirRepository Function()? repositoryFactory;
   final SharedPreferences prefs;
@@ -29,6 +35,8 @@ class PassageScreen extends StatefulWidget {
     required this.prefs,
     required this.language,
     this.tafsir = false,
+    this.studyText,
+    this.initialSection = StudySection.tafsir,
     this.initialWork,
     this.initialEdition,
     this.repositoryFactory,
@@ -45,16 +53,73 @@ class _PassageState extends State<PassageScreen>
   late int size = (widget.prefs.getInt('passage.font') ?? 19).clamp(16, 32);
   String get ref => '$chapter:$verse';
   String get code => language == QuranLanguage.amharic ? 'am' : 'en';
-  bool references = false;
+  late StudySection section = widget.initialSection;
+  SectionMarks get marks => SectionMarks(widget.prefs, ref);
+  bool get primary => tafsir && section == StudySection.tafsir;
+  String? meaning(Ayah target) => widget.studyText?.language == language
+      ? widget.studyText!.meaning((target.surah, target.verse))
+      : bundledMeaning(language, target.surah, target.verse);
+  void top() {
+    if (scroll.hasClients) scroll.jumpTo(0);
+  }
+
+  bool get usesReports =>
+      section == StudySection.related || section == StudySection.hadith;
+
+  void select(StudySection value) {
+    top();
+    setState(() {
+      section = value;
+      tafsir = true;
+    });
+    if (study.ayah != (surah: chapter, verse: verse) ||
+        (!study.loading && study.catalog.isEmpty && !study.failed)) {
+      study.load(
+        target: (surah: chapter, verse: verse),
+        scholar: widget.prefs.getString('study.tafsir.$ref'),
+      );
+    }
+    if (usesReports) study.references();
+  }
+
+  Future<void> toggle(bool highlight) async {
+    final ok = await marks.toggle(section, highlight: highlight);
+    if (!mounted) return;
+    if (!ok) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Could not save section')));
+    }
+    setState(() {});
+  }
+
+  void switchWork(String work) {
+    if (study.work == work) return;
+    if (primary ||
+        section == StudySection.scholars ||
+        section == StudySection.related) {
+      top();
+    }
+    study.load(scholar: work);
+  }
+
   late final study = StudyController(
     widget.repositoryFactory?.call() ?? TafsirRepository(),
     (surah: chapter, verse: verse),
-    code == 'en' ? 'english' : 'amharic',
+    widget.prefs.getString('study.tafsir.$ref.language') ?? language.name,
     initialEdition: widget.initialEdition,
   );
   void refresh() {
     if (!mounted) return;
-    if (!study.loading &&
+    if (tafsir &&
+        study.ayah == (surah: chapter, verse: verse) &&
+        study.selected != null &&
+        widget.prefs.getString('study.tafsir.$ref.language') !=
+            study.preferred) {
+      widget.prefs.setString('study.tafsir.$ref.language', study.preferred);
+    }
+    if (tafsir &&
+        !study.loading &&
         study.works.contains(study.work) &&
         study.ayah == (surah: chapter, verse: verse) &&
         widget.prefs.getString('study.tafsir.$ref') != study.work) {
@@ -63,25 +128,13 @@ class _PassageState extends State<PassageScreen>
     setState(() {});
   }
 
-  void showStudy(bool related) {
-    setState(() {
-      tafsir = true;
-      references = related;
-    });
-    if (!study.loading &&
-        (study.catalog.isEmpty ||
-            study.ayah != (surah: chapter, verse: verse))) {
-      study.load(target: (surah: chapter, verse: verse));
-    }
-    if (related) study.references();
-  }
-
   final scroll = ScrollController();
   @override
   void initState() {
     super.initState();
     study.addListener(refresh);
     if (tafsir) {
+      if (usesReports) study.references();
       study.load(
         scholar:
             widget.initialWork ?? widget.prefs.getString('study.tafsir.$ref'),
@@ -98,7 +151,7 @@ class _PassageState extends State<PassageScreen>
   }
 
   void move(int delta) {
-    final range = tafsir && !references ? study.selected?.range : null;
+    final range = primary ? study.selected?.range : null;
     var target = range == null
         ? verse
         : delta < 0
@@ -119,14 +172,16 @@ class _PassageState extends State<PassageScreen>
     if (tafsir || study.loading) {
       study.load(target: (surah: chapter, verse: verse));
     }
-    if (references && tafsir) study.loadMuslim();
+    if (usesReports && tafsir) study.references();
     scroll.jumpTo(0);
   }
 
   Future<void> tool(String name) async {
     final key = (surah: chapter, verse: verse);
     final reading = study.selected;
-    if (name == 'words') {
+    if (name == 'previous' || name == 'next') {
+      move(name == 'previous' ? -1 : 1);
+    } else if (name == 'words') {
       await Navigator.push(
         context,
         MaterialPageRoute(
@@ -162,16 +217,17 @@ class _PassageState extends State<PassageScreen>
         setState(() {
           chapter = result.surah;
           verse = result.verse;
-          references = false;
+          section = StudySection.tafsir;
         });
         widget.prefs.setString('reader.studied', ref);
         scroll.jumpTo(0);
       }
+      study.invalidate();
       study.choose(reading);
       study.load(target: result ?? key);
     } else if (study.works.contains(name)) {
       setState(() {
-        references = false;
+        section = StudySection.tafsir;
         tafsir = true;
       });
       study.load(scholar: name, target: key);
@@ -188,9 +244,28 @@ class _PassageState extends State<PassageScreen>
   Widget build(BuildContext context) {
     String t(String en, String am) => words(context, en, am);
 
-    final languageName = code == 'en' ? 'English' : 'አማርኛ';
+    final languageName = language == QuranLanguage.amharic
+        ? 'አማርኛ'
+        : '${language.name[0].toUpperCase()}${language.name.substring(1)}';
+    final ayah = (surah: chapter, verse: verse);
+    final scheme = Theme.of(context).colorScheme;
+    final isMeaning = !tafsir || section == StudySection.meaning;
+    final hasTranslation = meaning(ayah);
+    // Translation choices are independent of the selected scholar. A
+    // quarantined verse must not offer a switch to an empty translation.
+    final translations = <QuranLanguage>[
+      if (isMeaning)
+        for (final lang in QuranLanguage.values)
+          if (widget.studyText?.language == lang
+              ? widget.studyText!.meaning((chapter, verse)) != null
+              : Quran.isLoaded(lang) &&
+                    bundledMeaning(lang, chapter, verse) != null)
+            lang,
+    ];
+    final width = MediaQuery.sizeOf(context).width;
+    final compact = MediaQuery.sizeOf(context).height < 430;
     final theme = Theme.of(context);
-    final range = tafsir && !references ? study.selected?.range : null;
+    final range = primary ? study.selected?.range : null;
     final canBack = chapter > 1 || (range?.$1 ?? verse) > 1;
     final canNext =
         chapter < 114 ||
@@ -198,6 +273,8 @@ class _PassageState extends State<PassageScreen>
     final body = TextStyle(height: 1.65, fontSize: size.toDouble());
     final paper = Paper.automatic(context);
     final extra = {
+      if (compact && canBack) 'previous': t('Previous', 'ቀዳሚ'),
+      if (compact && canNext) 'next': t('Next', 'ቀጣይ'),
       'words': t('Word study', 'የቃላት ጥናት'),
       if (tafsir && study.selected != null) ...{
         if (study.catalog.length > 1)
@@ -220,7 +297,14 @@ class _PassageState extends State<PassageScreen>
         backgroundColor: paper.background,
         systemOverlayStyle: paper.system,
         titleSpacing: 4,
-        title: FittedBox(fit: BoxFit.scaleDown, child: Text(ref)),
+        title: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            width < 400
+                ? ref
+                : '${surahTitle(context, Quran.getSurah(chapter))} · $ref',
+          ),
+        ),
         actions: [
           IconButton(
             tooltip: t('Personal note', 'የግል ማስታወሻ'),
@@ -256,186 +340,207 @@ class _PassageState extends State<PassageScreen>
         ],
       ),
       body: SafeArea(
-        child: ListView(
-          controller: scroll,
-          padding: EdgeInsets.symmetric(
-            horizontal: ((MediaQuery.sizeOf(context).width - 680) / 2).clamp(
-              20,
-              double.infinity,
-            ),
-            vertical: 12,
-          ),
-          children: [
-            Wrap(
-              spacing: 8,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 740),
+            child: Column(
               children: [
-                ChoiceChip(
-                  showCheckmark: false,
-                  label: Text(t('Meaning', 'ትርጉም')),
-                  selected: !tafsir,
-                  onSelected: (_) => setState(() => tafsir = false),
-                ),
-                ChoiceChip(
-                  showCheckmark: false,
-                  label: Text(t('Tafsir', 'ተፍሲር')),
-                  selected: tafsir && !references,
-                  onSelected: (_) => showStudy(false),
-                ),
-                ChoiceChip(
-                  showCheckmark: false,
-                  label: Text(t('Verses & Hadith', 'አንቀጾችና ሐዲስ')),
-                  selected: tafsir && references,
-                  onSelected: (_) => showStudy(true),
+                if (tafsir) ...[
+                  ScholarBar(study: study, select: switchWork),
+                  SectionBar(
+                    section: section,
+                    marks: marks,
+                    select: select,
+                    toggle: toggle,
+                  ),
+                  const Divider(height: 1),
+                ],
+                Expanded(
+                  child: StudyBody(
+                    key: ValueKey((
+                      ref,
+                      tafsir,
+                      section,
+                      section == StudySection.scholars ? study.work : null,
+                    )),
+                    study: study,
+                    section: tafsir ? section : StudySection.meaning,
+                    size: size.toDouble(),
+                    scroll: scroll,
+                    highlighted: tafsir && marks.has(section, highlight: true),
+                    meaning: meaning,
+                    tools: () => tool('words'),
+                    select: select,
+                    open: (target) => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => PassageScreen(
+                          surah: target.surah,
+                          ayah: target.verse,
+                          prefs: widget.prefs,
+                          language: language,
+                          studyText: widget.studyText,
+                          initialWork: study.work,
+                          tafsir: true,
+                          repositoryFactory: widget.repositoryFactory,
+                        ),
+                      ),
+                    ),
+                    leading: [
+                      if (!tafsir ||
+                          section == StudySection.meaning ||
+                          primary ||
+                          section == StudySection.related)
+                        Wrap(
+                          spacing: 8,
+                          children: [
+                            ChoiceChip(
+                              showCheckmark: false,
+                              label: Text(t('Meaning', 'ትርጉም')),
+                              selected: isMeaning,
+                              onSelected: (_) => select(StudySection.meaning),
+                            ),
+                            ChoiceChip(
+                              showCheckmark: false,
+                              label: Text(t('Tafsir', 'ተፍሲር')),
+                              selected: primary,
+                              onSelected: (_) => select(StudySection.tafsir),
+                            ),
+                            ChoiceChip(
+                              showCheckmark: false,
+                              label: Text(t('Verses & Hadith', 'አንቀጾችና ሐዲስ')),
+                              selected:
+                                  tafsir && section == StudySection.related,
+                              onSelected: (_) => select(StudySection.related),
+                            ),
+                          ],
+                        ),
+                      if (translations.isNotEmpty)
+                        DropdownButton<QuranLanguage>(
+                          isExpanded: true,
+                          hint: Text(t('Select a translation', 'ትርጉም ይምረጡ')),
+                          value: translations.contains(language)
+                              ? language
+                              : null,
+                          items: [
+                            for (final lang in translations)
+                              DropdownMenuItem(
+                                value: lang,
+                                child: Text(
+                                  lang == QuranLanguage.english
+                                      ? interfaceText(context, 'English')
+                                      : lang == QuranLanguage.amharic
+                                      ? 'አማርኛ'
+                                      : lang.name,
+                                ),
+                              ),
+                          ],
+                          onChanged: (v) {
+                            if (v != null) setState(() => language = v);
+                          },
+                        ),
+                      const SizedBox(height: 10),
+                      Text(
+                        '${surahTitle(context, Quran.getSurah(chapter))} · $ref',
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          color: scheme.primary,
+                        ),
+                      ),
+                      SelectableText(
+                        arabicVerse((chapter, verse)),
+                        textDirection: TextDirection.rtl,
+                        style: TextStyle(
+                          fontFamily: 'Uthmanic',
+                          fontSize: size + 9.0,
+                          height: 1.8,
+                        ),
+                      ),
+                      if (isMeaning) ...[
+                        SourcePill('$languageName · $ref'),
+                        Text(
+                          t(
+                            'Preview · Translator attribution pending review',
+                            'የሙከራ ስሪት · የተርጓሚው ስም በማጣራት ላይ ነው',
+                          ),
+                          style: theme.textTheme.bodySmall,
+                        ),
+                        const SizedBox(height: 12),
+                        SelectableText(
+                          hasTranslation ??
+                              t('Meaning unavailable', 'ትርጉም አይገኝም'),
+                          textDirection: rtlMeaning(language)
+                              ? TextDirection.rtl
+                              : TextDirection.ltr,
+                          style: body,
+                        ),
+                        if (language == QuranLanguage.english ||
+                            language == QuranLanguage.amharic)
+                          AnnotatedMeaning(
+                            key: ValueKey((ref, code)),
+                            repository: study.repository,
+                            ayah: ayah,
+                            amharic: code == 'am',
+                            style: body,
+                          ),
+                      ] else if (hasTranslation != null &&
+                          (primary || section == StudySection.lessons)) ...[
+                        const SizedBox(height: 8),
+                        Text(
+                          hasTranslation,
+                          textDirection: rtlMeaning(language)
+                              ? TextDirection.rtl
+                              : TextDirection.ltr,
+                          style: body,
+                        ),
+                        Text(
+                          '$languageName · Preview',
+                          style: theme.textTheme.labelSmall,
+                        ),
+                      ],
+                      const Divider(height: 24),
+                    ],
+                    trailing: [
+                      if (widget.prefs.getString('note.$ref') case final note?)
+                        Card(
+                          child: ListTile(
+                            title: Text(
+                              '${t("Personal note", "የግል ማስታወሻ")} · $ref',
+                            ),
+                            subtitle: Text(note),
+                          ),
+                        ),
+                    ],
+                    deep: tafsir,
+                  ),
                 ),
               ],
             ),
-            if (!tafsir)
-              DropdownButton<QuranLanguage>(
-                isExpanded: true,
-                value: language,
-                items: [
-                  DropdownMenuItem(
-                    value: QuranLanguage.english,
-                    child: Text(interfaceText(context, "English")),
+          ),
+        ),
+      ),
+      bottomNavigationBar: compact
+          ? null
+          : SafeArea(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Flexible(
+                    child: TextButton.icon(
+                      onPressed: canBack ? () => move(-1) : null,
+                      icon: const Icon(Icons.arrow_back),
+                      label: Text(t('Previous', 'ቀዳሚ')),
+                    ),
                   ),
-                  DropdownMenuItem(
-                    value: QuranLanguage.amharic,
-                    child: Text('አማርኛ'),
+                  Flexible(
+                    child: TextButton.icon(
+                      onPressed: canNext ? () => move(1) : null,
+                      icon: const Icon(Icons.arrow_forward),
+                      label: Text(t('Next', 'ቀጣይ')),
+                    ),
                   ),
                 ],
-                onChanged: (v) {
-                  if (v != null) setState(() => language = v);
-                },
-              ),
-            LayoutBuilder(
-              builder: (context, box) {
-                final arabic = Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    const SizedBox(height: 14),
-                    Text(
-                      surahTitle(context, Quran.getSurah(chapter)),
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        color: theme.colorScheme.primary,
-                        letterSpacing: .4,
-                      ),
-                    ),
-                    SelectableText(
-                      Quran.getVerse(
-                        surahNumber: chapter,
-                        verseNumber: verse,
-                      ).text,
-                      textDirection: TextDirection.rtl,
-                      style: TextStyle(
-                        fontFamily: 'Uthmanic',
-                        fontSize: size + 9.0,
-                        height: 1.8,
-                      ),
-                    ),
-                  ],
-                );
-                final commentary = Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (tafsir)
-                      ...studyBody(
-                        context,
-                        study,
-                        references,
-                        size.toDouble(),
-                        (target) {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => PassageScreen(
-                                surah: target.surah,
-                                ayah: target.verse,
-                                prefs: widget.prefs,
-                                language: language,
-                                tafsir: true,
-                              ),
-                            ),
-                          );
-                        },
-                      )
-                    else ...[
-                      Text(
-                        interfaceText(context, "{v0} · quran_flutter 1.0.3", [
-                          languageName,
-                        ]),
-                        style: theme.textTheme.titleMedium,
-                      ),
-                      Text(
-                        t(
-                          'Preview · Translator attribution pending review',
-                          'የሙከራ ስሪት · የተርጓሚው ስም በማጣራት ላይ ነው',
-                        ),
-                        style: theme.textTheme.bodySmall,
-                      ),
-                      const SizedBox(height: 12),
-                      SelectableText(
-                        bundledMeaning(language, chapter, verse) ??
-                            t('Meaning unavailable', 'ትርጉም አይገኝም'),
-                        style: body,
-                      ),
-                      AnnotatedMeaning(
-                        key: ValueKey((ref, code)),
-                        repository: study.repository,
-                        ayah: (surah: chapter, verse: verse),
-                        amharic: code == 'am',
-                        style: body,
-                      ),
-                    ],
-                  ],
-                );
-                if (box.maxWidth >= 740 &&
-                    MediaQuery.textScalerOf(context).scale(16) < 24) {
-                  return Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(flex: 6, child: commentary),
-                      const SizedBox(width: 24),
-                      Expanded(flex: 5, child: arabic),
-                    ],
-                  );
-                }
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [arabic, const Divider(height: 36), commentary],
-                );
-              },
-            ),
-            if (widget.prefs.getString('note.$ref') case final note?)
-              Card(
-                child: ListTile(
-                  title: Text('${t('Personal note', 'የግል ማስታወሻ')} · $ref'),
-                  subtitle: Text(note),
-                ),
-              ),
-          ],
-        ),
-      ),
-      bottomNavigationBar: SafeArea(
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Flexible(
-              child: TextButton.icon(
-                onPressed: canBack ? () => move(-1) : null,
-                icon: const Icon(Icons.arrow_back),
-                label: Text(t('Previous', 'ቀዳሚ')),
               ),
             ),
-            Flexible(
-              child: TextButton.icon(
-                onPressed: canNext ? () => move(1) : null,
-                icon: const Icon(Icons.arrow_forward),
-                label: Text(t('Next', 'ቀጣይ')),
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

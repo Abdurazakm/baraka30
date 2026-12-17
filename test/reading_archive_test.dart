@@ -36,6 +36,18 @@ void main() {
       );
       await ReadingArchive.merge(p, incoming);
       await ReadingArchive.merge(p, incoming);
+      final marks = ReadingArchive.parse(
+        ReadingArchive.encode({
+          'study.sections.1:1': ['mark.tafsir', 'save.hadith'],
+        }),
+        {'1:1'},
+        {},
+      );
+      await ReadingArchive.merge(p, marks);
+      expect(ReadingArchive.snapshot(p)['study.sections.1:1'], [
+        'mark.tafsir',
+        'save.hadith',
+      ]);
       expect(p.getInt('quran_bookmark'), 15);
       expect(p.getString('note.1:1'), 'keep');
       expect(p.getString('note.1:2'), 'new');
@@ -51,6 +63,12 @@ void main() {
         {'prayer.city': 'Riyadh'},
         {'quran_bookmark': 605},
         {'note.1:9': 'unknown'},
+        {
+          'study.sections.1:9': ['mark.lessons'],
+        },
+        {
+          'study.sections.1:1': ['save.unknown'],
+        },
         {
           'adhkar.saved': ['unknown'],
         },

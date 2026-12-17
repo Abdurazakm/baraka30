@@ -1,3 +1,4 @@
+import '../widgets/reference_link.dart';
 import 'package:baraka30/services/interface_text.dart';
 import 'package:flutter/material.dart';
 import 'azkar_screen.dart';
@@ -18,24 +19,24 @@ class SourceStatus extends StatelessWidget {
         Icons.history_edu,
         t('Seerah & Islamic history', 'ሲራና የእስልምና ታሪክ'),
         'A chronological study guide with 36 English stories, condensed Arabic and Amharic drafts and 72 short studies. Related sources support particular details. Historical reports vary in strength. Scholarly and translation reviews are pending. Listening uses an installed Android voice when there is no licensed recording.',
-        'Ibn Hisham · al-Sirah al-Nabawiyyah, recension of Ibn Ishaq. Ibn Kathir · al-Bidayah wa al-Nihayah.\nArabic text comparison for cross-references · https://github.com/fawazahmed0/hadith-api',
+        'Ibn Hisham · al-Sirah al-Nabawiyyah, recension of Ibn Ishaq. Ibn Kathir · al-Bidayah wa al-Nihayah.\nArabic text comparison · Fawaz Ahmed\nhttps://github.com/fawazahmed0/hadith-api',
       ),
       (
         Icons.library_books,
         t('Hadith', 'ሐዲስ'),
-        'Al-Bukhari and Muslim, Riyad as-Salihin and the Forty by al-Nawawi. Arabic and English via AhmedBaset / hadith-json. Internal numbers differ from print editions. Grading and permission review pending.',
+        'Al-Bukhari and Muslim, Riyad as-Salihin and the Forty by al-Nawawi. Arabic and English via AhmedBaset. Hadith numbers may differ from print editions. Grading and permission review pending.',
         'https://github.com/AhmedBaset/hadith-json',
       ),
       (
         Icons.calendar_month,
         t('Calendar', 'የቀን መቁጠሪያ'),
-        'Umm al-Qura calendar table via the hijri package. Local adjustment ±2 days. Night of Decree search · Bukhari 2017',
+        'Umm al-Qura calendar. You can adjust dates by up to two days. Night of Decree search · Bukhari 2017',
         'https://pub.dev/packages/hijri',
       ),
       (
         Icons.auto_stories,
         'Tafsir',
-        'Spa5k tafsir-api v1.2.3 · open Offline downloads for individual editions, language and source.',
+        'Spa5k · open Offline downloads for individual editions, language and source.',
         'https://github.com/spa5k/tafsir_api',
       ),
       (
@@ -60,8 +61,8 @@ class SourceStatus extends StatelessWidget {
         Icons.headphones,
         t('Quran recitation', 'የቁርአን ንባብ'),
         t(
-          'EveryAyah · Eight reciters and English by Ibrahim Walk. Verified against Maqra checksums before saving and playing offline. Independent review and rights pending.',
-          'ሚሻሪ ራሺድ አላፋሲ · EveryAyah 128 kbps። ግምገማና ፈቃድ ይጠበቃሉ።',
+          'EveryAyah · Eight reciters and English by Ibrahim Walk. Recordings are checked against Maqra before you save or play them. Independent review and rights pending.',
+          'ሚሻሪ ራሺድ አላፋሲ · EveryAyah። ግምገማና ፈቃድ ይጠበቃሉ።',
         ),
         'https://everyayah.com/\nhttps://huggingface.co/datasets/maqra-project/mishari-alafasy-128kbps',
       ),
@@ -69,7 +70,7 @@ class SourceStatus extends StatelessWidget {
         Icons.translate,
         t('Meanings and Tafsir', 'ትርጉም እና ተፍሲር'),
         t(
-          'Bundled meanings are previews from quran_flutter 1.0.3. Attribution is under review. No Ibn Kathir edition has been approved.',
+          'The translations included here are still under review. No Ibn Kathir edition has been approved.',
           'ትርጉሞች የሙከራ ናቸው። የኢብን ከሲር ተፍሲር ገና አልጸደቀም።',
         ),
         'https://pub.dev/packages/quran_flutter/versions/1.0.3',
@@ -105,7 +106,7 @@ class SourceStatus extends StatelessWidget {
         Icons.headphones_outlined,
         t('Quran audio', 'የቁርአን ድምፅ'),
         t(
-          'EveryAyah · Arabic and English editions. Maqra file hashes checked during preview playback. Rights and independent listening review pending.',
+          'EveryAyah · Arabic and English editions. Recordings are checked against Maqra before playback. Rights and independent listening review pending.',
           'Alafasy · EveryAyah · የድምፅ ግምገማ ይጠበቃል።',
         ),
         'https://huggingface.co/datasets/maqra-project/mishari-alafasy-128kbps',
@@ -114,7 +115,7 @@ class SourceStatus extends StatelessWidget {
         Icons.subtitles_outlined,
         t('Word timings', 'የቃል ጊዜ'),
         t(
-          'cpfair/quran-align · CC BY 4.0 · Alafasy 128 kbps. Filtered single-word intervals for internal review. Automatic alignment can be inaccurate.',
+          'cpfair/quran-align · CC BY 4.0 · Alafasy. Highlighting may not always match the recitation.',
           'cpfair/quran-align · CC BY 4.0 · የሙከራ ጊዜያት',
         ),
         'https://github.com/cpfair/quran-align/releases/tag/release-2016-11-24',
@@ -136,7 +137,7 @@ class SourceStatus extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           children: [
             Text(
-              t('Internal preview', 'የሙከራ ስሪት'),
+              t('Preview', 'የሙከራ ስሪት'),
               style: Theme.of(context).textTheme.headlineSmall,
             ),
             Text(
@@ -188,7 +189,7 @@ class SourceStatus extends StatelessWidget {
                           Text(
                             interfaceText(
                               context,
-                              "Leave private information out. Choose a recipient in the Android share sheet.",
+                              "Leave out private details. Choose who to send your report to next.",
                             ),
                           ),
                         ],
@@ -223,7 +224,13 @@ class SourceStatus extends StatelessWidget {
                   title: Text(interfaceText(context, title)),
                   subtitle: Text(interfaceText(context, body)),
                   childrenPadding: const EdgeInsets.all(16),
-                  children: [SelectableText(link)],
+                  children: [
+                    for (final line in link.split('\n'))
+                      if (line.startsWith('https://'))
+                        ReferenceLink(line)
+                      else
+                        SelectableText(line),
+                  ],
                 ),
               ),
           ],

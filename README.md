@@ -6,7 +6,7 @@ Baraka is a Flutter app for daily Quran reading, prayer, Adhkar and Islamic stud
 
 ## Quran study and offline listening
 
-Long-press an ayah and select **Deep Tafsir**. The work selector keeps the same ayah when switching between Ibn Kathir, Al-Tabari, As-Sa'di, Al-Jalalayn and Al-Qurtubi. **Offline downloads → Tafsir** shows edition sources, available languages, saved chapter coverage and import controls. [Study sources and file format](lib/tafsir/README.md) explain the review status and how to use permitted private copies. Unreviewed remote editions remain unavailable in release builds.
+Long-press an ayah and select **Deep Tafsir**. Tap the numbered heading to open meaning, revelation context, primary Tafsir, scholarly commentary, Hadith, related verses or practical lessons. Bookmarked and highlighted sections reopen from **Saved & notes**. The pinned work selector keeps the same ayah when switching between Ibn Kathir, Al-Tabari, As-Sa'di, Al-Jalalayn and Al-Qurtubi. **Offline downloads → Tafsir** shows edition sources, available languages, and saved chapter coverage. Download, update or remove provider chapters there. [Study sources](lib/tafsir/README.md) explain edition provenance and review status. Unreviewed remote editions remain unavailable in production.
 
 In **Baraka Test** on Android, long-press an ayah and choose **Play Audio** or **Continue audio from here** to listen in the Mushaf. Use **Reciter** to change the voice. **Player** or the mini player’s title opens the full Listening screen.
 

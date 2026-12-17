@@ -67,7 +67,13 @@ class ReadingArchive {
     }
   }
 
+  static const _sectionPrefix = 'study.sections.';
+  static final _section = RegExp(
+    r'^(save|mark)\.(meaning|revelation|tafsir|scholars|hadith|related|lessons)$',
+  );
   static bool _extra(String k) =>
+      (k.startsWith(_sectionPrefix) &&
+          _ref.hasMatch(k.substring(_sectionPrefix.length))) ||
       k == KhatmahStore.key ||
       k == KhatmahStore.historyKey ||
       pageLists.contains(k) ||
@@ -110,6 +116,13 @@ class ReadingArchive {
       return false;
     }
     final a = v.cast<String>();
+    if (k.startsWith(_sectionPrefix)) {
+      return refs.contains(k.substring(_sectionPrefix.length)) &&
+          a.isNotEmpty &&
+          a.length <= 14 &&
+          a.toSet().length == a.length &&
+          a.every(_section.hasMatch);
+    }
     if (k == 'seerah.episodes' || k == 'seerah.stars') {
       return a.length <= 108 &&
           a.toSet().length == a.length &&
@@ -268,7 +281,9 @@ class ReadingArchive {
   ) {
     final result = <String, Object>{};
     for (final e in incoming.entries) {
-      if (lists.contains(e.key) || marks.contains(e.key)) {
+      if (lists.contains(e.key) ||
+          marks.contains(e.key) ||
+          e.key.startsWith(_sectionPrefix)) {
         final old = local[e.key] as List<String>? ?? [];
         final merged = {...old, ...e.value as List<String>};
         if (merged.length > old.length) result[e.key] = merged.toList();

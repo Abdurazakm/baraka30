@@ -78,7 +78,7 @@ class _BooksPanelState extends State<OfflineBooksPanel> {
           Text(
             interfaceText(
               context,
-              "Optional local copies are extracted from this app version and checked before use. Removing copies frees their storage. The built-in editions remain readable offline.",
+              "You can remove extra copies to free up space. The original books will still be available offline.",
             ),
           ),
           for (int i = 0; i < 3; i++)

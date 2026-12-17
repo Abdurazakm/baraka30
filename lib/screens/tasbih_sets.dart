@@ -1,3 +1,4 @@
+import '../widgets/reference_link.dart';
 import 'package:baraka30/services/interface_text.dart';
 import 'package:flutter/material.dart';
 import '../data/tasbih.dart';
@@ -31,7 +32,7 @@ Future<void> showReferences(
           Text(
             words(
               ctx,
-              'Internal preview. Arabic, pronunciation aids and counts await independent review. Personal targets are your own choices.',
+              'Preview. Arabic, pronunciation aids and counts await independent review. Personal targets are your own choices.',
               'የሙከራ ስሪት። ጽሑፍና ቁጥሮች ግምገማ ይጠብቃሉ። የግል ግቦች የራስዎ ምርጫ ናቸው።',
             ),
           ),
@@ -47,11 +48,11 @@ Future<void> showReferences(
           const Divider(),
           Text(
             interfaceText(context, "Fitrahive · {v0} · #{v1}", [
-              phrase.group,
+              phrase.group.replaceAll('-', ' '),
               int.parse(phrase.index) + 1,
             ]),
           ),
-          SelectableText(phrase.origin),
+          ReferenceLink(phrase.origin),
           ExpansionTile(
             title: Text(interfaceText(context, "Fitrahive · MIT")),
             children: const [SelectableText(fitrahiveLicense)],

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'package:crypto/crypto.dart';
 import 'dart:io';
 import 'package:baraka30/widgets/reader_overlay.dart';
 import 'package:baraka30/widgets/edition_page.dart';
@@ -92,27 +93,26 @@ void main() {
       const ayah = (surah: 1, verse: 1);
       final slow = Completer<http.Response>();
       final started = Completer<void>();
+      final catalog = jsonEncode([
+        for (final (slug, lang) in [
+          ('en-tafisr-ibn-kathir', 'english'),
+          ('ar-tafsir-ibn-kathir', 'arabic'),
+          ('ur-tafseer-ibn-e-kaseer', 'urdu'),
+          ('ar-tafsir-al-tabari', 'arabic'),
+          ('fr-tafsir-as-saadi', 'persian'),
+        ])
+          {
+            'slug': slug,
+            'language_name': lang,
+            'name': slug,
+            'source': 'fixture',
+          },
+      ]);
+      final digest = sha256.convert(utf8.encode(catalog)).toString();
       final client = MockClient((req) async {
         final path = req.url.path;
         if (path.endsWith('editions.json')) {
-          return http.Response(
-            jsonEncode([
-              for (final (slug, lang) in [
-                ('en-tafisr-ibn-kathir', 'english'),
-                ('ar-tafsir-ibn-kathir', 'arabic'),
-                ('ur-tafseer-ibn-e-kaseer', 'urdu'),
-                ('ar-tafsir-al-tabari', 'arabic'),
-                ('fr-tafsir-as-saadi', 'persian'),
-              ])
-                {
-                  'slug': slug,
-                  'language_name': lang,
-                  'name': slug,
-                  'source': 'fixture',
-                },
-            ]),
-            200,
-          );
+          return http.Response(catalog, 200);
         }
         if (path.contains('ur-tafseer')) return http.Response('', 404);
         if (path.contains('ar-tafsir-ibn')) {
@@ -130,7 +130,11 @@ void main() {
           200,
         );
       });
-      final repo = TafsirRepository(client: client, directory: dir);
+      final repo = TafsirRepository(
+        client: client,
+        directory: dir,
+        catalogDigest: digest,
+      );
       final state = StudyController(repo, ayah, 'english');
       addTearDown(state.dispose);
       await state.load();
@@ -144,6 +148,7 @@ void main() {
       await pending;
       expect(state.languages, ['persian']);
       final offline = TafsirRepository(
+        catalogDigest: digest,
         directory: dir,
         client: MockClient((_) async => fail('cache missed')),
       );

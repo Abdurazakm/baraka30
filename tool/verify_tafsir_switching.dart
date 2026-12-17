@@ -24,6 +24,41 @@ void main() {
         client: MockClient((_) async => fail('Unexpected network request')),
       );
       addTearDown(offline.close);
+      const passage = (surah: 2, verse: 158);
+      for (final slug in [
+        'en-tafsir-al-mukhtasar',
+        'en-asbab-al-nuzul-by-al-wahidi',
+        'tadabbur-wa-amal',
+      ]) {
+        final edition = catalog.singleWhere((e) => e.slug == slug);
+        final value = await repo.read(edition, passage);
+        expect(value?.saved, isTrue, reason: slug);
+        expect(
+          (await offline.savedReading(edition, passage))?.text,
+          value!.text,
+        );
+        expect(
+          value.paragraphs.join(' '),
+          value.text.replaceAll(RegExp(r'\s+'), ' ').trim(),
+        );
+      }
+      for (final muslim in [false, true]) {
+        final rows = (await repo.collection(muslim: muslim))!;
+        final cached = await offline.collection(
+          muslim: muslim,
+          cacheOnly: true,
+        );
+        expect(cached, rows);
+        for (final r in rows) {
+          final arabic = repo.original(r.number, muslim: muslim);
+          if (!muslim && const {4569, 4669, 4913}.contains(r.number)) {
+            expect(arabic, isNull);
+          } else {
+            expect(arabic, isNotEmpty, reason: 'Missing original ${r.number}');
+          }
+          expect(offline.original(r.number, muslim: muslim), arabic);
+        }
+      }
       for (final entry in Edition.core) {
         final edition = catalog.singleWhere((e) => e.slug == entry.slug);
         expect(edition.work, entry.work);

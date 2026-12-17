@@ -325,7 +325,7 @@ class _ComparisonState extends State<StudyComparison> {
                                           PopupMenuItem(
                                             value: r,
                                             child: Text(
-                                              '${r.edition.label} · ${r.edition.slug}',
+                                              '${r.edition.label} · ${r.edition.title}',
                                             ),
                                           ),
                                       ],

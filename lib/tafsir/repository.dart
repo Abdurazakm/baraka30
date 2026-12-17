@@ -1,9 +1,11 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 import 'package:quran_flutter/quran_flutter.dart';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show appFlavor;
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 import '../services/download_integrity.dart';
@@ -12,7 +14,7 @@ import 'models.dart';
 
 Object? _decodeStudyBytes((Uint8List, bool, String) input) {
   final (bytes, plain, id) = input;
-  if (!kDebugMode || approvedDigests.containsKey(id)) {
+  if (!TafsirRepository._canPreview(id) || approvedDigests.containsKey(id)) {
     checkResource(id, bytes);
   }
   if (withdrawnDigests.isNotEmpty &&
@@ -24,11 +26,28 @@ Object? _decodeStudyBytes((Uint8List, bool, String) input) {
 }
 
 class TafsirRepository {
-  TafsirRepository({http.Client? client, Directory? directory})
-    : _client = client ?? http.Client(),
-      _directory = directory;
+  TafsirRepository({
+    http.Client? client,
+    Directory? directory,
+    this.catalogDigest =
+        'f02c69bc447c7e1c6d388db27606ff83bc909cc269c22d565a109dfb9d747b06',
+  }) : _client = client ?? http.Client(),
+       _directory = directory;
+  // The digest identifies the exact edition metadata at [revision].
+  // It is separate from independent review of the text and usage rights.
+  final String catalogDigest;
   final http.Client _client;
   final Directory? _directory;
+  // QA may preview the pinned Tafsir and Hadith editions. Production
+  // still requires independent approval, even for cached responses.
+  static const preview = kDebugMode || appFlavor == 'qa';
+  static bool _canPreview(String id) =>
+      kDebugMode ||
+      (preview &&
+          (id.startsWith('study/$_base/') ||
+              id.startsWith('study/fawazahmed0/hadith-api@')));
+
+  static const revision = 'b6d01854b1b2e019e66cdaef6132e25521ee86f2';
   static const version = 'v1.2.3';
   static const _base = 'spa5k/tafsir_api@$version/tafsir';
   static const _hadith =
@@ -41,7 +60,7 @@ class TafsirRepository {
   static final _chapterRevision = <String, int>{};
   final _seenRevision = <String, int>{};
   static bool get catalogAvailable =>
-      kDebugMode || resourceAvailable('study/$_base/editions.json');
+      preview || resourceAvailable('study/$_base/editions.json');
   String _chapterPath(Edition edition, int surah) =>
       '$_base/${edition.slug}/$surah.json';
   Future<Map<int, String>?> chapter(
@@ -89,101 +108,28 @@ class TafsirRepository {
   }
 
   static bool canDownload(Edition ed, int? chapter) {
-    if (kDebugMode) return true;
+    if (preview) return true;
     if (chapter == null) {
       return List.generate(114, (i) => i + 1).every((n) => canDownload(ed, n));
     }
     return resourceAvailable('study/$_base/${ed.slug}/$chapter.json');
   }
 
-  // User-selected chapters are kept in a different directory and never
-  // treated as a reviewed publisher edition, even after an app update.
-  Future<File> _personalFile(Edition edition, int chapter) async {
-    RangeError.checkValueInInterval(chapter, 1, 114);
-    final dir = _directory ?? await getApplicationSupportDirectory();
-    final hash = sha256.convert(utf8.encode(_chapterPath(edition, chapter)));
-    return File('${dir.path}/study/personal/$hash.json');
-  }
+  final _coverage = <(String, int), int>{};
 
-  static Map<int, String> _privateChapter((String, int, int) args) {
-    final data = jsonDecode(args.$1);
-    return decodeStudyChapter(data, args.$2, args.$3);
-  }
-
-  Future<Map<int, String>> _parsePersonal(String raw, int chapter) async {
-    if (raw.isEmpty || raw.length > 8388608) {
-      throw const FormatException('Size');
-    }
-    final args = (raw, chapter, Quran.getSurah(chapter).verseCount);
-    return raw.length > 100000
-        ? compute(_privateChapter, args)
-        : _privateChapter(args);
-  }
-
-  Future<void> importPersonal(Edition ed, int chapter, String raw) async {
-    final file = await _personalFile(ed, chapter);
-    await _parsePersonal(raw, chapter);
-    final bytes = utf8.encode(raw);
-    if (bytes.length > 8388608 ||
-        withdrawnDigests.contains(sha256.convert(bytes).toString())) {
-      throw const FormatException('File not supported');
-    }
-    await file.parent.create(recursive: true);
-    await stageDownload(file, bytes, (_) {});
-  }
-
-  Future<Map<int, String>?> personalChapter(Edition ed, int chapter) async {
-    try {
-      final file = await _personalFile(ed, chapter);
-      if (!await file.exists() || await file.length() > 8388608) return null;
-      final bytes = await file.readAsBytes();
-      if (withdrawnDigests.isNotEmpty &&
-          withdrawnDigests.contains(sha256.convert(bytes).toString())) {
-        return null;
-      }
-      return await _parsePersonal(utf8.decode(bytes), chapter);
-    } on Exception {
-      return null;
-    }
-  }
-
-  final _coverage = <(String, int, bool), int>{};
-
-  int? coverage(Edition edition, int surah, {bool personal = false}) =>
-      _coverage[(edition.slug, surah, personal)];
-
-  Future<Map<int, int>> personalSizes(Edition ed) async {
-    final sizes = <int, int>{};
-    for (int n = 1; n <= 114; n++) {
-      final file = await _personalFile(ed, n);
-      _coverage.remove((ed.slug, n, true));
-      if (!await file.exists()) continue;
-      final book = await personalChapter(ed, n);
-      if (book != null) {
-        _coverage[(ed.slug, n, true)] = book.length;
-        sizes[n] = await file.length();
-      }
-    }
-    return sizes;
-  }
-
-  Future<void> removePersonal(Edition ed, int n) async {
-    final file = await _personalFile(ed, n);
-    if (await file.exists()) await file.delete();
-    _coverage.remove((ed.slug, n, true));
-  }
+  int? coverage(Edition edition, int surah) => _coverage[(edition.slug, surah)];
 
   Future<Map<int, int>> sizes(Edition ed) async {
     final sizes = <int, int>{};
     for (int n = 1; n <= 114; n++) {
       final file = await _chapterFile(ed, n);
-      _coverage.remove((ed.slug, n, false));
+      _coverage.remove((ed.slug, n));
       if (!await file.exists()) continue;
       // Validate what is actually on disk, including after a failed write.
       _chapters.remove(_chapterPath(ed, n));
       final book = await chapter(ed, n);
       if (book != null) {
-        _coverage[(ed.slug, n, false)] = book.length;
+        _coverage[(ed.slug, n)] = book.length;
         sizes[n] = await file.length();
       }
     }
@@ -193,7 +139,7 @@ class TafsirRepository {
   Future<void> removeChapter(Edition ed, int n) async {
     final file = await _chapterFile(ed, n);
     if (await file.exists()) await file.delete();
-    _coverage.remove((ed.slug, n, false));
+    _coverage.remove((ed.slug, n));
     _chapters.remove(_chapterPath(ed, n));
     final path = _chapterPath(ed, n);
     _chapterRevision[path] = (_chapterRevision[path] ?? 0) + 1;
@@ -203,6 +149,28 @@ class TafsirRepository {
   void close() => _client.close();
 
   Future<Uint8List?> _download(String path, int limit) async {
+    // Keep versioned resource IDs stable for downloads and review pins.
+    // Both HTTPS hosts serve exactly the same Git revision.
+    if (path.startsWith('$_base/')) {
+      final file = path.substring(_base.length);
+      final primary = Uri.https(
+        'cdn.jsdelivr.net',
+        '/gh/spa5k/tafsir_api@$revision/tafsir$file',
+      );
+      final mirror = Uri.https(
+        'raw.githubusercontent.com',
+        '/spa5k/tafsir_api/$revision/tafsir$file',
+      );
+      try {
+        return await _request(primary, limit);
+      } on TimeoutException {
+        return _request(mirror, limit);
+      } on IOException {
+        return _request(mirror, limit);
+      } on http.ClientException {
+        return _request(mirror, limit);
+      }
+    }
     final url = path.startsWith('translation/aya/')
         ? Uri.https('quranenc.com', '/api/v1/$path')
         : path.startsWith('verses/')
@@ -212,11 +180,24 @@ class TafsirRepository {
             'language': 'en',
           })
         : Uri.https('cdn.jsdelivr.net', '/gh/$path');
+    return _request(url, limit);
+  }
+
+  Future<Uint8List?> _request(Uri url, int limit) async {
     final request = http.Request('GET', url)..followRedirects = false;
-    final response = await _client.send(request).timeout(_timeout);
+    final response = await _client
+        .send(request)
+        .timeout(
+          url.host == 'cdn.jsdelivr.net' && url.path.contains(revision)
+              ? const Duration(seconds: 6)
+              : _timeout,
+        );
     if (response.statusCode != 200 || (response.contentLength ?? 0) > limit) {
       await response.stream.listen(null).cancel();
       if (response.statusCode == 404) return null;
+      if (response.statusCode == 200) {
+        throw const FormatException('Resource too large');
+      }
       throw HttpException('HTTP ${response.statusCode}');
     }
     final out = BytesBuilder(copy: false);
@@ -243,9 +224,15 @@ class TafsirRepository {
     bool refresh = false,
   }) async {
     final id = 'study/$path';
-    if (cacheOnly && !kDebugMode && !resourceAvailable(id)) return null;
-    if (!kDebugMode) requireAvailable(id);
+    if (!_canPreview(id)) {
+      if (cacheOnly && !resourceAvailable(id)) return null;
+      requireAvailable(id);
+    }
     Future<T> validate(Uint8List bytes) async {
+      if (path == '$_base/editions.json' &&
+          sha256.convert(bytes).toString() != catalogDigest) {
+        throw const FormatException('Unexpected Tafsir catalog');
+      }
       final input = (bytes, plain, id);
       final decoded = bytes.length > 160000
           ? await compute(_decodeStudyBytes, input)
@@ -306,16 +293,6 @@ class TafsirRepository {
     Ayah ayah, {
     required bool cacheOnly,
   }) async {
-    final personal = await personalChapter(edition, ayah.surah);
-    if (personal != null && personal.containsKey(ayah.verse)) {
-      return Reading(
-        edition,
-        personal[ayah.verse]!,
-        true,
-        personal: true,
-        range: sharedRange(personal, ayah.verse),
-      );
-    }
     final book = await chapter(edition, ayah.surah);
     // A partial chapter must not shadow a separately saved verse.
     if (book != null && book.containsKey(ayah.verse)) {
@@ -330,10 +307,7 @@ class TafsirRepository {
       '$_base/${edition.slug}/${ayah.surah}/${ayah.verse}.json',
       (value) {
         if (value case {'surah': int s, 'ayah': int a, 'text': String text}) {
-          if (s == ayah.surah &&
-              a == ayah.verse &&
-              text.trim().isNotEmpty &&
-              !text.contains('�')) {
+          if (s == ayah.surah && a == ayah.verse && validProse(text)) {
             return text.trim();
           }
         }
@@ -445,61 +419,101 @@ class TafsirRepository {
     }
   }
 
+  final _originals = <(bool, num), String>{};
+  String? original(num number, {required bool muslim}) =>
+      _originals[(muslim, number)];
   Future<List<Report>> muslim() async => (await collection(muslim: true))!;
   Future<List<Report>> reports() async => (await collection(muslim: false))!;
+
   Future<List<Report>?> collection({
     required bool muslim,
     bool cacheOnly = false,
   }) async {
-    if (muslim) {
-      final path = _hadith.replaceFirst(
-        'eng-bukhari/sections/65',
-        'eng-muslim/sections/56',
-      );
-      final result = await _get(path, (value) {
-        if (value case {
-          'metadata': {'name': 'Sahih Muslim', 'section': {'56': String _}},
-          'hadiths': List rows,
-        } when rows.length == 39) {
-          return rows.map<Report>((row) {
-            if (row case {
-              'hadithnumber': int n,
-              'text': String text,
-              'reference': {'book': 56},
-            } when n >= 7523 && n <= 7563 && text.trim().isNotEmpty) {
-              return (number: n, text: text);
-            }
+    final path = muslim
+        ? _hadith.replaceFirst(
+            'eng-bukhari/sections/65',
+            'eng-muslim/sections/56',
+          )
+        : _hadith;
+    final book = muslim ? 56 : 65;
+    final name = muslim ? 'Sahih Muslim' : 'Sahih al Bukhari';
+    final count = muslim ? 39 : 499;
+    Map<num, ({String text, int position, String original})> parse(
+      Object? value, {
+      bool arabic = false,
+    }) {
+      if (value
+          case {
+            'metadata': {'name': String title, 'section': Map sections},
+            'hadiths': List rows,
+          }
+          when title == name &&
+              sections['$book'] is String &&
+              rows.length == count) {
+        final data = <num, ({String text, int position, String original})>{};
+        for (final row in rows) {
+          if (row
+              case {
+                'hadithnumber': num n,
+                'arabicnumber': final original,
+                'text': String text,
+                'reference': {'book': int b, 'hadith': int position},
+              }
+              when b == book &&
+                  position > 0 &&
+                  original != null &&
+                  !data.containsKey(n) &&
+                  (muslim ? n >= 7523 && n <= 7563 : n >= 4474 && n <= 4977) &&
+                  (validProse(text) ||
+                      // Three Arabic rows in this pinned release contain U+FFFD.
+                      // Never show or repair them. Validate all other rows.
+                      (arabic &&
+                          !muslim &&
+                          const {4569, 4669, 4913}.contains(n) &&
+                          text.contains('�') &&
+                          RegExp(r'[ء-ي]').hasMatch(text)))) {
+            data[n] = (
+              text: validProse(text) ? text : '',
+              position: position,
+              original: original.toString(),
+            );
+          } else {
             throw const FormatException('Invalid report');
-          }).toList();
+          }
         }
-        throw const FormatException('Invalid Muslim collection');
-      }, cacheOnly: cacheOnly);
-      if (result == null && cacheOnly) return null;
-      if (result == null) throw const FormatException('Missing collection');
-      return result.$1;
-    }
-
-    final result = await _get(_hadith, (value) {
-      if (value case {
-        'metadata': {'name': 'Sahih al Bukhari', 'section': {'65': String _}},
-        'hadiths': List rows,
-      }) {
-        if (rows.length == 499) {
-          return rows.map<Report>((row) {
-            if (row case {
-              'hadithnumber': num n,
-              'text': String t,
-            } when n >= 4474 && n <= 4977 && t.trim().isNotEmpty) {
-              return (number: n, text: t);
-            }
-            throw const FormatException('Invalid report');
-          }).toList();
-        }
+        return data;
       }
       throw const FormatException('Invalid collection');
-    }, cacheOnly: cacheOnly);
-    if (result == null && cacheOnly) return null;
-    if (result == null) throw const FormatException('Collection missing');
-    return result.$1;
+    }
+
+    final english = await _get(path, parse, cacheOnly: cacheOnly);
+    if (english == null) {
+      if (cacheOnly) return null;
+      throw const FormatException('Missing collection');
+    }
+    // Join on edition identifiers, never list offsets or local book numbers.
+    // The supplemental English index remains usable if one language is down.
+    try {
+      final arabic = await _get(
+        path.replaceFirst('/eng-', '/ara-'),
+        (value) => parse(value, arabic: true),
+        cacheOnly: cacheOnly,
+      );
+      for (final e in english.$1.entries) {
+        final row = arabic?.$1[e.key];
+        if (row != null &&
+            row.position == e.value.position &&
+            row.original == e.value.original &&
+            RegExp(r'[ء-ي]').hasMatch(row.text)) {
+          _originals[(muslim, e.key)] = row.text;
+        }
+      }
+    } on Exception {
+      // Do not substitute the Arabic of a similarly numbered local report.
+    }
+    return [
+      for (final e in english.$1.entries)
+        if (e.value.text.isNotEmpty) (number: e.key, text: e.value.text),
+    ];
   }
 }

@@ -35,7 +35,7 @@ flowchart TB
     Prefs --> Native["Android receivers, widgets and services"]
     Notify --> Native
   end
-  Data -->|"Allowed HTTPS reads"| Remote["EveryAyah, QuranEnc, jsDelivr, Quran.com"]
+  Data -->|"Allowed HTTPS reads"| Remote["EveryAyah, QuranEnc, jsDelivr, GitHub, Quran.com"]
   Native --> OS["AlarmManager, channels and media session"]
   UI --> Device["Location, compass, camera, Android authentication"]
   UI -->|"User actions"| Handoff["Recognizer, TTS engine, browser, file picker and share targets"]

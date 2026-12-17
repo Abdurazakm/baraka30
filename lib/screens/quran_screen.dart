@@ -758,12 +758,12 @@ class _QuranScreenState extends State<QuranScreen>
                     const SizedBox(height: 12),
                     Text(
                       _useDownloadedTranslations
-                          ? _offlineTranslationKey
-                          : interfaceText(
-                              context,
-                              "{v0} · quran_flutter 1.0.3",
-                              [_selectedTranslationLanguage.value],
-                            ),
+                          ? OfflineQuranService.translationOptions
+                                .firstWhere(
+                                  (item) => item.key == _offlineTranslationKey,
+                                )
+                                .label
+                          : _selectedTranslationLanguage.value,
                       style: Theme.of(context).textTheme.labelLarge,
                     ),
                     Text(

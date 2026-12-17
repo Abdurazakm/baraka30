@@ -26,7 +26,7 @@ class PrivacyScreen extends StatelessWidget {
     (
       'Study, audio and speech',
       'When available, online study and recitation features request content '
-          'from QuranEnc, Quran.com, jsDelivr and EveryAyah. The provider can see '
+          'from QuranEnc, Quran.com, jsDelivr, GitHub and EveryAyah. The provider can see '
           'your IP address and the edition or passage requested. Typed search runs '
           'locally. Voice search opens your device’s speech service, which may send '
           'audio to its provider even when offline recognition is preferred.',
@@ -42,8 +42,8 @@ class PrivacyScreen extends StatelessWidget {
     (
       'Backups and sharing',
       'Reading backups can contain private notes, names and charity records. '
-          'Keep encryption on and store the passphrase separately. Anyone with '
-          'a plain JSON file can read it. Your chosen file provider may sync '
+          'Keep password protection on and store your password separately. Anyone with '
+          'an unprotected backup can read it. Your chosen file provider may sync '
           'documents online. Shared cards, copied text, external links and speech '
           'requests are handled by the apps you choose.',
     ),

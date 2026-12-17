@@ -1,10 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:baraka30/screens/local_recordings.dart';
-import 'package:baraka30/services/hadith_search.dart';
+import 'package:crypto/crypto.dart';
 import 'package:baraka30/tafsir/controller.dart';
 import 'package:baraka30/tafsir/models.dart';
-import 'package:baraka30/tafsir/offline_commentary.dart';
 import 'package:baraka30/tafsir/repository.dart';
 import 'package:flutter/material.dart';
 import 'package:baraka30/screens/study_downloads.dart';
@@ -21,8 +20,6 @@ class _FiveRepository extends TafsirRepository {
   Future<List<Edition>> catalog() async => Edition.core.reversed.toList();
   @override
   Future<Map<int, int>> sizes(Edition ed) async => {};
-  @override
-  Future<Map<int, int>> personalSizes(Edition ed) async => {};
   @override
   Future<Reading?> read(Edition ed, Ayah ref) async =>
       Reading(ed, '${ed.slug} · ${ref.surah}:${ref.verse}', true);
@@ -82,27 +79,32 @@ void main() {
   );
 
   test(
-    'An unavailable commentary catalog leaves no spinner and can be retried',
+    'A tampered commentary catalog is rejected and can be retried',
     () async {
       final folder = await Directory.systemTemp.createTemp('study-empty');
       addTearDown(() => folder.delete(recursive: true));
+      final catalog = jsonEncode([
+        {
+          'slug': edition.slug,
+          'name': edition.title,
+          'language_name': edition.language,
+          'source': edition.source,
+        },
+      ]);
+      final digest = sha256.convert(utf8.encode(catalog)).toString();
       var online = false;
       final repository = TafsirRepository(
+        catalogDigest: digest,
         directory: folder,
         client: MockClient((request) async {
-          if (!online) return http.Response('[]', 200);
-          if (request.url.path.endsWith('editions.json')) {
+          if (!online) {
             return http.Response(
-              jsonEncode([
-                {
-                  'slug': edition.slug,
-                  'name': edition.title,
-                  'language_name': edition.language,
-                  'source': edition.source,
-                },
-              ]),
+              catalog.replaceAll('fixture', 'tampered'),
               200,
             );
+          }
+          if (request.url.path.endsWith('editions.json')) {
+            return http.Response(catalog, 200);
           }
           return http.Response('{"surah":1,"ayah":1,"text":"recovered"}', 200);
         }),
@@ -122,20 +124,6 @@ void main() {
     },
   );
 
-  test(
-    'The bundled Tafsir index uses explicit references, with local book numbering',
-    () async {
-      final rows = await offlineCommentary();
-      expect(rows, isNotEmpty);
-      expect(rows.every((r) => r.chapterId == 65 && r.book == 0), isTrue);
-      final example = rows.singleWhere((r) => r.number == 4274);
-      expect(example.citations.any((c) => c.includes(1, 7)), isTrue);
-      expect(example.citations.any((c) => c.includes(1, 1)), isFalse);
-      expect(example.ar, isNotEmpty);
-      expect(example.en, isNotEmpty);
-      expect(await offlineCommentary(), same(rows));
-    },
-  );
   test(
     'Personal chapter copies are independent and cancellation preserves the old file',
     () async {
@@ -167,43 +155,48 @@ void main() {
       expect(() => PersonalAudio.arguments(115), throwsRangeError);
     },
   );
-  test(
-    'Private commentary stays separate, rejects wrong surahs, and survives offline restart',
-    () async {
-      final folder = await Directory.systemTemp.createTemp('personal-tafsir');
-      addTearDown(() => folder.delete(recursive: true));
-      final repo = TafsirRepository(directory: folder);
-      final offline = TafsirRepository(
-        directory: folder,
-        client: MockClient((_) async => fail('offline')),
-      );
-      addTearDown(repo.close);
-      addTearDown(offline.close);
-      for (final work in Edition.core) {
-        final raw = jsonEncode([
-          {'surah': 1, 'ayah': 2, 'text': work.slug},
-        ]);
-        await repo.importPersonal(work, 1, raw);
-        await expectLater(
-          repo.importPersonal(work, 2, raw),
-          throwsFormatException,
-        );
-        await expectLater(
-          repo.importPersonal(work, 1, '[]'),
-          throwsFormatException,
-        );
-        expect((await offline.personalSizes(work)).keys, [1]);
-        expect(await offline.chapter(work, 1), isNull);
-      }
-      for (final work in Edition.core) {
-        final value = await offline.savedReading(work, (surah: 1, verse: 2));
-        expect(value?.personal, isTrue);
-        expect(value?.text, work.slug);
-        await repo.removePersonal(work, 1);
-        expect(await offline.personalChapter(work, 1), isNull);
-      }
-    },
-  );
+  test('Ignore legacy imports before and after a provider download', () async {
+    final folder = await Directory.systemTemp.createTemp('study-provider');
+    addTearDown(() => folder.delete(recursive: true));
+    final work = Edition.core.first;
+    const ayah = (surah: 1, verse: 2);
+    String body(String text) => jsonEncode([
+      {'surah': 1, 'ayah': 2, 'text': text},
+    ]);
+    final id = 'spa5k/tafsir_api@v1.2.3/tafsir/${work.slug}/1.json';
+    final hash = sha256.convert(utf8.encode(id));
+    final old = File('${folder.path}/study/personal/$hash.json');
+    await old.parent.create(recursive: true);
+    await old.writeAsString(body('Imported text'));
+    final hosts = <String>[];
+    final repo = TafsirRepository(
+      directory: folder,
+      client: MockClient((request) async {
+        hosts.add(request.url.host);
+        expect(request.url.scheme, 'https');
+        expect(request.url.path, contains(TafsirRepository.revision));
+        expect(request.url.path, endsWith('/tafsir/${work.slug}/1.json'));
+        if (hosts.length == 1) return http.Response('', 503);
+        return http.Response(body('Provider text'), 200);
+      }),
+    );
+    addTearDown(repo.close);
+    final offline = TafsirRepository(
+      directory: folder,
+      client: MockClient((_) async => fail('offline')),
+    );
+    addTearDown(offline.close);
+    expect(await offline.savedReading(work, ayah), isNull);
+    expect(await offline.sizes(work), isEmpty);
+    await repo.chapter(work, 1, fetch: true);
+    expect(hosts, ['cdn.jsdelivr.net', 'raw.githubusercontent.com']);
+    expect((await offline.sizes(work)).keys, [1]);
+    expect(offline.coverage(work, 1), 1);
+    expect((await offline.read(work, ayah))?.text, 'Provider text');
+    await repo.removeChapter(work, 1);
+    expect(await offline.savedReading(work, ayah), isNull);
+    expect(await old.readAsString(), body('Imported text'));
+  });
 
   testWidgets('Deep Tafsir switches all five authors at the same ayah', (
     tester,
@@ -222,6 +215,18 @@ void main() {
         ),
       ),
     );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Source and storage'));
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.text('Quranic Universal Library · Spa5k\nSaved offline'),
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Copy source'), findsNothing);
+    await tester.tap(find.text('Close'));
     await tester.pumpAndSettle();
     for (final item in [...Edition.core.skip(1), Edition.core.first]) {
       final picker = find.byKey(const ValueKey('tafsir-work'));
@@ -253,8 +258,11 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text(item.work).last);
       await tester.pumpAndSettle();
-      expect(find.textContaining(item.slug), findsOneWidget);
+      expect(find.textContaining(item.title), findsOneWidget);
       expect(find.text('Download'), findsOneWidget);
+      expect(find.text('Import my chapter'), findsNothing);
+      expect(find.byIcon(Icons.file_open_outlined), findsNothing);
+      expect(find.byIcon(Icons.share), findsNothing);
     }
   });
 }

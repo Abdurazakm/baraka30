@@ -472,7 +472,7 @@ class _HubState extends State<MoreScreen> with RecoverableLoad {
                     padding: const EdgeInsets.all(16),
                     child: Text(
                       t(
-                        'Internal preview · Content review pending',
+                        'Preview · Content review pending',
                         'የሙከራ ስሪት · ይዘቱ በግምገማ ላይ ነው።',
                       ),
                       style: theme.textTheme.bodySmall,

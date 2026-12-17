@@ -662,10 +662,7 @@ class _ListeningScreenState extends State<ListeningScreen> {
                     SwitchListTile(
                       title: Text(interfaceText(context, "Follow words")),
                       subtitle: Text(
-                        interfaceText(
-                          context,
-                          "Alafasy · 128 kbps where timed",
-                        ),
+                        interfaceText(context, "Alafasy · Word highlighting"),
                       ),
                       value: a.words,
                       onChanged:

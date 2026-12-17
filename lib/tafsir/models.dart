@@ -6,6 +6,12 @@ typedef Report = ({num number, String text});
 class Edition {
   const Edition(this.work, this.slug, this.language, this.title, this.source);
   final String work, slug, language, title, source;
+  String get credit {
+    final host = Uri.tryParse(source)?.host;
+    if (host == 'qul.tarteel.ai') return 'Quranic Universal Library · Spa5k';
+    return host == null || host.isEmpty ? 'Spa5k' : '$host · Spa5k';
+  }
+
   bool get rtl => const {
     'arabic',
     'urdu',
@@ -80,6 +86,7 @@ class Edition {
           'asseraj-fi-bayan-gharib-alquran' => 'As-Siraj · Vocabulary',
           'ar-tafsir-muyassar' => 'Al-Muyassar',
           'en-asbab-al-nuzul-by-al-wahidi' => 'Al-Wahidi · Asbab al-Nuzul',
+          'tadabbur-wa-amal' => "Tadabbur wa ‘Amal",
           'al-i-rab-al-muyassar' => "I‘rab al-Muyassar · Grammar",
           _ when RegExp('ibn[e-].*(kathir|kahtir|kaseer)').hasMatch(slug) =>
             'Ibn Kathir',
@@ -109,24 +116,77 @@ class Edition {
 }
 
 class Reading {
-  Reading(
-    this.edition,
-    this.text,
-    this.saved, {
-    this.range,
-    this.personal = false,
-  });
-  final bool personal;
+  Reading(this.edition, this.text, this.saved, {this.range});
   final (int, int)? range;
   final Edition edition;
   final String text;
   final bool saved;
-  late final paragraphs = text
-      .split(RegExp(r'\n\s*'))
-      .where((p) => p.isNotEmpty)
-      .toList();
+  late final paragraphs = studyParagraphs(text);
   late final references = citations(text);
+  // These are term matches, not inferred verdicts. Retain entire source
+  // paragraphs even where display pacing introduces multiple visual blocks.
+  late final topics = _topicIndex(text);
 }
+
+final _terms = <String, RegExp>{
+  'Language': RegExp(
+    r'لغة العرب|في اللغة|لسان العرب|الاشتقاق|الاعراب|اصل الكلمة|لغويا|\b(?:linguistic|grammatical|etymology|root word|in arabic)\b',
+  ),
+  'Scholarly views': RegExp(
+    r'اختلف|قال العلماء|قال الجمهور|قال مالك|قال الشافعي|قال ابو حنيفة|\b(?:scholars|opinions|disagreed|majority|al-qurtubi|ibn abbas)\b',
+  ),
+  'Fiqh': RegExp(
+    r'الفقهاء|لا يجوز|الوجوب|ذهب مالك|اهل العلم|التحريم|الاستحباب|\b(?:jurists|obligatory|permissible|prohibited|ruling|fiqh)\b',
+  ),
+  'Qiyas': RegExp(
+    r'القياس|قياسا علي|قياسا على|\b(?:qiyas|analogy|analogical)\b',
+  ),
+};
+Map<String, List<String>> _topicIndex(String text) {
+  final hits = <String, List<String>>{};
+  for (final line in text.split(RegExp(r'[\r\n]+'))) {
+    final key = searchKey(line);
+    for (final term in _terms.entries) {
+      if (term.value.hasMatch(key)) (hits[term.key] ??= []).add(line);
+    }
+  }
+  return hits;
+}
+
+// Existing lines are authoritative. In unbroken prose prefer sentence or
+// clause boundaries, then spaces. Never cut a word, footnote marker or glyph.
+final _breaks = RegExp(r'(?<=[.!?؟۔؛।])\s+');
+final _spaces = RegExp(r'\s+');
+List<String> studyParagraphs(String source) {
+  final result = <String>[];
+  for (final line in source.split(RegExp(r'[\r\n]+'))) {
+    var start = 0;
+    while (line.length - start > 540) {
+      final window = line.substring(start + 225, start + 540);
+      final gap =
+          _breaks.allMatches(window).lastOrNull ??
+          _spaces.allMatches(window).lastOrNull;
+      final end = gap == null
+          ? line.indexOf(_spaces, start + 540)
+          : start + 225 + gap.start;
+      if (end < 0) break;
+      final block = line.substring(start, end).trim();
+      if (block.isNotEmpty) result.add(block);
+      start = end + 1;
+    }
+    final rest = line.substring(start).trim();
+    if (rest.isNotEmpty) result.add(rest);
+  }
+  return result;
+}
+
+bool validProse(String text) =>
+    !text.contains('�') &&
+    !RegExp(
+      r'^(?:null|undefined|n/?a|no (?:tafsir|text)(?: available)?)$',
+      caseSensitive: false,
+    ).hasMatch(text.trim()) &&
+    RegExp(r'\p{L}', unicode: true).hasMatch(text);
 
 String _normalize(String text) => text
     .replaceAll(RegExp(r'[\u0640\u064b-\u065f\u0670\u06d6-\u06ed]'), '')
@@ -189,8 +249,7 @@ Map<int, String> decodeStudyChapter(Object? json, int surah, int count) {
             n >= 1 &&
             n <= count &&
             !result.containsKey(n) &&
-            text.trim().isNotEmpty &&
-            !text.contains('�')) {
+            validProse(text)) {
       result[n] = text.trim();
     } else {
       throw const FormatException('Invalid entry');
@@ -243,7 +302,7 @@ List<WordDetail> decodeWords(Object? json, Ayah key) {
   throw const FormatException('Invalid verse');
 }
 
-// English Hadith API numbering, book 56. Index direct passages only.
+// English Hadith numbering, book 56. Index direct passages only.
 const muslimIndex = <Ayah, Set<int>>{
   (surah: 2, verse: 58): {7523},
   (surah: 7, verse: 161): {7523},

@@ -371,6 +371,41 @@ final languageCatalog = <AppLanguage, Map<String, String>>{
 };
 
 const _moreArabic = <String, String>{
+  'Core meaning & context': 'المعنى الإجمالي والسياق',
+  'Asbab al-Nuzul': 'أسباب النزول',
+  'Primary Tafsir': 'التفسير الأساسي',
+  'Scholars & commentary': 'أقوال العلماء',
+  'Hadith & reports': 'الأحاديث والآثار',
+  'Related Quran verses': 'الآيات ذات الصلة',
+  'Lessons & practice': 'فوائد وتطبيقات',
+  'Study sections': 'أقسام الدراسة',
+  'Save section': 'حفظ القسم',
+  'Unsave section': 'إلغاء حفظ القسم',
+  'Highlight section': 'تمييز القسم',
+  'Remove highlight': 'إزالة التمييز',
+  'Quran & Hadith': 'القرآن والحديث',
+  'Reports & language': 'الآثار واللغة',
+  'Meaning & reflection': 'المعنى والتدبر',
+  'Concise word study': 'شرح موجز للألفاظ',
+  'Fiqh & legal views': 'الفقه والأحكام',
+  'All works': 'جميع التفاسير',
+  'Further reading': 'قراءات إضافية',
+  'Concise explanation': 'التفسير المختصر',
+  'Vocabulary & Arabic roots': 'المفردات والجذور',
+  'Arabic words & English meanings': 'الألفاظ ومعانيها بالإنجليزية',
+  'Classical views on this ayah': 'أقوال المفسرين في الآية',
+  'Arabic & English Hadith': 'الأحاديث بالعربية والإنجليزية',
+  'Circumstances of revelation': 'ملابسات النزول',
+  'Classical accounts · Al-Wahidi': 'أسباب النزول للواحدي',
+  'Personal reflection': 'تدبر شخصي',
+  'Reflection & action · Arabic': 'تدبر وعمل بالعربية',
+  'Baraka reading guide': 'دليل القراءة من بركة',
+  'No companion edition available for this section.':
+      'لا تتوفر نسخة إضافية لهذا القسم.',
+  'This work may discuss a whole passage. Its individual reports have not been independently graded here.':
+      'قد يتناول الكتاب عدة آيات معًا. لم تُدرس أسانيد هذه الروايات على حدة هنا.',
+  'Arabic and English where available. Some reports discuss the entire surah.':
+      'مصدر الحديث · بالعربية والإنجليزية عند توفرهما. بعض الروايات تتناول السورة كاملة.',
   'Reading settings': 'إعدادات القراءة',
   'Both': 'اللغتان',
   'Done': 'تم',
@@ -521,10 +556,10 @@ const _moreArabic = <String, String>{
   'day streak': 'أيام متتالية',
   'pages left': 'صفحات متبقية',
   'Encrypt backup': 'تشفير النسخة الاحتياطية',
-  'Android 8+ · Password-protected JSON':
-      'أندرويد ٨ فأحدث · ملف JSON محمي بكلمة مرور',
-  'Plain JSON. Anyone with the file can read your private records.':
-      'ملف JSON بلا تشفير. يمكن لكل من يحصل عليه قراءة سجلاتك الخاصة.',
+  'Android 8+ · Password-protected backup':
+      'أندرويد ٨ فأحدث · ملف النسخة الاحتياطية محمي بكلمة مرور',
+  'No password. Anyone with this file can read your private records.':
+      'ملف النسخة الاحتياطية بلا تشفير. يمكن لكل من يحصل عليه قراءة سجلاتك الخاصة.',
   'Includes Khatmah plans, reading history, streaks, journals, charity and group records, notes, bookmarks and study progress. Location and downloads stay on this device.':
       'تشمل خطط الختمة وسجل القراءة وأيام المواظبة واليوميات والصدقات والمجموعات والملاحظات والعلامات وتقدّم الدراسة. يبقى الموقع والتنزيلات على الجهاز.',
   'Choose a trusted folder in the Android file picker. A lost passphrase cannot be recovered. This protects the exported file only. Use test data during preview.':
@@ -549,7 +584,8 @@ const _moreArabic = <String, String>{
   'No reading data to export yet.': 'لا توجد بيانات قراءة للتصدير بعد.',
   'Encrypted file written. Keep the passphrase separately.':
       'حُفظ الملف المشفّر. احتفظ بعبارة المرور في مكان منفصل.',
-  'JSON saved. Keep this file private.': 'حُفظ ملف JSON. حافظ على خصوصيته.',
+  'Backup saved. Keep this file private.':
+      'حُفظ ملف النسخة الاحتياطية. حافظ على خصوصيته.',
   'This backup is empty.': 'النسخة فارغة.',
   'Restored. Reopen the app to refresh open readers.':
       'تمت الاستعادة. أعد فتح التطبيق لتحديث صفحات القراءة.',
@@ -562,8 +598,7 @@ const _moreArabic = <String, String>{
   'No matches': 'لا توجد نتائج',
   'Remove favorite': 'إزالة من المفضلة',
   'Add favorite': 'إضافة إلى المفضلة',
-  'Internal preview · Content review pending':
-      'نسخة تجريبية · المحتوى قيد المراجعة',
+  'Preview · Content review pending': 'نسخة تجريبية · المحتوى قيد المراجعة',
   'Saved corrections': 'التصحيحات المحفوظة',
   'Saved in Sources and review': 'حُفظ في المصادر والمراجعة',
   'Quick review': 'مراجعة سريعة',

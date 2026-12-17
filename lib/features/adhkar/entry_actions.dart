@@ -230,14 +230,12 @@ String entrySource(AdhkarCategory c, Entry entry) {
     entry.reference,
     if (c.id <= 135) ...[
       'Hisn al-Muslim · Sa’id ibn Ali ibn Wahf al-Qahtani',
-      'OpenDua v0.0.5 · Ihsan Labs at the Human Development Fund',
-      'https://opendua.hdfund.org/v0.0.5/catalogue.json',
+      'OpenDua · Ihsan Labs at the Human Development Fund',
+      'https://opendua.org',
     ] else ...[
       'Fitrahive · ${c.id == 138 ? "Daily dua" : "Selected dua"} · MIT',
-      'Record ${entry.id}',
     ],
-    if (files.isNotEmpty)
-      'Muhammad Jumah · OpenDua audio v0.0.3\n${files.join(", ")}',
+    if (files.isNotEmpty) 'Muhammad Jumah · OpenDua',
     'No separate grading record is available in this edition.',
     'Independent religious and language review pending.',
   ].join('\n\n');
@@ -300,7 +298,7 @@ Future<void> reportEntry(
       void finish(bool share) {
         if (!form.currentState!.validate()) return;
         Navigator.pop(d, (
-          'Baraka · Adhkar review\n$issue\n$note\n\n${entrySource(c, entry)}\n\n${entry.id} · view ${c.id}',
+          'Baraka · Adhkar review\n$issue\n$note\n\n${entrySource(c, entry)}',
           share,
         ));
       }

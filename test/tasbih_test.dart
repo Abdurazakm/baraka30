@@ -1,3 +1,4 @@
+import 'package:baraka30/widgets/reference_link.dart';
 import 'dart:io';
 import 'dart:ui' as ui;
 import 'package:baraka30/data/tasbih.dart';
@@ -193,7 +194,10 @@ void main() {
     await tester.tap(find.text('Source'));
     await tester.pumpAndSettle();
     expect(find.text('Fitrahive · MIT'), findsOneWidget);
-    expect(find.text('$fitrahiveUrl/selected-dua/en.json'), findsOneWidget);
+    expect(
+      tester.widget<ReferenceLink>(find.byType(ReferenceLink)).url,
+      '$fitrahiveUrl/selected-dua/en.json',
+    );
   });
   testWidgets('personal list preserves chosen order and separate totals', (
     tester,

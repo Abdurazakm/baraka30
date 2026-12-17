@@ -114,7 +114,7 @@ class _ReaderOptionsState extends State<ReaderOptions> {
           Text(
             interfaceText(
               context,
-              "Indo-Pak pagination · DigitalKhatt, MIT license. The opening chapter uses the numbering in the bundled Madani text.",
+              "Indo-Pak pagination · DigitalKhatt, MIT license. The opening chapter uses the numbering in the Madani edition.",
             ),
           ),
         ],

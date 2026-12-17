@@ -4,6 +4,8 @@ import 'package:quran_flutter/quran_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../services/quran_finder.dart';
 import '../services/practice_schedule.dart';
+import '../tafsir/navigation.dart';
+import 'passage_screen.dart';
 import 'azkar_screen.dart' show words;
 import 'recall.dart';
 import 'quran_search.dart';
@@ -45,6 +47,9 @@ class _StudyNotebookState extends State<StudyNotebook> {
             ...?p.getStringList('quran_highlighted_verses'),
             for (final k in p.getKeys())
               if (k.startsWith('note.')) k.substring(5),
+            for (final k in p.getKeys())
+              if (k.startsWith(SectionMarks.prefix))
+                k.substring(SectionMarks.prefix.length),
           }.where((k) => studyReference(k) != null).toList();
     return Scaffold(
       appBar: AppBar(
@@ -78,6 +83,7 @@ class _StudyNotebookState extends State<StudyNotebook> {
                 separatorBuilder: (_, i) => const Divider(height: 32),
                 itemBuilder: (ctx, i) {
                   final key = refs[i], v = studyReference(key)!;
+                  final marks = SectionMarks(p, key);
                   final hidden = practice && !revealed.contains(key);
                   final due = review.due(key);
                   return Column(
@@ -106,6 +112,47 @@ class _StudyNotebookState extends State<StudyNotebook> {
                           child: Text(t('Practice from memory', 'በቃል ይለማመዱ')),
                         ),
                       if (!hidden) ...[
+                        if (!practice && marks.marks.isNotEmpty)
+                          Wrap(
+                            spacing: 6,
+                            children: [
+                              for (final section in StudySection.values)
+                                if (marks.has(section) ||
+                                    marks.has(section, highlight: true))
+                                  ActionChip(
+                                    avatar: Icon(
+                                      marks.has(section)
+                                          ? Icons.bookmark
+                                          : Icons.border_color,
+                                      size: 18,
+                                    ),
+                                    backgroundColor:
+                                        marks.has(section, highlight: true)
+                                        ? Theme.of(
+                                            context,
+                                          ).colorScheme.tertiaryContainer
+                                        : null,
+                                    label: Text(section.title(context)),
+                                    onPressed: () async {
+                                      await Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (_) => PassageScreen(
+                                            surah: v.$1,
+                                            ayah: v.$2,
+                                            prefs: p,
+                                            tafsir: true,
+                                            language: widget.text.language,
+                                            studyText: widget.text,
+                                            initialSection: section,
+                                          ),
+                                        ),
+                                      );
+                                      if (mounted) setState(() {});
+                                    },
+                                  ),
+                            ],
+                          ),
                         Text(
                           arabicVerse(v),
                           textDirection: TextDirection.rtl,

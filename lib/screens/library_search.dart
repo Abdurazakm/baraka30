@@ -212,10 +212,7 @@ class _Search extends State<LibrarySearch> {
             children: [
               Text(name, style: Theme.of(context).textTheme.titleLarge),
               Text(
-                interfaceText(
-                  context,
-                  "Internal preview · Independent review pending",
-                ),
+                interfaceText(context, "Preview · Independent review pending"),
               ),
               const Divider(height: 34),
               SelectableText(
@@ -290,7 +287,7 @@ class _Search extends State<LibrarySearch> {
               4,
               title,
               row.value,
-              () => read('$title · ${ed.title} · ${ed.source}', row.value),
+              () => read('$title · ${ed.title} · ${ed.credit}', row.value),
             ),
           );
         }
@@ -316,7 +313,7 @@ class _Search extends State<LibrarySearch> {
             3,
             title,
             row.text,
-            () => read('$title · Hadith API · English', row.text),
+            () => read('$title · Hadith · English', row.text),
           ),
         );
       }
@@ -606,7 +603,7 @@ class _Search extends State<LibrarySearch> {
                             Text(
                               interfaceText(
                                 context,
-                                "English preview · Hadith API numbering. Downloads from jsDelivr are optional and pending review.",
+                                "English Hadith downloads are optional and still under review. Numbering may vary by edition.",
                               ),
                             ),
                             for (final (n, name) in sources.indexed)

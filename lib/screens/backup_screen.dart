@@ -111,8 +111,8 @@ class _Backup extends State<BackupScreen> with RecoverableLoad {
                 'የተመሰጠረው ፋይል ተቀምጧል። የይለፍ ቃሉን ለብቻ ያስቀምጡ።',
               )
             : t(
-                'JSON saved. Keep this file private.',
-                'JSON ተቀምጧል። ፋይሉን በግል ያስቀምጡ።',
+                'Backup saved. Keep this file private.',
+                'መጠባበቂያ ቅጂው ተቀምጧል። ፋይሉን በግል ያስቀምጡ።',
               );
         return;
       }
@@ -258,12 +258,12 @@ class _Backup extends State<BackupScreen> with RecoverableLoad {
                 subtitle: Text(
                   encrypted
                       ? t(
-                          'Android 8+ · Password-protected JSON',
-                          'Android 8+ · በይለፍ ቃል የተጠበቀ JSON',
+                          'Android 8+ · Password-protected backup',
+                          'Android 8+ · በይለፍ ቃል የተጠበቀ ቅጂ',
                         )
                       : t(
-                          'Plain JSON. Anyone with the file can read your private records.',
-                          'ያልተመሰጠረ JSON። ፋይሉን ያገኘ ሰው የግል መዝገብዎን ማንበብ ይችላል።',
+                          'No password. Anyone with this file can read your private records.',
+                          'ያልተመሰጠረ ቅጂ። ፋይሉን ያገኘ ሰው የግል መዝገብዎን ማንበብ ይችላል።',
                         ),
                 ),
                 value: encrypted,

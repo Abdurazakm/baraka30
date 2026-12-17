@@ -213,7 +213,7 @@ class _HadithReaderState extends State<HadithReader> {
             ],
             const Divider(height: 28),
             Text(
-              interfaceText(context, "AhmedBaset / hadith-json · Sunnah.com"),
+              interfaceText(context, "AhmedBaset · Sunnah.com"),
               textDirection: TextDirection.ltr,
             ),
             Text(
@@ -249,7 +249,7 @@ class _HadithReaderState extends State<HadithReader> {
       '${hadithName(h.id)} · ${h.chapter}',
       if (ar) h.ar,
       if (en && h.en.isNotEmpty) h.en,
-      '${h.grade} · hadith-json (local numbering, review pending)',
+      '${h.grade} · AhmedBaset edition · Review pending',
     ].join('\n\n');
     return Scaffold(
       backgroundColor: paperColor(context),

@@ -51,10 +51,44 @@ class StudyController extends ChangeNotifier {
   bool _fetchingReports = false;
   bool _closed = false;
 
+  // Share in-flight reads with the auxiliary sections. Keep completed readings
+  // for this ayah only. Storage changes and retry must bypass this cache.
+  final _entries = <String, Future<Reading?>>{};
+  final _ready = <String, Reading>{};
+  void invalidate() {
+    _entries.clear();
+    _ready.clear();
+  }
+
+  Future<Reading?> entry(Edition edition) {
+    final key = edition.slug;
+    final pending = _entries[key];
+    if (pending != null) return pending;
+    final requested = ayah;
+    late final Future<Reading?> task;
+    task = repository
+        .read(edition, requested)
+        .timeout(const Duration(seconds: 25))
+        .then((r) {
+          if (r != null && (r.edition.slug != key || !validProse(r.text))) {
+            throw const FormatException('Invalid reading');
+          }
+          if (r != null && _entries[key] == task) _ready[key] = r;
+          return r;
+        })
+        .whenComplete(() {
+          if (_entries[key] == task && !_ready.containsKey(key)) {
+            _entries.remove(key);
+          }
+        });
+    return _entries[key] = task;
+  }
+
   Future<void> load({String? scholar, Ayah? target}) async {
     if (_closed) return;
     final request = ++_request;
     if (target != null) {
+      if (target != ayah) invalidate();
       ayah = target;
       matches = _reports == null ? null : reportsFor(_reports!, ayah);
     }
@@ -99,7 +133,15 @@ class StudyController extends ChangeNotifier {
         ? 2
         : 3;
     queue.sort((a, b) => rank(a).compareTo(rank(b)));
-    final todo = queue.iterator;
+    for (final edition in queue) {
+      if (_ready[edition.slug] case final cached?) available.add(cached);
+    }
+    selected = available.firstOrNull;
+    if (selected != null) notifyListeners();
+    final todo = queue
+        .where((e) => !_ready.containsKey(e.slug))
+        .toList()
+        .iterator;
     Future<void> worker() async {
       while (request == _request && todo.moveNext()) {
         final edition = todo.current;
@@ -108,12 +150,12 @@ class StudyController extends ChangeNotifier {
           // decoding, so one stalled edition cannot hold the selector open.
           final lookup = cachedOnly
               ? repository.savedReading(edition, requestedAyah)
-              : repository.read(edition, requestedAyah);
+              : entry(edition);
           final reading = await lookup.timeout(
             Duration(seconds: cachedOnly ? 10 : 25),
           );
           if (request != _request) return;
-          if (reading == null) continue;
+          if (reading == null || !validProse(reading.text)) continue;
           available.add(reading);
           available.sort(
             (a, b) =>
@@ -162,6 +204,7 @@ class StudyController extends ChangeNotifier {
   @override
   void dispose() {
     _closed = true;
+    invalidate();
     _request++;
     if (ownsRepository) repository.close();
     super.dispose();

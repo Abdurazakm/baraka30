@@ -90,8 +90,10 @@ Use [Play's Data safety definitions](https://support.google.com/googleplay/andro
 - [ ] Verify in-app credits offline, open-source notices and modifications. Review Baraka's name, calligraphy, icons, developer identity and listing in intended markets. Remove misleading affiliation or endorsement claims and obtain written permissions or replacement assets before distribution. Follow [Play intellectual property policy](https://support.google.com/googleplay/android-developer/answer/9888072?hl=en). No rights clearance is implied by this audit.
 
 
-## Local recitation and Tafsir imports in build 1006
+## Local recitation and Tafsir downloads
 
-The Android system picker grants access to the selected document. The recitation library stores one validated audio-only file per surah under the private no-backup directory, at most 32 MiB per file. Playback does not imply a verified match to the selected verse. A personal Tafsir chapter uses the plain document reader with an 8 MiB cap. The importer validates surah and ayah bounds, nonempty text and duplicate IDs, then writes a separate app-private copy under `study/personal`. Authorship and usage rights cannot be inferred from a JSON file. Private text is labeled unverified. Its presence never adds a publisher approval.
+The Android system picker grants access to the selected document. The recitation library stores one validated audio-only file per surah under the private no-backup directory, at most 32 MiB per file. Playback does not imply a verified match to the selected verse.
+
+Tafsir uses a fixed online edition catalog with a pinned SHA-256. Requests go to jsDelivr with GitHub as a fallback for the same revision. The app stores validated downloads for offline use and ignores files from legacy imports. The Tafsir reader and download screen provide no document import or sharing controls.
 
 The publication checklist covers the online catalog, each edition and its individual chapter and verse resources. Record source, edition, attribution, rights and review evidence before distributing text or enabling a production download. Successful network tests provide availability evidence only.

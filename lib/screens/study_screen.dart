@@ -336,8 +336,8 @@ class _StudyState extends State<StudyScreen> {
                   ),
                   Text(
                     t(
-                      'Translations · quran_flutter 1.0.3 · Attribution under review',
-                      'ትርጉሞች · quran_flutter 1.0.3 · ግምገማ ላይ',
+                      'Translations · Attribution under review',
+                      'ትርጉሞች · ግምገማ ላይ',
                     ),
                     style: Theme.of(ctx).textTheme.bodySmall,
                   ),

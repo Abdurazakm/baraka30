@@ -49,7 +49,7 @@ class _CardState extends State<DuaCardPage> {
       ).invokeMethod<void>('shareAdhkarCard', {
         'png': Uint8List.sublistView(bytes),
         'text':
-            '${widget.entry.title}\n${widget.entry.reference}\n${widget.credit}\nBaraka internal preview · Independent review pending',
+            '${widget.entry.title}\n${widget.entry.reference}\n${widget.credit}\nBaraka preview · Independent review pending',
       });
     } catch (_) {
       if (mounted) {
@@ -177,7 +177,7 @@ class _CardState extends State<DuaCardPage> {
                                     ? interfaceText(context, "Fitrahive · MIT")
                                     : interfaceText(
                                         context,
-                                        "OpenDua.org v0.0.5 · Ihsan Labs at HDF · CC BY 4.0",
+                                        "OpenDua.org · Ihsan Labs at HDF · CC BY 4.0",
                                       ),
                                 style: const TextStyle(fontSize: 12),
                               ),

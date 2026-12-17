@@ -393,7 +393,7 @@ class _DownloadsScreenState extends State<DownloadsScreen>
                     ),
                     (
                       'Hadith',
-                      '16,674 records · 24.1 MB bundled',
+                      '16,674 Hadith · 24.1 MB included',
                       Icons.library_books_outlined,
                       const HadithLibrary(),
                     ),
@@ -466,7 +466,7 @@ class _DownloadsScreenState extends State<DownloadsScreen>
                             ? '604 ገጾችን ያለ በይነመረብ ማንበብ ይችላሉ።'
                             : interfaceText(
                                 context,
-                                "604 pages · 71.3 MB bundled. Bundled books update with the app.",
+                                "604 pages · 71.3 MB included. These books update with the app.",
                               ),
                       ),
                     ),
