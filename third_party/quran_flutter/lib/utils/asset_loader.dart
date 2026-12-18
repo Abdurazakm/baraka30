@@ -5,8 +5,12 @@ import 'package:quran_flutter/quran.dart';
 
 /// A class responsible for loading assets and parsing Quran text files.
 class AssetLoader {
+  static Future<String> Function(String)? externalLoader;
+
   /// Loads an asset file from the given [path].
   static Future<String> loadAsset(String path) async {
+    final loader = externalLoader;
+    if (loader != null) return loader(path);
     return await rootBundle.loadString(path, cache: false);
   }
 

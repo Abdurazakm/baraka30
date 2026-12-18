@@ -1,3 +1,6 @@
+import java.util.Base64
+import javax.imageio.ImageIO
+import groovy.json.JsonSlurper
 import java.util.Properties
 
 plugins {
@@ -13,7 +16,30 @@ rootProject.file("key.properties").takeIf { it.isFile }?.inputStream()?.use { up
 val hasUploadKey = listOf("storeFile", "storePassword", "keyAlias", "keyPassword")
     .all { !upload.getProperty(it).isNullOrBlank() }
 
+// Keep the full offline edition available. One flag selects both the
+// Dart download paths and the corresponding Android asset exclusions.
+val compact = providers.gradleProperty("dart-defines").orNull.orEmpty()
+    .split(",").any { it == Base64.getEncoder().encodeToString("BARAKA_COMPACT=true".toByteArray()) }
+
+val compactRes = layout.buildDirectory.dir("generated/compact/res")
+val compactSounds = tasks.register<Copy>("prepareCompactSounds") {
+    val raw = file("src/main/res/raw")
+    for (sound in raw.listFiles().orEmpty().filter { it.name.startsWith("azan_") }) {
+        from(raw.resolve("prayer_chime.mp3")) {
+            rename { sound.name }
+        }
+    }
+    into(compactRes.map { it.dir("raw") })
+}
+
 android {
+    if (compact) {
+        packaging.jniLibs.useLegacyPackaging = true
+        packaging.jniLibs.excludes.add("lib/x86/**")
+        sourceSets.maybeCreate("qaRelease").res.srcDir(compactRes)
+        if (project.hasProperty("split-per-abi")) splits.abi.isUniversalApk = true
+    }
+
     namespace = "com.example.baraka30"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = "27.0.12077973"
@@ -100,4 +126,30 @@ tasks.matching {
         "bundleProductionRelease", "assembleProductionRelease", "packageProductionReleaseBundle")
 }.configureEach {
     dependsOn(verifyPublication)
+}
+
+
+if (compact) {
+    tasks.matching { it.name == "preQaReleaseBuild" }.configureEach {
+        dependsOn(compactSounds)
+    }
+    val catalog = rootProject.file("../assets/data/downloads.json")
+    val downloads = (JsonSlurper().parse(catalog) as Map<*, *>)["files"] as Map<*, *>
+    tasks.withType<Copy>().matching { it.name == "copyFlutterAssetsQaRelease" }.configureEach {
+        inputs.file(catalog)
+        for (key in downloads.keys.filterIsInstance<String>()) {
+            exclude("**/flutter_assets/" + key, "flutter_assets/" + key, key)
+        }
+        // Encode only the packaged tour pictures at mobile JPEG quality.
+        // Always read originals so repeated builds never compound compression.
+        val pictures = rootProject.file("../assets/onboarding")
+        doLast {
+            val output = (this as Copy).destinationDir.resolve("flutter_assets/assets/onboarding")
+            for (original in pictures.listFiles().orEmpty().filter { it.extension == "jpg" }) {
+                val target = output.resolve(original.name)
+                val picture = ImageIO.read(original)
+                target.outputStream().use { check(ImageIO.write(picture, "jpg", it)) }
+            }
+        }
+    }
 }

@@ -1,3 +1,4 @@
+import 'package:baraka30/services/content_store.dart';
 import 'package:baraka30/services/interface_text.dart';
 import 'dart:async';
 import 'package:audioplayers/audioplayers.dart';
@@ -51,7 +52,7 @@ const dhikrTracks = {
 Future<Uint8List> dhikrAudio(String id) async {
   final (file, pin) = dhikrTracks[id]!;
   final bytes = Uint8List.sublistView(
-    await rootBundle.load('assets/audio/adhkar/OD-$file.mp3'),
+    await ContentStore.load('assets/audio/adhkar/OD-$file.mp3'),
   );
   if (withdrawnDigests.contains(pin) ||
       sha256.convert(bytes).toString() != pin) {

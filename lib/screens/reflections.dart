@@ -2,7 +2,7 @@ import 'package:baraka30/services/interface_text.dart';
 import '../widgets/recovery.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:baraka30/services/content_store.dart';
 import 'package:quran_flutter/quran_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'azkar_screen.dart';
@@ -230,22 +230,34 @@ class _ReflectionsState extends State<Reflections> {
                             onPressed: () async {
                               final ref = v[4].split(':'),
                                   b = int.parse(ref.first);
-                              final data = jsonDecode(
-                                await rootBundle.loadString(
-                                  'assets/data/${hadithFiles[b]}.json',
-                                ),
-                              );
-                              final row = data[1][int.parse(ref.last) - 1];
-                              if (context.mounted) {
-                                await openHadith(
-                                  context,
-                                  HadithRecord(
-                                    b,
-                                    row,
-                                    data[0][row[1].toString()],
+                              try {
+                                final data = jsonDecode(
+                                  await ContentStore.text(
+                                    'assets/data/${hadithFiles[b]}.json',
                                   ),
-                                  p,
                                 );
+                                final row = data[1][int.parse(ref.last) - 1];
+                                if (context.mounted) {
+                                  await openHadith(
+                                    context,
+                                    HadithRecord(
+                                      b,
+                                      row,
+                                      data[0][row[1].toString()],
+                                    ),
+                                    p,
+                                  );
+                                }
+                              } on Exception {
+                                if (context.mounted) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content: Text(
+                                        'Connect to download this Hadith, then try again.',
+                                      ),
+                                    ),
+                                  );
+                                }
                               }
                             },
                             child: Text(hadithName(v[4])),

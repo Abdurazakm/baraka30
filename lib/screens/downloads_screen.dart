@@ -1,3 +1,5 @@
+import 'package:baraka30/services/content_store.dart';
+import 'library_setup.dart';
 import 'package:baraka30/services/interface_text.dart';
 import '../widgets/recovery.dart';
 import '../services/app_errors.dart';
@@ -383,7 +385,10 @@ class _DownloadsScreenState extends State<DownloadsScreen>
               padding: const EdgeInsets.all(16),
               children: [
                 if (!_isWeb) ...[
-                  const OfflineBooksPanel(),
+                  if (compactEdition)
+                    const LibraryPanel()
+                  else
+                    const OfflineBooksPanel(),
                   for (final (title, caption, icon, screen) in [
                     (
                       'Tafsir',
@@ -393,7 +398,9 @@ class _DownloadsScreenState extends State<DownloadsScreen>
                     ),
                     (
                       'Hadith',
-                      '16,674 Hadith · 24.1 MB included',
+                      compactEdition
+                          ? '16,674 Hadith'
+                          : '16,674 Hadith · 24.1 MB included',
                       Icons.library_books_outlined,
                       const HadithLibrary(),
                     ),
@@ -462,7 +469,9 @@ class _DownloadsScreenState extends State<DownloadsScreen>
                             : interfaceText(context, "Mushaf pages"),
                       ),
                       subtitle: Text(
-                        strings.language == AppLanguage.amharic
+                        compactEdition
+                            ? '604 pages · Download as you read'
+                            : strings.language == AppLanguage.amharic
                             ? '604 ገጾችን ያለ በይነመረብ ማንበብ ይችላሉ።'
                             : interfaceText(
                                 context,

@@ -1,3 +1,4 @@
+import 'package:baraka30/services/content_store.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -23,13 +24,15 @@ class RecordingGuide {
     AdhkarCategory category,
   ) async {
     if (!resourceAvailable(index)) return {};
-    final raw = Uint8List.sublistView(await rootBundle.load(index));
+    final raw = Uint8List.sublistView(await ContentStore.load(index));
     checkResource(index, raw);
     final data = jsonDecode(utf8.decode(raw)) as Map<String, dynamic>;
     final result = <String, List<RecordingGuide>>{};
     for (final entry in category.entries) {
       for (final x in entry.items) {
-        if (x.audio == null || x.stepId == null || !data.containsKey(x.stepId)) {
+        if (x.audio == null ||
+            x.stepId == null ||
+            !data.containsKey(x.stepId)) {
           continue;
         }
         final texts = entry.items
@@ -97,7 +100,7 @@ class RecordingGuide {
   }
 
   Future<Uint8List> audio() async {
-    final data = await rootBundle.load(asset);
+    final data = await ContentStore.load(asset);
     final bytes = Uint8List.sublistView(data);
     checkResource(asset, bytes);
     return bytes;

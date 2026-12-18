@@ -1,3 +1,4 @@
+import 'package:baraka30/services/content_store.dart';
 import 'language_catalog.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -173,17 +174,18 @@ class AzanDevice {
       await channel.invokeMapMethod<String, bool>('status') ?? {};
   static Future<void> settings(String page) => channel.invokeMethod<void>(page);
   static Future<String?> choose() => channel.invokeMethod<String>('choose');
-  static Future<void> preview(
-    AzanSettings settings,
-    bool dawn,
-    bool am,
-  ) async => channel.invokeMethod<void>('preview', {
-    ...settings.options,
-    'dawn': dawn,
-    'reduced':
-        (await SharedPreferences.getInstance()).getBool('ui.easyRead') ?? false,
-    'am': am,
-  });
+  static Future<void> preview(AzanSettings settings, bool dawn, bool am) async {
+    await ContentStore.azan(dawn ? settings.fajr : settings.voice);
+    await channel.invokeMethod<void>('preview', {
+      ...settings.options,
+      'dawn': dawn,
+      'reduced':
+          (await SharedPreferences.getInstance()).getBool('ui.easyRead') ??
+          false,
+      'am': am,
+    });
+  }
+
   static Future<void> schedule(
     SharedPreferences p,
     AzanSettings settings, {

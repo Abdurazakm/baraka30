@@ -1,3 +1,5 @@
+import 'package:quran_flutter/quran_flutter.dart';
+import '../services/content_store.dart';
 import 'package:baraka30/services/interface_text.dart';
 import '../services/offline_books.dart';
 import 'dart:convert';
@@ -78,6 +80,39 @@ class _MadaniPageState extends State<MadaniPage> {
   Widget build(BuildContext context) => FutureBuilder<_Sheet>(
     future: _pending,
     builder: (context, snapshot) {
+      if (compactEdition && (snapshot.hasError || _decodeFailed)) {
+        final groups = Quran.getSurahVersesInPageAsList(widget.number);
+        return ListView(
+          padding: const EdgeInsets.all(12),
+          children: [
+            TextButton.icon(
+              icon: const Icon(Icons.download_outlined),
+              label: Text('Download printed page ${widget.number}'),
+              onPressed: () => setState(() {
+                _decodeFailed = false;
+                _pending = _load(widget.number);
+              }),
+            ),
+            for (final group in groups)
+              for (final verse in group.verses.values)
+                ListTile(
+                  onTap: () => widget.options(
+                    '${group.surahNumber}:${verse.verseNumber}',
+                  ),
+                  title: Text(
+                    verse.text,
+                    textDirection: TextDirection.rtl,
+                    style: const TextStyle(
+                      fontFamily: 'Uthmanic',
+                      fontSize: 26,
+                      height: 1.8,
+                    ),
+                  ),
+                  subtitle: Text('${group.surahNumber}:${verse.verseNumber}'),
+                ),
+          ],
+        );
+      }
       if (snapshot.hasError || _decodeFailed) {
         return Center(
           child: SingleChildScrollView(

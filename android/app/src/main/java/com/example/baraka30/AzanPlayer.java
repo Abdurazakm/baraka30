@@ -57,7 +57,11 @@ final class AzanPlayer {
                 else if(!dawn && "first".equals(voice))resource=R.raw.azan_first;
                 else if(!dawn && "second".equals(voice))resource=R.raw.azan_second;
                 else throw new IllegalArgumentException();
-                uri=Uri.parse("android.resource://"+context.getPackageName()+"/"+resource);
+                // Only allow the five resource names validated above.
+                java.io.File downloaded = new java.io.File(context.getFilesDir(),
+                    "library/android/app/src/main/res/raw/azan_" + voice + ".mp3");
+                uri=downloaded.isFile() ? Uri.fromFile(downloaded)
+                    : Uri.parse("android.resource://"+context.getPackageName()+"/"+resource);
             }
             media=new MediaPlayer();
             media.setAudioAttributes(attributes);

@@ -1,3 +1,4 @@
+import 'package:baraka30/services/content_store.dart';
 import 'package:baraka30/services/interface_text.dart';
 import 'dart:async';
 import 'package:audioplayers/audioplayers.dart';
@@ -177,7 +178,15 @@ class _HandsFreeState extends State<HandsFree> with WidgetsBindingObserver {
       if (!mounted || session != token) return;
       await publish();
       if (!mounted || session != token) return;
-      await player.play(AssetSource('audio/adhkar/${track.item.audio}'));
+      final path = 'audio/adhkar/${track.item.audio}';
+      final source = compactEdition
+          ? BytesSource(
+              await ContentStore.instance.read('assets/$path'),
+              mimeType: 'audio/mpeg',
+            )
+          : AssetSource(path);
+      if (!mounted || session != token) return;
+      await player.play(source);
       if (!mounted || session != token) return;
       if (rate != 1) await player.setPlaybackRate(rate);
       if (mounted && session == token) setState(() => working = false);

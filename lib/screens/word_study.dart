@@ -3,7 +3,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:baraka30/services/content_store.dart';
 import 'package:quran_flutter/quran_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../services/offline_quran_service.dart';
@@ -25,7 +25,7 @@ class LessonWords {
   ).difference(DateTime.utc(2026)).inDays;
   static Future<LessonWords> load(String? reference, DateTime date) async {
     final lines = const LineSplitter().convert(
-      await rootBundle.loadString('assets/data/word_study.txt'),
+      await ContentStore.text('assets/data/word_study.txt'),
     );
     final line = reference == null
         ? lines[day(date) % lines.length]

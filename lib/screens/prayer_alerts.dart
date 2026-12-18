@@ -1,3 +1,4 @@
+import 'package:baraka30/services/content_store.dart';
 import 'package:baraka30/services/interface_text.dart';
 import '../services/app_language.dart';
 import 'package:flutter/material.dart';
@@ -99,6 +100,12 @@ class _PrayerAlerts extends State<PrayerAlerts> with WidgetsBindingObserver {
       error = null;
     });
     try {
+      if (android && azan.full.contains('fajr')) {
+        await ContentStore.azan(azan.fajr);
+      }
+      if (android && azan.full.any((key) => key != 'fajr')) {
+        await ContentStore.azan(azan.voice);
+      }
       if (offerDefaults) {
         await NotificationService.instance.configureDefaults(
           widget.prefs,

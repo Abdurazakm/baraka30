@@ -1,3 +1,5 @@
+import 'package:baraka30/services/content_store.dart';
+import 'screens/library_setup.dart';
 import 'services/interface_text.dart';
 import 'services/app_errors.dart';
 import 'features/adhkar/perpetual.dart';
@@ -44,6 +46,10 @@ Future<void> _start({bool retry = false}) async {
   var message =
       'Private storage could not be opened. Unlock your phone and try again. Keep the app installed to preserve your records.';
   try {
+    if (compactEdition) {
+      await ContentStore.initialize();
+      AssetLoader.externalLoader = ContentStore.text;
+    }
     PrivateStore.install();
     final prefs = await SharedPreferences.getInstance();
     // SharedPreferences updates its cache before a disk write completes.
@@ -501,6 +507,22 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
 
   int _index = 0;
   int _resumeToken = 0;
+  Future<void> offerLibrary() async {
+    if (!compactEdition || showSetup) return;
+    final prefs = await SharedPreferences.getInstance();
+    if (!mounted ||
+        prefs.getBool('library.offered') == true ||
+        ModalRoute.of(context)?.isCurrent != true) {
+      return;
+    }
+    await prefs.setBool('library.offered', true);
+    if (!mounted) return;
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const LibrarySetup()),
+    );
+  }
+
   late bool showSetup = widget.setupPrefs != null;
 
   @override
@@ -510,6 +532,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         _renew();
+        offerLibrary();
         _refreshPlan();
         if (AzanDevice.supported) _checkPlanLaunch();
         if (NotificationService.supportsDhikr) QuickDhikr.connect(context);
@@ -628,6 +651,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
         showTour: true,
         onFinished: () {
           setState(() => showSetup = false);
+          offerLibrary();
           _refreshPlan();
         },
       );

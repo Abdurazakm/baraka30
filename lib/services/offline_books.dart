@@ -1,3 +1,4 @@
+import 'package:baraka30/services/content_store.dart';
 import 'dart:io';
 import 'dart:convert';
 import 'package:crypto/crypto.dart';
@@ -50,7 +51,7 @@ class OfflineBooks {
     } catch (_) {
       /* Storage is optional, including during plugin startup. */
     }
-    final bytes = await rootBundle.load(key);
+    final bytes = await ContentStore.load(key);
     // Verify each scan just once, off the UI isolate while a page is sliding.
     if (pageHash != null &&
         await compute(digest, Uint8List.sublistView(bytes)) != pageHash) {
@@ -79,7 +80,7 @@ class OfflineBooks {
       } else {
         await local.parent.create(recursive: true);
         final expected = group == 0 ? pages['${i + 1}'][2] : bookPins[key];
-        final data = Uint8List.sublistView(await rootBundle.load(key));
+        final data = Uint8List.sublistView(await ContentStore.load(key));
         final hash = data.length > 400000
             ? await compute(digest, data)
             : digest(data);

@@ -1,3 +1,4 @@
+import 'package:baraka30/services/content_store.dart';
 import 'package:baraka30/services/interface_text.dart';
 import '../../screens/azkar_screen.dart' show dailyChanges;
 import '../../services/notification_service.dart';
@@ -438,7 +439,14 @@ class _Reader extends State<AdhkarDetailScreen>
       await p.stop();
       if (!mounted || playing != item.id || sequence != token) return;
       final source = guide == null
-          ? AssetSource('audio/adhkar/${item.audio}')
+          ? compactEdition
+                ? BytesSource(
+                    await ContentStore.instance.read(
+                      'assets/audio/adhkar/${item.audio}',
+                    ),
+                    mimeType: 'audio/mpeg',
+                  )
+                : AssetSource('audio/adhkar/${item.audio}')
           : BytesSource(await guide.audio(), mimeType: 'audio/mpeg');
       if (!mounted || token != sequence) return;
       await p.play(source);
