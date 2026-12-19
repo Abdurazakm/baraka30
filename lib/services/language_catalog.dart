@@ -1,3 +1,6 @@
+import 'labels/essentials.dart';
+import 'labels/library.dart';
+import 'labels/streak.dart';
 import 'translated_labels.g.dart';
 import 'interface_languages.dart';
 
@@ -40,7 +43,11 @@ extension InterfaceLanguage on AppLanguage {
           (this == AppLanguage.arabic ? _moreArabic[source] : null);
       if (existing != null) return existing;
     }
-    final draft = translatedLabels[source];
+    final draft =
+        libraryLabels[source] ??
+        essentialsLabels[source] ??
+        streakLabels[source] ??
+        translatedLabels[source];
     return draft == null ? source : draft[index - 1];
   }
 }

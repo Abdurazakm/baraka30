@@ -19,6 +19,13 @@ import '../features/adhkar/data/library.dart'
 import '../features/adhkar/reader.dart';
 import '../features/adhkar/reading_type.dart';
 import '../services/translation_review.dart';
+import '../features/library/catalog.dart';
+import '../features/library/files.dart';
+import '../features/library/reader.dart';
+import '../features/library/search.dart';
+import '../features/library/store.dart';
+import '../features/library/subject.dart';
+import '../features/library/subjects.dart';
 import 'azkar_screen.dart';
 import 'study_screen.dart';
 
@@ -84,6 +91,7 @@ class _Search extends State<LibrarySearch> {
     Icons.library_books_outlined,
     Icons.auto_stories,
     Icons.history_edu,
+    Icons.local_library_outlined,
   ];
   Timer? debounce;
   int editionCount = 0;
@@ -170,6 +178,83 @@ class _Search extends State<LibrarySearch> {
     if (mounted) setState(() {});
   }
 
+  List<LibrarySubject> _topics = const [];
+  void Function(LibrarySubject)? _openTopic;
+
+  /// Published books and lessons, found by title, topic, question or any text
+  /// already saved on this device. Nothing appears until something is approved.
+  Future<void> _prepareLibrary() async {
+    try {
+      final shelf = LibraryShelf(await SharedPreferences.getInstance());
+      final files = await LibraryFiles.open();
+      if (!mounted || files.catalog.editions.isEmpty) return;
+      final language = AppStrings.of(context).language;
+      labels.add(interfaceText(context, 'Islamic Library'));
+      for (final edition in files.catalog.editions) {
+        if (edition.language !=
+            shelf.language(edition.area, InterfaceLanguage(language).code)) {
+          continue;
+        }
+        final names = {
+          for (final s in areaSubjects(edition.area))
+            s.id: subjectText(s, language),
+          for (final p in files.catalog.people)
+            p.id: [...p.names.values, ...p.variants].join(' '),
+        };
+        for (final chapter in edition.chapters) {
+          var body = '';
+          if (edition.uses.contains(LibraryUse.search) &&
+              await files.saved([chapter.file])) {
+            try {
+              final document = await files.chapter(
+                edition,
+                chapter,
+                savedOnly: true,
+              );
+              body = document.passages.map((p) => p.text).join(' ');
+            } on Exception {
+              // The title still leads to the chapter.
+            }
+          }
+          if (!mounted) return;
+          items.add(
+            _Result(
+              6,
+              chapter.title,
+              [edition.title, edition.author].join(' · '),
+              () => push(
+                LibraryReader(
+                  shelf: shelf,
+                  files: files,
+                  edition: edition,
+                  chapter: chapter.id,
+                ),
+              ),
+              extra: [
+                for (final s in chapter.subjects) names[s] ?? '',
+                body,
+              ].join(' '),
+            ),
+          );
+        }
+      }
+      if (files.catalog.inArea(LibraryArea.essentials).isNotEmpty) {
+        _topics = [...essentialQuestions, ...essentialTopics];
+        _openTopic = (s) => push(
+          SubjectScreen(
+            shelf: shelf,
+            files: files,
+            area: LibraryArea.essentials,
+            subject: s.id,
+          ),
+        );
+      }
+    } on Exception {
+      failed = true;
+    }
+    if (mounted) setState(() {});
+  }
+
   String hadithPreview(HadithRecord item, String text) {
     final excerpt = hadithExcerpt(
       item,
@@ -188,7 +273,10 @@ class _Search extends State<LibrarySearch> {
   void initState() {
     super.initState();
     prepare();
-    if (!widget.assistant) _prepareSeerah();
+    if (!widget.assistant) {
+      _prepareSeerah();
+      _prepareLibrary();
+    }
   }
 
   @override
@@ -644,6 +732,25 @@ class _Search extends State<LibrarySearch> {
                                 "No matching local entries.",
                               ),
                             ),
+                          if (_openTopic case final open?
+                              when q.length >= 3 &&
+                                  (section == 0 || section == 6))
+                            for (final topic in findSubjects(
+                              _topics,
+                              query,
+                              AppStrings.of(context).language,
+                            ).take(3))
+                              ListTile(
+                                contentPadding: EdgeInsets.zero,
+                                leading: const Icon(Icons.topic_outlined),
+                                title: Text(
+                                  interfaceText(context, topic.title),
+                                ),
+                                subtitle: Text(
+                                  interfaceText(context, 'Islamic Essentials'),
+                                ),
+                                onTap: () => open(topic),
+                              ),
                         ],
                       ),
                     ),

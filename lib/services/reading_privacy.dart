@@ -32,6 +32,8 @@ class PrivateStore extends SharedPreferencesStorePlatform {
     'reading.restore.',
     'snapshot.',
     'correction.',
+    'streak.',
+    'shelf.',
   ].any((prefix) => key.startsWith('flutter.$prefix'));
   static void install() {
     if (SharedPreferencesStorePlatform.instance is! PrivateStore) {
@@ -62,28 +64,43 @@ class PrivateStore extends SharedPreferencesStorePlatform {
     return job;
   }
 
+  /// Told the preference name after a change has reached storage. The streak
+  /// follows saved completions here without altering the features it reads.
+  static ValueChanged<String>? written;
+  Future<bool> _announced(String key, Future<bool> save) async {
+    final saved = await save;
+    if (key.startsWith('flutter.')) written?.call(key.substring(8));
+    return saved;
+  }
+
   @override
-  Future<bool> remove(String key) => _checked(
-    () => encrypt && protects(key)
-        ? _enqueue(() => disk.remove(key))
-        : disk.remove(key),
+  Future<bool> remove(String key) => _announced(
+    key,
+    _checked(
+      () => encrypt && protects(key)
+          ? _enqueue(() => disk.remove(key))
+          : disk.remove(key),
+    ),
   );
 
   Future<void> _writes = Future.value();
   @override
-  Future<bool> setValue(String type, String key, Object value) => _checked(() {
-    if (!encrypt || !protects(key)) return disk.setValue(type, key, value);
-    return _enqueue(() async {
-      final encoded = await studyChannel.invokeMethod<String>('seal', {
-        'name': key,
-        'text': jsonEncode(value),
+  Future<bool> setValue(String type, String key, Object value) => _announced(
+    key,
+    _checked(() {
+      if (!encrypt || !protects(key)) return disk.setValue(type, key, value);
+      return _enqueue(() async {
+        final encoded = await studyChannel.invokeMethod<String>('seal', {
+          'name': key,
+          'text': jsonEncode(value),
+        });
+        if (encoded == null || encoded.isEmpty) {
+          throw const SaveFailure();
+        }
+        return disk.setValue('String', key, '$marker$encoded');
       });
-      if (encoded == null || encoded.isEmpty) {
-        throw const SaveFailure();
-      }
-      return disk.setValue('String', key, '$marker$encoded');
-    });
-  });
+    }),
+  );
 
   @override
   Future<Map<String, Object>> getAll() async {

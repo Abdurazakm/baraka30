@@ -90,7 +90,7 @@ def inventory():
                  'audit/android-runtime.json', 'tool/android_inventory.gradle',
                  'audit/page-reference.json', 'tool/page_integrity.py', 'tool/phase0.py',
                  'tool/check_origins.py', 'tool/index_divisions.py', 'tool/export_i18n_workbench.dart',
-                 'audit/COMPANION_REVIEW.md','audit/AZAN_REVIEW.md','audit/DAILY_TOOLS.md','tool/import_word_times.py','tool/check_azan.py','tool/import_places.py','tool/adhkar.py','tool/adhkar_topics.txt','audit/adhkar_audio.json','audit/adhkar_audio_notice.txt','audit/ADHKAR.md','tool/import_dhikr.py','audit/fitrahive/lock.json','audit/TASBIH_REVIEW.md','audit/PHASE_RESEARCH.md','audit/datasets.json','audit/services.json','audit/reviews.json']:
+                 'audit/COMPANION_REVIEW.md','audit/AZAN_REVIEW.md','audit/DAILY_TOOLS.md','tool/import_word_times.py','tool/check_azan.py','tool/import_places.py','tool/adhkar.py','tool/adhkar_topics.txt','audit/adhkar_audio.json','audit/adhkar_audio_notice.txt','audit/ADHKAR.md','tool/import_dhikr.py','audit/fitrahive/lock.json','audit/TASBIH_REVIEW.md','audit/PHASE_RESEARCH.md','audit/datasets.json','audit/services.json','audit/reviews.json','audit/library_sources.json','tool/library.py']:
         files[name] = sha((ROOT/name).read_bytes().replace(b'\r\n',b'\n'))
     entries = {}
     leads = ('bukhari:1 bukhari:6465 bukhari:6018 bukhari:6114 bukhari:13 '

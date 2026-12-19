@@ -15,6 +15,9 @@ class FocusReader extends StatefulWidget {
   final int initial;
   final int? initialId;
   final int? suppressedId;
+
+  /// Off while a citation is open, so looking around never counts pages.
+  final bool credit;
   final SharedPreferences? preferences;
   final Set<String> highlights;
   final FutureOr<void> Function(String) select;
@@ -24,6 +27,7 @@ class FocusReader extends StatefulWidget {
     required this.initial,
     this.initialId,
     this.suppressedId,
+    this.credit = true,
     this.preferences,
     required this.highlights,
     required this.select,
@@ -170,9 +174,9 @@ class _FocusReaderState extends State<FocusReader>
                             transform: zoom,
                             dragging: dragging,
                             active:
+                                widget.credit &&
                                 page == n &&
                                 widget.suppressedId != offset + n &&
-                                !store!.paused &&
                                 selected == null &&
                                 (!paired ||
                                     matrix.getMaxScaleOnAxis() <= 1.001),

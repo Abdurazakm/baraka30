@@ -15,7 +15,7 @@ The app uses legacy SharedPreferences, JSON strings and lists, application-priva
 | Other Android files | `noBackupFilesDir/seerah-recordings/{lang}-{1..108}.audio` for imported en/ar/am audio. [SeerahRecordings](../android/app/src/main/kotlin/com/example/baraka30/SeerahRecordings.kt) validates content URI, 32 MiB limit, audio, absence of video and duration before rename. Custom Azan uses a persisted URI grant. `cacheDir/adhkar_cards/` holds share images. |
 | Immutable content | [Inventory](EXTERNAL_SOURCES_AND_RESILIENCE.md#packaged-originals-and-import-provenance). The app can remove working copies independently. Removing app data also removes progress and internal snapshots. External documents remain under the selected provider's control. |
 
-[PrivateStore](../lib/services/reading_privacy.dart) wraps the platform interface before preferences load. On Android the exact logical prefix list is `user_lat`, `user_lng`, `prayer.city`, `qibla.rooms.`, `personal.azkar.`, `journal.`, `reflection.`, `local.v1.`, `circle.`, `note.`, `seerah.note.`, `seerah.group`, `reading.restore.`, `snapshot.` and `correction.`. Matching **values** are JSON-encoded and stored as `b30.secure.v1:` plus Base64 of a 12-byte IV and AES-256-GCM ciphertext with 128-bit tag. [ReadingTools](../android/app/src/main/kotlin/com/example/baraka30/ReadingTools.kt) binds the physical name as authenticated data. A legacy clear value is sealed on load. Names, dates in keys, cached values and remaining fields stay outside this encryption. Other platforms use the underlying store without this Android protection.
+[PrivateStore](../lib/services/reading_privacy.dart) wraps the platform interface before preferences load. On Android the exact logical prefix list is `user_lat`, `user_lng`, `prayer.city`, `qibla.rooms.`, `personal.azkar.`, `journal.`, `reflection.`, `local.v1.`, `circle.`, `note.`, `seerah.note.`, `seerah.group`, `reading.restore.`, `snapshot.`, `correction.`, `streak.` and `shelf.`. Matching **values** are JSON-encoded and stored as `b30.secure.v1:` plus Base64 of a 12-byte IV and AES-256-GCM ciphertext with 128-bit tag. [ReadingTools](../android/app/src/main/kotlin/com/example/baraka30/ReadingTools.kt) binds the physical name as authenticated data. A legacy clear value is sealed on load. Names, dates in keys, cached values and remaining fields stay outside this encryption. Other platforms use the underlying store without this Android protection.
 
 Local encryption uses Keystore alias `baraka30.local.v1`. Keep its lifecycle independent of the reading-plan version. Changing or losing that key makes the protected data unreadable.
 
@@ -89,6 +89,24 @@ These shapes apply to decoded values. [ReadingArchive](../lib/services/reading_a
 | `seerah.episodes`, `seerah.stars` | Distinct canonical strings 0–107. `seerah.episode` is an integer 0–107, `seerah.pace` 1/6/9, `seerah.last` an integer 0–9,999 on import. |
 | `seerah.days`, `seerah.studyDays`, `seerah.saved`, `seerah.read`, `seerah.quiz`, `seerah.lessons`, `seerah.highlights` | First two are date lists. Remaining lists accept one or two 1–4 digit numeric components separated by a colon. Validate actual chapter and lesson membership before extending this format. |
 
+## Islamic Library and streak records
+
+Each value below except the two reminder choices is a JSON string with `version` 1. All are encrypted on Android. A reading or daily record that cannot be decoded is left as it is and reported. It is never replaced by an empty one, and it is left out of a new backup with a message. Unreadable `shelf.settings.v1` returns to the defaults, and an unreadable `streak.celebrated.v1` is worked out again from the daily records. [SavedValues](../lib/services/saved_values.dart) keeps showing the earlier value until storage accepts a new one.
+
+| Key | Record |
+| --- | --- |
+| `streak.v1.{YYYY-MM}` | `days` by local date. Each has `done`, an object of activity names to completion references, and optional `listened` seconds, 0–86,400. |
+| `streak.settings.v1` | `since`, `hidden`, reminder `times`, and dated changes to `tracking` and `protection`. |
+| `streak.celebrated.v1` | The last celebrated date and earned badges, so a message is shown once. |
+| `streak.reminders` | A list of the streak reminders that are on. This device only. |
+| `shelf.v1.{edition}` | `places`, `done`, `bookmarks`, `highlights`, `notes` and `scores` by chapter or passage. |
+| `shelf.settings.v1` | Chosen languages, editions, reading appearance and reference links. |
+| `shelf.reminders` | Daily reading times by library area. This device only. |
+
+Streak totals, freezes and milestones are worked out from the daily records. Library reminders use notification IDs 7600–7603. The streak uses one notification, ID 7700, with request codes 7700–7702.
+
+Android keeps the reminder plan outside this encryption in its own `streak_reminders` preferences: `plan` (open dates, times and the reminder wording), `armed`, `last` and `posted`. It holds no activity names, counts or streak length. The open dates do show whether today is complete.
+
 ## Reminders and device state
 
 [PerpetualDhikr](../lib/features/adhkar/perpetual.dart) encodes `dhikr.reminders.v1` as a single JSON string. Malformed settings load disabled. [DhikrReceiver](../android/app/src/main/kotlin/com/example/baraka30/DhikrReceiver.kt) can read the projection without a Flutter engine.
@@ -136,6 +154,7 @@ Listening stores `reader.listened`, `listen.offset`, a recent `listen.history` o
 | `plan.{start,paused}`, `quran_progress_date`, `quran_progress_month`, `reading.days` | Valid dates, month string or list of dates as appropriate. |
 | `study.saved`, `review.queue`, `quran_highlighted_verses`, `adhkar.saved`, `note.{S:A}` | Verify membership in current verse or Adhkar sets. The four lists are bounded by the respective catalog and deduplicated. |
 | `journal.{date}`, `reflection.{timestamp}`, `local.v1.{scope}.{month}` with optional `.goal`, `circle.{goal,done}.{0..3}`, `hadith.saved` | Shapes above. The general extra-list guard caps lists at 50,000 strings and each string at 10,000 characters before narrower checks. |
+| `streak.v1.{YYYY-MM}`, `streak.{settings,celebrated}.v1`, `shelf.v1.{edition}`, `shelf.settings.v1` | Combined by date, passage or setting instead of being overwritten. When a backup replaces, its dates and choices win, and dates, places and marks found only on this device stay. Reminder delivery is left out. |
 | `seerah.{saved,episodes,stars,read,quiz,days,studyDays,lessons,highlights,group,last,episode,pace}`, `seerah.{note,review}.{0..35}` | Study shapes above. |
 
 Everything else is omitted, including authentication, coordinates, checklist records, custom reminders, native alarms, review due dates, audio and caches. A user export can include sensitive reflections, names and amounts.

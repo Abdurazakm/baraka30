@@ -216,17 +216,23 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Source and storage'));
+    await tester.tap(find.byTooltip('About this Tafsir'));
     await tester.pumpAndSettle();
-    expect(
-      find.descendant(
-        of: find.byType(AlertDialog),
-        matching: find.text('Quranic Universal Library · Spa5k\nSaved offline'),
-      ),
-      findsOneWidget,
-    );
+    final sheet = find.byType(BottomSheet);
+    for (final text in [
+      'Quranic Universal Library · Spa5k\nv1.2.3',
+      'Saved offline',
+      'Ismail ibn Umar ibn Kathir\nإسماعيل بن عمر بن كثير\nDied 774 AH',
+      'Independent review of this text is not finished. Ask a qualified scholar before you rely on it.',
+    ]) {
+      expect(
+        find.descendant(of: sheet, matching: find.text(text)),
+        findsOneWidget,
+        reason: text,
+      );
+    }
     expect(find.text('Copy source'), findsNothing);
-    await tester.tap(find.text('Close'));
+    Navigator.pop(tester.element(sheet));
     await tester.pumpAndSettle();
     for (final item in [...Edition.core.skip(1), Edition.core.first]) {
       final picker = find.byKey(const ValueKey('tafsir-work'));

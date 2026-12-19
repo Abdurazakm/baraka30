@@ -17,6 +17,8 @@ import '../services/translation_review.dart';
 import '../tafsir/controller.dart';
 import '../tafsir/repository.dart';
 import '../tafsir/study_body.dart';
+import '../features/streak/records.dart';
+import '../features/streak/widgets.dart';
 import 'azkar_screen.dart';
 
 class PassageScreen extends StatefulWidget {
@@ -500,6 +502,13 @@ class _PassageState extends State<PassageScreen>
                       const Divider(height: 24),
                     ],
                     trailing: [
+                      if (primary && study.selected != null)
+                        FinishReading(
+                          key: ValueKey('finish-$ref'),
+                          prefs: widget.prefs,
+                          activity: StreakActivity.tafsir,
+                          reference: ref,
+                        ),
                       if (widget.prefs.getString('note.$ref') case final note?)
                         Card(
                           child: ListTile(

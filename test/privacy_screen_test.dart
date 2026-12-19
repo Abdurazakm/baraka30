@@ -10,6 +10,7 @@ void main() {
     expect(find.text('Privacy and data'), findsOneWidget);
     expect(find.textContaining('EveryAyah'), findsOneWidget);
     expect(find.textContaining('unprotected backup'), findsOneWidget);
+    expect(find.textContaining('streak history, Islamic Library'), findsOne);
     expect(find.text('Removing your data'), findsOneWidget);
     await tester.ensureVisible(find.text('Open-source licenses'));
     await tester.pumpAndSettle();

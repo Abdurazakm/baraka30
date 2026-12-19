@@ -1,5 +1,6 @@
 import 'package:baraka30/services/interface_text.dart';
 import '../widgets/recovery.dart';
+import '../services/app_errors.dart';
 import 'hadith_library.dart';
 import 'seerah.dart';
 import '../services/study_lessons.dart' show studies;
@@ -24,6 +25,8 @@ import '../widgets/sky_panel.dart';
 import 'setup_screen.dart';
 import '../widgets/home_shortcuts.dart';
 import '../features/khatmah/store.dart';
+import '../features/streak/store.dart';
+import '../features/streak/widgets.dart';
 import 'azkar_screen.dart';
 import 'prayer_screen.dart';
 import 'prayer_alerts.dart';
@@ -1147,6 +1150,9 @@ class HomeScreenState extends State<HomeScreen>
     var guidance = _prefs.getBool('home.guidance') ?? false;
     var feedback = _prefs.getBool('reading.feedback') ?? false;
     var reading = _prefs.getBool('home.libraryResume') ?? true;
+    final streakStore = StreakStore(_prefs);
+    final streakShown = streakStore.shown;
+    var streak = streakShown;
     final result = await showModalBottomSheet<List<String>>(
       context: context,
       showDragHandle: true,
@@ -1180,6 +1186,19 @@ class HomeScreenState extends State<HomeScreen>
                         }),
                       ),
                     const Divider(),
+                    SwitchListTile(
+                      title: Text(
+                        interfaceText(context, 'Daily Baraka Streak'),
+                      ),
+                      subtitle: Text(
+                        interfaceText(
+                          context,
+                          'Hiding it keeps your private history.',
+                        ),
+                      ),
+                      value: streak,
+                      onChanged: (v) => update(() => streak = v),
+                    ),
                     SwitchListTile(
                       title: Text(t('Resume library reading', 'ንባብ ይቀጥሉ')),
                       subtitle: Text(
@@ -1237,6 +1256,13 @@ class HomeScreenState extends State<HomeScreen>
         _prefs.setBool('home.libraryResume', reading),
         _prefs.setBool('reading.feedback', feedback),
       ]);
+      if (streak != streakShown) {
+        try {
+          await streakStore.setHidden(!streak);
+        } catch (_) {
+          if (mounted) showProblem(context, AppProblem.storage);
+        }
+      }
       if (mounted) setState(() {});
     }
   }
@@ -1720,6 +1746,7 @@ class HomeScreenState extends State<HomeScreen>
                               prefs: _prefs,
                               showCollections: !simple && shown('collections'),
                             ),
+                            StreakCard(_prefs, openTab: _openTab),
                             const SizedBox(height: 6),
                             _today([
                               if (shown('azkar'))

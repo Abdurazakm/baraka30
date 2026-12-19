@@ -45,10 +45,22 @@ class MainActivity : FlutterActivity() {
     private var reader: MethodChannel? = null
     private var locationStatus: MethodChannel? = null
     private var khatmah: MethodChannel? = null
+    private var streak: MethodChannel? = null
+    private var streakReady = false
     private var dhikr: MethodChannel? = null
     private var dhikrReady = false
     private val countChanged = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         if (key == "count" || key == "day") dhikr?.invokeMethod("count", DhikrReceiver.today(this))
+    }
+
+    override fun onCreate(savedInstanceState: android.os.Bundle?) {
+        // Android repeats the last intent when it rebuilds a closed app. A
+        // reminder opened earlier must not open again.
+        if (savedInstanceState != null && intent.action in setOf(StreakReceiver.OPEN,
+                "SELECT_NOTIFICATION", "SELECT_FOREGROUND_NOTIFICATION")) {
+            intent = Intent(intent).setAction(null)
+        }
+        super.onCreate(savedInstanceState)
     }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
@@ -102,6 +114,20 @@ class MainActivity : FlutterActivity() {
                 "scheduled" -> result.success(KhatmahReceiver.scheduled(this))
                 "sync" -> KhatmahReceiver.sync(this) { allowed ->
                     runOnUiThread { result.success(allowed) }
+                }
+                else -> result.notImplemented()
+            }
+        }
+        streak = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "baraka30/streak")
+        streak?.setMethodCallHandler { call, result ->
+            when (call.method) {
+                "launch" -> {
+                    streakReady = true
+                    result.success(StreakReceiver.launch(this, intent))
+                }
+                "allowed" -> result.success(StreakReceiver.allowed(this, call.arguments as String))
+                "sync" -> StreakReceiver.sync(this, call.arguments as String) { saved ->
+                    runOnUiThread { result.success(saved) }
                 }
                 else -> result.notImplemented()
             }
@@ -186,6 +212,11 @@ class MainActivity : FlutterActivity() {
             else DhikrReceiver.launch(this, intent)?.let { dhikr?.invokeMethod("open", it) }
             return
         }
+        if (intent.action == StreakReceiver.OPEN) {
+            if (!streakReady) setIntent(intent)
+            else StreakReceiver.launch(this, intent)?.let { streak?.invokeMethod("open", it) }
+            return
+        }
         if (intent.action == KhatmahReceiver.OPEN) {
             khatmah?.invokeMethod("resume", null)
             intent.action = null
@@ -255,6 +286,9 @@ class MainActivity : FlutterActivity() {
         reader = null
         khatmah?.setMethodCallHandler(null)
         khatmah = null
+        streak?.setMethodCallHandler(null)
+        streak = null
+        streakReady = false
         DhikrReceiver.state(this).unregisterOnSharedPreferenceChangeListener(countChanged)
         dhikr?.setMethodCallHandler(null)
         dhikr = null

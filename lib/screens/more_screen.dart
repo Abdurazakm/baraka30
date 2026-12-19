@@ -23,6 +23,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../services/app_language.dart';
 import 'azkar_screen.dart';
 import 'downloads_screen.dart';
+import '../features/library/hub.dart';
+import '../features/streak/screen.dart';
 
 (int, int) pageRange(int day, int days, int rounds) {
   if (days < 1 || rounds < 1 || day < 1 || day > days) throw ArgumentError();
@@ -85,6 +87,24 @@ List<AppTool> moreTools(BuildContext context, SharedPreferences? p) {
       () => Navigator.pushNamed(context, '/lesson'),
     ),
     ...readingCollections(context),
+    AppTool(
+      'islamic-library',
+      ToolGroup.learn,
+      Icons.local_library_outlined,
+      interfaceText(context, 'Islamic Library'),
+      () => push((_) => const LibraryHub()),
+      keywords:
+          'islamic library essentials lessons learn prophets sahaba companions seerah books biography ኢስላማዊ ቤተ መጻሕፍት المكتبة الإسلامية الأنبياء الصحابة',
+    ),
+    AppTool(
+      'streak',
+      ToolGroup.daily,
+      Icons.local_florist_outlined,
+      interfaceText(context, 'Daily Baraka Streak'),
+      () => push((_) => const StreakScreen()),
+      keywords:
+          'streak habit consistency daily activity freeze milestone badge',
+    ),
     AppTool(
       'calendar',
       ToolGroup.daily,
@@ -290,9 +310,10 @@ class _HubState extends State<MoreScreen> with RecoverableLoad {
         ],
       ),
     );
+    final split = tools.indexWhere((e) => e.id == 'travel') + 1;
     final groups = [
-      (t('Reading & worship', 'ንባብ እና ኢባዳ'), tools.take(11)),
-      (t('Preferences', 'ቅንብሮች'), tools.skip(11)),
+      (t('Reading & worship', 'ንባብ እና ኢባዳ'), tools.take(split)),
+      (t('Preferences', 'ቅንብሮች'), tools.skip(split)),
     ];
     bool match(String name) =>
         name.toLowerCase().contains(query.trim().toLowerCase());

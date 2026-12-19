@@ -72,7 +72,27 @@ Build 1003 remains archived as `build/Baraka-Test-1003-arm64.apk` with SHA-256 `
 
 ## Verification record
 
-Working tree, 16 December 2026, Flutter 3.38.6 / Dart 3.10.7, Windows. Re-run against a clean, complete release candidate.
+### Islamic Library and Daily Baraka Streak, 19 December 2026
+
+Uncommitted working tree on `feature/new-features`, Flutter 3.38.6 / Dart 3.10.7, Windows. The library was tested with neutral sample text, because no work is published.
+
+| Check | Observed result |
+| --- | --- |
+| `flutter test --no-pub` | **503 passed, 2 skipped**. The two skipped tests are the rendering previews, as before this work. |
+| `flutter analyze --no-pub lib test tool` | **Passed**. |
+| Native JVM checks | **Passed** for `StreakQueue`, `KhatmahQueue` and `DhikrSchedule`. |
+| `python tool/test_library.py` | **14 passed**. A sample published with the tool also opened in the app's own parser. |
+| `python tool/library.py check` | **Passed** with 15 candidates and 0 published editions. |
+| `python tool/test_phase0.py` | **11 passed**. |
+| Compact QA packages | arm64-v8a 19,661,412 bytes, armeabi-v7a 19,553,950 and x86_64 19,823,751. `check_compact_apk.py` passed. The x86_64 package has 176,249 bytes left below the limit. |
+| Android 16 x86_64 emulator, 3 GB | A refused permission left the reminder off. With the app closed, the morning reminder arrived at 08:00:03 with exact alarms allowed. **Open Adhkar** opened its tab and cleared the notification. Completing Fajr cancelled that evening's reminder. A new time zone rescheduled the next one within 4 to 12 seconds. Once, on a busy emulator, Android held the event for over a minute. The streak survived a restart. English and Amharic screens were viewed. |
+| Emulator limits | With 2 GB of memory, Android closed the app for low memory during startup, as with build 1006. After one run the log held two fatal-error lines that were not read before the emulator was closed. A full repeat on the final build had none, and Android's exit history showed no crash. |
+
+Not checked: a physical phone, Android 8, delivery under battery saving, TalkBack by ear, and a downloaded book. No production build was made.
+
+### Working tree, 16 December 2026
+
+Flutter 3.38.6 / Dart 3.10.7, Windows. Re-run against a clean, complete release candidate.
 
 | Check | Observed result |
 | --- | --- |
@@ -105,6 +125,8 @@ flutter test --no-pub --reporter expanded
 python tool/check_azan.py
 python tool/test_phase0.py
 python tool/phase0.py check
+python tool/test_library.py
+python tool/library.py check
 ```
 
 Record each exit status independently. To reproduce the separate rendering checks on Windows, run these commands in a disposable checkout. The tests write PNG files under `build/`. Review generated images and compare against hardware.
@@ -127,6 +149,8 @@ kotlinc "$kotlinSource/KhatmahQueue.kt" tool/KhatmahQueueTest.kt -include-runtim
 java -jar build/release-checks/khatmah.jar
 kotlinc "$kotlinSource/DhikrSchedule.kt" tool/DhikrScheduleTest.kt -include-runtime -d build/release-checks/dhikr.jar
 java -jar build/release-checks/dhikr.jar
+kotlinc "$kotlinSource/StreakQueue.kt" tool/StreakQueueTest.kt -include-runtime -d build/release-checks/streak.jar
+java -jar build/release-checks/streak.jar
 ```
 
 Provider tests are opt-in. With access permitted, run `flutter test --no-pub tool/verify_recitation.dart` and `flutter test --no-pub tool/verify_study_sources.dart` using synthetic requests. Review actual terms, HTTP outcomes, versions and changes before considering new digests. Keep routine CI independent of provider uptime.
@@ -148,6 +172,8 @@ Use disposable synthetic records on API 24/25, 26, 29/30, 31/32, 33, 34, 35 and 
 | Salah and Azan | Deny notifications and exact access, disable channel, block popup, test early notification, Fajr selection, DND, silent mode, removed custom URI and Bluetooth. Reboot, update package and change zone. | Full-call opt-in handles denial. Check inexact notification fallback, absence of duplicate playback and accessible dismissal. Native exact delivery needs lateness under 90 seconds for playback. Events over ten minutes late are skipped. |
 | Idle and renewal | Compare foreground, locked, process death, Doze, battery saver and force-stop. Exercise weekly and 30-day horizons. | Record delay separately from loss. Refresh standard prayer events within seven days and full calls within 30. Do not promise delivery after force-stop. Relaunch and verify a fresh schedule. |
 | Khatmah notifications | Complete a block before its alarm, snooze, enter quiet hours, change delays, test a late slot and tap after cold start. | No duplicate completed block. Check 20-minute spacing and 90-minute grace. Tap resolves current unread ID. Evening follow-up stays on its date. |
+| Streak reminders | Complete an activity before a reminder, then after it is shown. Change the time, zone and city, restart, update the app, block its notification channel and tap a reminder and each button after a cold start. | Nothing arrives for a completed day. A shown reminder disappears on completion and at midnight. None arrives over 90 minutes late or on the next date. Each tap opens one screen once. |
+| Library downloads | With synthetic approved fixtures, pause and resume on a lost connection, fill storage, damage a saved file, publish a corrected chapter and withdraw an edition. | Earlier text stays readable until the new copy is verified. Damaged or withdrawn files never open. Places, notes and highlights stay. |
 | Perpetual Dhikr | Test 15/1,440-minute endpoints, overnight window, Friday Maghrib boundary, prayer silence (−5/+15 minutes), reader focus, snooze, pause, widget and duplicate action token. | One eligible rotating alarm. One count per valid action. Hidden personal text remains private by default. No phantom guided counts. Test notification is independent. |
 | Listening | Cancel and resume mid-Juz, switch Wi-Fi to mobile, exhaust space, simulate service timeout, route changes and audio focus loss. | Verified verses persist, required saves report failure, service and wake lock end, and no reading credit comes from listening. |
 | Backup and upgrade | Seed v1, v2, prior app and undated records. Test merge vs replacement, wrong passphrase, tamper, >8 MiB, bad refs, malformed dates, interrupted writes, low disk and unavailable Keystore. | [Archive contract](DATA_MODELS_AND_STORAGE.md#backup-and-restore-contract) holds. Original records or committed result reopen consistently. No imported alarm permissions, event payloads or location. Verify three-snapshot retention and deletion. |

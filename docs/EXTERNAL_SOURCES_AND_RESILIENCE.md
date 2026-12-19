@@ -23,6 +23,8 @@
 | Grammar | `{GH}mustafa0x/quran-morphology@8f38b39016824284f9ed16ae15069ff9102c4acf/quran-morphology.txt` | Corpus fork, tab-separated morphemes. First and last markers checked. A single unavailable file affects all verses. |
 | Verse playback, preview and downloads | `https://everyayah.com/data/{folder}/{SSS}{AAA}.mp3` | Zero-pad each component to three digits, e.g. `001001.mp3`. All 14 choices depend on one host. Check exact digest and MP3 structure. |
 
+The [Islamic Library](ISLAMIC_LIBRARY_AND_STREAK.md) reads `Abdurazakm/baraka30` at the commit named in its catalog. The catalog is empty, so it makes no requests today. Its [source register](../audit/library_sources.json) lists candidate works only. No provider in it has given permission yet.
+
 [Edition.catalog](../lib/tafsir/models.dart) filters a **dynamic** catalog. Exact slug cases include `ar-tafsir-al-tabari`, `ar-tafseer-al-qurtubi`, `al-muyassar-fi-al-gharib`, `asseraj-fi-bayan-gharib-alquran`, `ar-tafsir-muyassar`, `en-asbab-al-nuzul-by-al-wahidi` and `al-i-rab-al-muyassar`. Pattern matches include Ibn Kathir (including `en-tafisr-ibn-kathir`, abridged), As-Sa'di, Al-Mukhtasar and Al-Jalalayn. Language comes from metadata. The [controller](../lib/tafsir/controller.dart) can run four workers for a selection. Preserve the catalog response and each selected edition for review. No approved catalog is packaged.
 
 ### EveryAyah path matrix

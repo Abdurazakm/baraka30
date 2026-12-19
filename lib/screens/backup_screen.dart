@@ -3,6 +3,8 @@ import '../widgets/recovery.dart';
 import 'dart:convert';
 import '../services/reading_privacy.dart';
 import '../features/khatmah/store.dart';
+import '../features/library/store.dart';
+import '../features/streak/store.dart';
 import 'journal_gate.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -114,6 +116,10 @@ class _Backup extends State<BackupScreen> with RecoverableLoad {
                 'Backup saved. Keep this file private.',
                 'መጠባበቂያ ቅጂው ተቀምጧል። ፋይሉን በግል ያስቀምጡ።',
               );
+        if (ReadingArchive.unreadable(prefs).isNotEmpty) {
+          status =
+              '$status ${interfaceText(context, 'Some Islamic Library or streak records could not be read and are not in this backup.')}';
+        }
         return;
       }
       final chapters = (await AdhkarRepository.load()).categories;
@@ -181,6 +187,8 @@ class _Backup extends State<BackupScreen> with RecoverableLoad {
             incoming.containsKey('plan.start')) {
           await store.reloadAfterRestore();
         }
+        LibraryShelf(prefs).reloadAfterRestore();
+        await StreakStore(prefs).reloadAfterRestore();
         final history = prefs.getStringList('backup.history') ?? [];
         await prefs.setStringList('backup.history', [
           '${DateTime.now().toString().split(".").first} · ${incoming.length}',

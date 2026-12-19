@@ -19,11 +19,15 @@ class StudyScreen extends StatefulWidget {
   final String initialReference;
   final Future<void> Function(StudyRef)? listen;
   final TafsirRepository Function()? repositoryFactory;
+
+  /// Opened from a book's reference. The reader's own place stays as it is.
+  final bool citation;
   const StudyScreen({
     super.key,
     this.initialReference = '',
     this.listen,
     this.repositoryFactory,
+    this.citation = false,
   });
   @override
   State<StudyScreen> createState() => _StudyState();
@@ -91,10 +95,11 @@ class _StudyState extends State<StudyScreen> {
       positions.clear();
       focus = hit;
     });
-    prefs.setString('reader.studied', address(ref));
+    if (!widget.citation) prefs.setString('reader.studied', address(ref));
   }
 
   void remember() {
+    if (widget.citation) return;
     final box = viewport.currentContext?.findRenderObject() as RenderBox?;
     if (box == null || !box.hasSize) return;
     final top = box.localToGlobal(Offset.zero).dy;
@@ -368,7 +373,7 @@ class _StudyState extends State<StudyScreen> {
     final key = address(v);
     final saved = (prefs.getStringList('study.saved') ?? []).toSet();
     final queue = prefs.getStringList('review.queue') ?? [];
-    prefs.setString('reader.studied', key);
+    if (!widget.citation) prefs.setString('reader.studied', key);
     final action = await showModalBottomSheet<String>(
       context: context,
       showDragHandle: true,

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'package:baraka30/features/streak/widgets.dart';
 import 'package:baraka30/appearance.dart';
 import 'package:baraka30/screens/hadith_library.dart';
 import 'package:baraka30/screens/seerah.dart';
@@ -59,6 +60,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byTooltip('Share'), findsNothing);
       expect(find.text('Test chapter'), findsOneWidget);
+      // Focus hides the study tools, not the end of the reading.
+      expect(find.byType(FinishReading, skipOffstage: false), findsOneWidget);
       await tester.drag(find.byType(PassageView), const Offset(0, -600));
       await tester.pumpAndSettle();
       expect(prefs.getString('hadith.position'), startsWith('3:1|'));

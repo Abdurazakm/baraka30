@@ -50,6 +50,14 @@ class QuranScreen extends StatefulWidget {
   final ReaderTool? tool;
   final int resumeToken;
   final int? planPage;
+
+  /// Surah, first verse and last verse of a citation opened from a book. The
+  /// reader's own Quran place and progress stay as they are until they choose
+  /// to start reading here.
+  final (int, int, int)? citation;
+
+  /// Off when the verses were opened from a list rather than a book.
+  final bool fromBook;
   final bool active;
   final Widget? navigation;
   final AudioPlayer Function()? createPlayer;
@@ -59,6 +67,8 @@ class QuranScreen extends StatefulWidget {
     this.resumeToken = 0,
     this.tool,
     this.planPage,
+    this.citation,
+    this.fromBook = true,
     this.active = true,
     this.navigation,
     this.createPlayer,
@@ -81,12 +91,19 @@ class _QuranScreenState extends State<QuranScreen>
   int _currentPage = 1;
   String? _lookupVerse;
   bool _intentional = false;
+  late bool _visiting = widget.citation != null;
+  late final Set<String> _cited = {
+    if (widget.citation case (final surah, final from, final to))
+      for (int verse = from; verse <= to; verse++) '$surah:$verse',
+  };
   bool get _browsing =>
+      _visiting ||
       !_intentional && (_returnReadingPage != null || _lookupVerse != null);
   bool get _audioActive => audio.playing || audio.busy || audio.waiting;
   void _startReading() {
     setState(() {
       _intentional = true;
+      _visiting = false;
       _returnReadingPage = null;
       _lookupVerse = null;
       _suppressed = null;
@@ -224,7 +241,12 @@ class _QuranScreenState extends State<QuranScreen>
   Future<void> _openStudy() async {
     final page = await Navigator.push<int>(
       context,
-      MaterialPageRoute(builder: (_) => StudyScreen(listen: _listenFromStudy)),
+      MaterialPageRoute(
+        builder: (_) => StudyScreen(
+          listen: _listenFromStudy,
+          citation: widget.citation != null,
+        ),
+      ),
     );
     if (mounted && page != null) {
       _jumpToPage(page, captureReadingPage: true);
@@ -277,6 +299,10 @@ class _QuranScreenState extends State<QuranScreen>
       _currentPage = widget.planPage!;
       _visit = _plan.idFor(_currentPage);
       _prefs.setInt('quran_current_page', _currentPage);
+    } else if (widget.citation case (final surah, final from, _)) {
+      _currentPage = Quran.getPageNumber(surahNumber: surah, verseNumber: from);
+      _visit = _plan.idFor(_currentPage);
+      _lookupVerse = '$surah:$from';
     }
     _pageController = PageController(
       initialPage: _pageIndexForNumber(_currentPage),
@@ -369,7 +395,7 @@ class _QuranScreenState extends State<QuranScreen>
         _returnReadingPage = null;
       }
     });
-    if (target == null && _returnReadingPage == null) {
+    if (target == null && _returnReadingPage == null && !_visiting) {
       _prefs.setInt('quran_current_page', pageNum);
     }
     _prefetchOfflineTranslationsForPage(pageNum);
@@ -1011,8 +1037,11 @@ class _QuranScreenState extends State<QuranScreen>
       final page = await Navigator.push<int>(
         context,
         MaterialPageRoute(
-          builder: (_) =>
-              StudyScreen(initialReference: key, listen: _listenFromStudy),
+          builder: (_) => StudyScreen(
+            initialReference: key,
+            listen: _listenFromStudy,
+            citation: widget.citation != null,
+          ),
         ),
       );
       if (mounted && page != null) {
@@ -1570,7 +1599,18 @@ class _QuranScreenState extends State<QuranScreen>
                 if (verse != null) _listen(verse);
               }),
             ],
-            if (_returnReadingPage != null &&
+            if (widget.citation != null)
+              TextButton.icon(
+                key: const ValueKey('return-to-book'),
+                icon: const Icon(Icons.arrow_back),
+                label: Text(
+                  widget.fromBook
+                      ? interfaceText(context, 'Return to the book')
+                      : MaterialLocalizations.of(context).backButtonTooltip,
+                ),
+                onPressed: () => Navigator.maybePop(context),
+              )
+            else if (_returnReadingPage != null &&
                 _returnReadingPage != _currentPage)
               TextButton.icon(
                 icon: const Icon(Icons.undo),
@@ -1635,9 +1675,7 @@ class _QuranScreenState extends State<QuranScreen>
                       !_drawerOpen &&
                       !_audioActive &&
                       !_browsing &&
-                      !_store!.paused &&
                       n == _currentPage &&
-                      id >= _plan.first &&
                       _suppressed != id &&
                       selected == null,
                   child: image,
@@ -1650,7 +1688,9 @@ class _QuranScreenState extends State<QuranScreen>
                   _playingVerseKey ??
                   _lookupVerse ??
                   _plan.partial[_plan.idFor(index + 1)],
-              highlights: _highlightedVerses,
+              highlights: _visiting
+                  ? {..._highlightedVerses, ..._cited}
+                  : _highlightedVerses,
               options: hold,
             ),
           ),
@@ -1763,6 +1803,7 @@ class _QuranScreenState extends State<QuranScreen>
           initial: _currentPage,
           initialId: _visitId,
           suppressedId: _browsing || _audioActive ? _visitId : _suppressed,
+          credit: !_visiting,
           highlights: _highlightedVerses,
           changed: (page) {
             if (_pageController.hasClients) {

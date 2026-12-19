@@ -1,5 +1,7 @@
 import '../features/khatmah/plan.dart';
 import '../features/khatmah/store.dart';
+import '../features/library/record.dart';
+import '../features/streak/archive.dart';
 import 'seerah_progress.dart';
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -86,6 +88,8 @@ class ReadingArchive {
       ledger.hasMatch(k) ||
       group.hasMatch(k) ||
       legacy.hasMatch(k) ||
+      StreakArchive.owns(k) ||
+      LibraryArchive.owns(k) ||
       const {
         'quran_progress_month',
         'quran_current_page',
@@ -95,7 +99,22 @@ class ReadingArchive {
         'seerah.episode',
         'seerah.pace',
       }.contains(k);
+
+  /// Records that keep their own history are merged by their own rules.
+  static String? _combine(
+    String key,
+    Object? local,
+    Object? incoming, {
+    required bool replace,
+  }) => StreakArchive.owns(key)
+      ? StreakArchive.combine(key, local, incoming as String, replace: replace)
+      : LibraryArchive.owns(key)
+      ? LibraryArchive.combine(key, local, incoming as String, replace: replace)
+      : null;
+
   static bool _valid(String k, Object? v, Set<String> refs) {
+    if (StreakArchive.owns(k)) return StreakArchive.valid(k, v);
+    if (LibraryArchive.owns(k)) return LibraryArchive.valid(k, v);
     if (k.startsWith('seerah.note.')) return v is String && v.length <= 8000;
     if (legacy.hasMatch(k)) return v is bool;
     if (dates.contains(k)) return v is String && _day(v);
@@ -209,8 +228,17 @@ class ReadingArchive {
       lists.contains(k) ||
       k == 'quran_bookmark' ||
       (k.startsWith('note.') && _ref.hasMatch(k.substring(5)));
-  static Map<String, Object> snapshot(SharedPreferences prefs) => {
+
+  /// Library and streak records that are damaged on this device. One of them
+  /// would make the whole backup unreadable, so they are left out of it.
+  static Set<String> unreadable(SharedPreferences prefs) => {
     for (final k in prefs.getKeys())
+      if (StreakArchive.owns(k) && !StreakArchive.valid(k, prefs.get(k)) ||
+          LibraryArchive.owns(k) && !LibraryArchive.valid(k, prefs.get(k)))
+        k,
+  };
+  static Map<String, Object> snapshot(SharedPreferences prefs) => {
+    for (final k in prefs.getKeys().difference(unreadable(prefs)))
       if (_allowed(k) && prefs.get(k) != null)
         k: k == KhatmahStore.key
             ? _plan(prefs.get(k), active: true)
@@ -287,6 +315,9 @@ class ReadingArchive {
         final old = local[e.key] as List<String>? ?? [];
         final merged = {...old, ...e.value as List<String>};
         if (merged.length > old.length) result[e.key] = merged.toList();
+      } else if (_combine(e.key, local[e.key], e.value, replace: false)
+          case final merged?) {
+        if (merged != local[e.key]) result[e.key] = merged;
       } else if (!local.containsKey(e.key)) {
         result[e.key] = e.value;
       }
@@ -332,7 +363,14 @@ class ReadingArchive {
     bool replace = false,
   }) async {
     if (p.containsKey(pending)) throw StateError('Recovery pending');
-    final records = replace ? incoming : additions(snapshot(p), incoming);
+    final records = replace
+        ? {
+            for (final e in incoming.entries)
+              e.key:
+                  _combine(e.key, p.get(e.key), e.value, replace: true) ??
+                  e.value,
+          }
+        : additions(snapshot(p), incoming);
     if (records.isEmpty) return;
     final clear =
         replace &&

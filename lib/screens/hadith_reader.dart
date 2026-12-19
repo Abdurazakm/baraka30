@@ -8,6 +8,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../appearance.dart';
 import '../services/app_language.dart';
+import '../features/streak/records.dart';
+import '../features/streak/widgets.dart';
 import '../services/hadith_search.dart';
 import '../services/offline_books.dart';
 import '../widgets/passage_view.dart';
@@ -119,10 +121,14 @@ Future<void> openHadith(
   HadithRecord item,
   SharedPreferences prefs, {
   HadithIndex? index,
+  bool citation = false,
 }) async {
   await Navigator.push(
     context,
-    MaterialPageRoute(builder: (_) => HadithReader(item, prefs, index: index)),
+    MaterialPageRoute(
+      builder: (_) =>
+          HadithReader(item, prefs, index: index, citation: citation),
+    ),
   );
 }
 
@@ -130,7 +136,16 @@ class HadithReader extends StatefulWidget {
   final HadithRecord item;
   final SharedPreferences prefs;
   final HadithIndex? index;
-  const HadithReader(this.item, this.prefs, {this.index, super.key});
+
+  /// Opened from a book's reference. The reader's own place stays as it is.
+  final bool citation;
+  const HadithReader(
+    this.item,
+    this.prefs, {
+    this.index,
+    this.citation = false,
+    super.key,
+  });
   @override
   State<HadithReader> createState() => _HadithReaderState();
 }
@@ -145,7 +160,7 @@ class _HadithReaderState extends State<HadithReader> {
   void initState() {
     super.initState();
     h = widget.item;
-    prefs.setString('hadith.last', h.id);
+    if (!widget.citation) prefs.setString('hadith.last', h.id);
   }
 
   Future<void> move(int delta) async {
@@ -156,6 +171,7 @@ class _HadithReaderState extends State<HadithReader> {
       final next = await (widget.index?.lookup(id) ?? _loadRecord(id));
       if (!mounted) return;
       setState(() => h = next);
+      if (widget.citation) return;
       prefs.setString('hadith.last', id);
       prefs.remove('hadith.position');
     } catch (_) {
@@ -327,6 +343,8 @@ class _HadithReaderState extends State<HadithReader> {
               positionKey: 'hadith.position',
               passage: h.id,
               focus: focus,
+              restore: !widget.citation,
+              save: !widget.citation,
               padding: const EdgeInsets.fromLTRB(22, 16, 22, 28),
               before: [
                 Text(
@@ -393,8 +411,10 @@ class _HadithReaderState extends State<HadithReader> {
                             onPressed: () => Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (_) =>
-                                    StudyScreen(initialReference: v.reference),
+                                builder: (_) => StudyScreen(
+                                  initialReference: v.reference,
+                                  citation: widget.citation,
+                                ),
                               ),
                             ),
                           ),
@@ -408,6 +428,15 @@ class _HadithReaderState extends State<HadithReader> {
                       label: Text(t('Source & grading', 'ምንጭና ደረጃ')),
                     ),
                   ),
+                ],
+                // Focus mode hides study tools, never the end of the reading.
+                FinishReading(
+                  key: ValueKey('finish-${h.id}'),
+                  prefs: prefs,
+                  activity: StreakActivity.hadith,
+                  reference: h.id,
+                ),
+                if (!focus) ...[
                   const Divider(height: 24),
                   Text(
                     collectionTitle(context, h.book),
@@ -473,13 +502,14 @@ void _openError(BuildContext context) {
 Future<void> openHadithByReference(
   BuildContext context,
   SharedPreferences prefs,
-  String id,
-) async {
+  String id, {
+  bool citation = false,
+}) async {
   final route = ModalRoute.of(context);
   try {
     final record = await _loadRecord(id);
     if (context.mounted && route?.isCurrent != false) {
-      await openHadith(context, record, prefs);
+      await openHadith(context, record, prefs, citation: citation);
     }
   } catch (_) {
     if (context.mounted && route?.isCurrent != false) _openError(context);

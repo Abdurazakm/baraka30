@@ -323,6 +323,7 @@ void main() {
     await show(tester, size: const Size(1100, 800));
     await capture(tester, 'wide');
     await tester.ensureVisible(find.text('Customize Home'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Customize Home'));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(CheckboxListTile, 'Daily lesson'));

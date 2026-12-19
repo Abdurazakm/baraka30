@@ -11,6 +11,11 @@ import 'services/reading_privacy.dart';
 import 'features/khatmah/store.dart';
 import 'features/khatmah/plan.dart';
 import 'features/khatmah/reminders.dart';
+import 'features/library/reminders.dart';
+import 'features/library/widgets.dart' show openLibraryPage;
+import 'features/streak/alerts.dart';
+import 'features/streak/store.dart';
+import 'features/streak/widgets.dart';
 import 'screens/library_search.dart';
 import 'screens/word_study.dart';
 import 'services/reading_archive.dart';
@@ -98,6 +103,7 @@ Future<void> _start({bool retry = false}) async {
       NotificationService.instance.renewPrayers().catchError((Object _) {
         NotificationService.instance.prayerUpdateFailed.value = true;
       });
+      StreakStore(prefs).syncAlerts();
     });
     final app = BarakaApp(
       languageController: languageController,
@@ -352,6 +358,63 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
         );
       }
     }
+    await _refreshStreak();
+  }
+
+  StreakStore? _streak;
+
+  /// Independent of the reading plan. A problem here never blocks it.
+  Future<void> _refreshStreak() async {
+    if (showSetup) return;
+    try {
+      final store = StreakStore(await SharedPreferences.getInstance());
+      if (!mounted) return;
+      if (_streak == null) {
+        _streak = store;
+        store.moment.addListener(_showStreakMoment);
+      }
+      store.start();
+      await store.refresh();
+    } catch (_) {
+      // Home shows the unsaved state and offers a retry.
+      debugPrint('Streak refresh failed');
+    }
+  }
+
+  void _showStreakMoment() {
+    final moment = _streak?.moment.value;
+    if (moment == null || !mounted) return;
+    _streak!.moment.value = null;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          streakMessage(AppLanguageScope.of(context).language, moment),
+        ),
+      ),
+    );
+  }
+
+  void _openNotification() {
+    final service = NotificationService.instance;
+    final tap = service.tap.value;
+    if (tap == null || !mounted || showSetup) return;
+    service.tap.value = null;
+    if (LibraryReminders.areaOf(tap.payload) case final area?) {
+      Navigator.of(context).popUntil((route) => route.isFirst);
+      openLibraryPage<void>(context, LibraryResume(area));
+      return;
+    }
+    if (tap.payload != StreakAlerts.payload) return;
+    Navigator.of(context).popUntil((route) => route.isFirst);
+    switch (tap.action) {
+      case 'quran':
+        _openFromHome(1);
+      case 'adhkar':
+        _openFromHome(3);
+      default:
+        _openFromHome(0);
+        openStreak(context, openTab: _openFromHome);
+    }
   }
 
   Future<void> _resumePlan() async {
@@ -448,7 +511,17 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
             // Prayer alerts can still be scheduled independently.
           }
         }
-        await service.renewPrayers();
+        try {
+          await service.renewPrayers();
+        } finally {
+          // Reading reminders do not depend on prayer times.
+          try {
+            await LibraryReminders.sync(prefs);
+          } catch (_) {
+            // They are optional, and are tried again on resume.
+            debugPrint('Library reminder update failed');
+          }
+        }
         if (restored) _refreshed = DateTime.now();
       } finally {
         if (mounted && !restored) {
@@ -473,6 +546,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
       NotificationService.instance.prayerUpdateFailed.value = true;
     } finally {
       _updating = false;
+      _streak?.syncAlerts();
       if (_refreshAgain && mounted) {
         _refreshAgain = false;
         _renew();
@@ -529,11 +603,21 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    NotificationService.instance.tap.addListener(_openNotification);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         _renew();
         offerLibrary();
         _refreshPlan();
+        _openNotification();
+        for (final launch in [
+          NotificationService.instance.readLaunchTap(),
+          StreakAlerts.connect(),
+        ]) {
+          launch.catchError((Object _) {
+            debugPrint('Notification launch unavailable');
+          });
+        }
         if (AzanDevice.supported) _checkPlanLaunch();
         if (NotificationService.supportsDhikr) QuickDhikr.connect(context);
       }
@@ -605,6 +689,9 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   @override
   void dispose() {
     _rollover?.cancel();
+    _streak?.moment.removeListener(_showStreakMoment);
+    NotificationService.instance.tap.removeListener(_openNotification);
+    StreakAlerts.disconnect();
     khatmahChannel.setMethodCallHandler(null);
     if (NotificationService.supportsDhikr) {
       NotificationService.dhikrChannel.setMethodCallHandler(null);
@@ -653,6 +740,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
           setState(() => showSetup = false);
           offerLibrary();
           _refreshPlan();
+          _openNotification();
         },
       );
     }

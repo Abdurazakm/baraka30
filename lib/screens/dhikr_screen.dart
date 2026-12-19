@@ -14,6 +14,8 @@ import 'tasbih_sets.dart';
 import '../features/adhkar/reading_type.dart';
 import '../features/adhkar/dhikr_reminders.dart';
 import '../features/adhkar/perpetual.dart';
+import '../features/streak/store.dart';
+import '../features/streak/target.dart';
 
 class DhikrScreen extends StatefulWidget {
   const DhikrScreen({super.key});
@@ -232,6 +234,8 @@ class _DhikrState extends State<DhikrScreen>
     if (scroll.hasClients) scroll.jumpTo(0);
   }
 
+  late final target = StreakTarget(StreakStore(prefs!));
+
   void change(int value) {
     if (value < 0 ||
         prefs == null ||
@@ -241,11 +245,15 @@ class _DhikrState extends State<DhikrScreen>
     final old = current.position(taps)?.index;
     final next = current.position(value)?.index;
     final forward = value > taps;
+    final stepBack = done && value == taps - 1;
     setState(() {
       taps = value;
       if (old != next || done || value == 0) stopVoice();
     });
     prefs!.setInt(current.key, taps);
+    if (forward && done) target.reached(current.key);
+    if (stepBack) target.steppedBack(current.key);
+    if (value == 0) target.restarted(current.key);
     if (haptic && forward) {
       if (done) {
         HapticFeedback.heavyImpact();

@@ -1,6 +1,10 @@
 import 'package:baraka30/services/interface_text.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../../services/app_errors.dart';
+import '../../widgets/recovery.dart';
+import '../streak/records.dart' show StreakActivity;
+import '../streak/store.dart';
 import 'plan.dart';
 import 'store.dart';
 
@@ -65,6 +69,78 @@ class _ReadingDwellState extends State<ReadingDwell>
     );
   }
 
+  // A page the plan does not count can still be today's reading: a reread, an
+  // extra page, or reading while a plan is paused. It never changes the plan.
+  Timer? extra;
+  Stopwatch? extraTime;
+  VoidCallback? confirmExtra;
+  int? extraSeconds;
+
+  void resetExtra() {
+    extra?.cancel();
+    extra = null;
+    extraTime = null;
+    extraSeconds = null;
+    if (confirmExtra == null) return;
+    confirmExtra = null;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) setState(() {});
+    });
+  }
+
+  void updateExtra({required bool planned}) {
+    final seconds = widget.store.minimumSeconds;
+    final wanted =
+        !planned && visible && StreakStore(widget.store.prefs).wantsPage;
+    if (!wanted) {
+      resetExtra();
+      return;
+    }
+    if ((extra != null || confirmExtra != null) && extraSeconds == seconds) {
+      return;
+    }
+    resetExtra();
+    extraSeconds = seconds;
+    extraTime = Stopwatch()..start();
+    final token = visit, id = widget.id, folio = widget.folio;
+    extra = Timer(Duration(seconds: seconds), () {
+      extra = null;
+      if (!mounted || token != visit || widget.id != id || !visible) return;
+      // A suspended phone is not reading time.
+      if ((extraTime?.elapsed.inSeconds ?? 0) > seconds + 10) {
+        resetExtra();
+        return;
+      }
+      if (!widget.store.confirm) {
+        recordExtra(id, folio);
+        return;
+      }
+      setState(
+        () => confirmExtra = () {
+          setState(() => confirmExtra = null);
+          if (token == visit && widget.id == id && visible) {
+            recordExtra(id, folio);
+          }
+        },
+      );
+    });
+  }
+
+  Future<void> recordExtra(int id, int? folio) async {
+    final streak = StreakStore(widget.store.prefs);
+    if (!streak.wantsPage) return;
+    try {
+      await streak.complete(
+        StreakActivity.quran,
+        folio == null
+            ? 'page:${KhatmahPlan.number(id)}'
+            : 'leaf:${(folio - 1) % 610 + 1}',
+      );
+    } catch (_) {
+      if (mounted) showProblem(context, AppProblem.storage);
+    }
+  }
+
   int visit = 0;
   bool resumed =
       WidgetsBinding.instance.lifecycleState == null ||
@@ -95,6 +171,7 @@ class _ReadingDwellState extends State<ReadingDwell>
   }
 
   void reset() {
+    resetExtra();
     closeSample(widget);
     timer?.cancel();
     timer = null;
@@ -188,8 +265,10 @@ class _ReadingDwellState extends State<ReadingDwell>
             : plan.folios.contains(widget.folio)) ||
         id != plan.idFor(KhatmahPlan.number(id))) {
       if (timer != null || confirmPage != null) reset();
+      updateExtra(planned: false);
       return;
     }
+    updateExtra(planned: true);
     if ((timer != null || confirmPage != null) &&
         timingSeconds == seconds &&
         timingPlan == store.generation) {
@@ -269,6 +348,7 @@ class _ReadingDwellState extends State<ReadingDwell>
   void dispose() {
     closeSample(widget);
     timer?.cancel();
+    extra?.cancel();
     fade?.cancel();
     position?.isScrollingNotifier.removeListener(update);
     unlisten(widget);
@@ -281,14 +361,14 @@ class _ReadingDwellState extends State<ReadingDwell>
     fit: StackFit.passthrough,
     children: [
       widget.child,
-      if (confirmPage != null)
+      if (confirmPage ?? confirmExtra case final confirm?)
         PositionedDirectional(
           bottom: 12,
           start: 8,
           end: 8,
           child: Center(
             child: FilledButton.icon(
-              onPressed: confirmPage,
+              onPressed: confirm,
               icon: const Icon(Icons.check),
               label: Text(widget.store.copy('Count this page')),
             ),

@@ -1,5 +1,6 @@
 import 'package:baraka30/services/content_store.dart';
 import 'library_setup.dart';
+import '../features/library/hub.dart' show LibraryDownloadsCard;
 import 'package:baraka30/services/interface_text.dart';
 import '../widgets/recovery.dart';
 import '../services/app_errors.dart';
@@ -424,6 +425,7 @@ class _DownloadsScreenState extends State<DownloadsScreen>
                       ),
                     ),
                 ],
+                if (!_isWeb) const LibraryDownloadsCard(),
                 if (_isWeb)
                   Card(
                     color: Theme.of(context).colorScheme.tertiaryContainer,

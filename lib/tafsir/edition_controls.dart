@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../screens/azkar_screen.dart';
+import '../services/interface_text.dart';
+import 'about.dart';
 import 'controller.dart';
 
 import 'models.dart';
@@ -68,22 +70,8 @@ List<Widget> editionControls(BuildContext context, StudyController study) {
             icon: Icon(
               reading!.saved ? Icons.offline_pin_outlined : Icons.info_outline,
             ),
-            tooltip: t('Source and storage', 'ምንጭ'),
-            onPressed: () => showDialog<void>(
-              context: context,
-              builder: (ctx) => AlertDialog(
-                title: Text(edition.title),
-                content: Text(
-                  '${edition.credit}\n${reading.saved ? t("Saved offline", "ተቀምጧል") : t("Online only", "በበይነመረብ ብቻ")}',
-                ),
-                actions: [
-                  TextButton(
-                    onPressed: () => Navigator.pop(ctx),
-                    child: Text(MaterialLocalizations.of(ctx).closeButtonLabel),
-                  ),
-                ],
-              ),
-            ),
+            tooltip: interfaceText(context, 'About this Tafsir'),
+            onPressed: () => showAboutTafsir(context, reading),
           ),
         ],
       ),

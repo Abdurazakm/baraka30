@@ -19,6 +19,13 @@ import 'package:timezone/timezone.dart' as tz;
 
 class AlarmAccessDenied implements Exception {}
 
+/// Where a tapped reminder leads. The app shell opens it after startup.
+class NotificationTap {
+  const NotificationTap(this.payload, this.action);
+  final String payload;
+  final String? action;
+}
+
 // Android fixes sound and vibration when a channel is first created.
 // Keep the original channel for users who customized it in system settings.
 NotificationDetails prayerNotificationDetails(PrayerTone tone) {
@@ -89,9 +96,34 @@ class NotificationService {
       ),
     );
 
-    await _plugin.initialize(initSettings);
+    await _plugin.initialize(
+      initSettings,
+      onDidReceiveNotificationResponse: _tapped,
+    );
 
     _initialized = true;
+  }
+
+  /// Holds one tap until the app shell is ready to open its destination.
+  final tap = ValueNotifier<NotificationTap?>(null);
+
+  void _tapped(NotificationResponse response) {
+    final payload = response.payload;
+    if (payload == null || payload.isEmpty) return;
+    tap.value = NotificationTap(payload, response.actionId);
+  }
+
+  bool _launchRead = false;
+
+  /// Pick up the tap that opened Baraka from a closed state, only once.
+  Future<void> readLaunchTap() async {
+    if (_launchRead) return;
+    await initialize();
+    _launchRead = true;
+    final details = await _plugin.getNotificationAppLaunchDetails();
+    final response = details?.notificationResponse;
+    if (details?.didNotificationLaunchApp != true || response == null) return;
+    _tapped(response);
   }
 
   static const keys = [
@@ -731,6 +763,42 @@ class NotificationService {
           UILocalNotificationDateInterpretation.absoluteTime,
     );
   }
+
+  /// Update the optional library reminders. An area without a time is off.
+  Future<void> syncLibrary(
+    List<({int id, String payload, String body, TimeOfDay? time})> rows,
+  ) => _queueDaily(() async {
+    await initialize();
+    final language = _language(await SharedPreferences.getInstance());
+    for (final row in rows) {
+      final time = row.time;
+      if (time == null) {
+        await _plugin.cancel(row.id);
+        continue;
+      }
+      await _plugin.zonedSchedule(
+        row.id,
+        'Baraka',
+        language.localize(row.body),
+        _nextInstanceOfTime(time, false),
+        const NotificationDetails(
+          iOS: DarwinNotificationDetails(),
+          android: AndroidNotificationDetails(
+            'baraka30_reminders',
+            'Daily reminders',
+            channelDescription: 'Personal daily reminders.',
+            visibility: NotificationVisibility.secret,
+            importance: Importance.high,
+          ),
+        ),
+        payload: row.payload,
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        uiLocalNotificationDateInterpretation:
+            UILocalNotificationDateInterpretation.absoluteTime,
+        matchDateTimeComponents: DateTimeComponents.time,
+      );
+    }
+  });
 
   // Keep Seerah independent of Quran quotas, Adhan and their notification IDs.
   Future<void> setSeerahAlerts(Set<String> keys, int delay) async {

@@ -8,6 +8,7 @@ import 'journal_gate.dart';
 import 'reflections.dart';
 import '../features/adhkar/data/library.dart';
 import '../features/adhkar/reader.dart';
+import '../features/streak/store.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../services/app_language.dart';
@@ -272,17 +273,19 @@ class _JournalState extends State<_JournalBody> with RecoverableLoad {
                       ),
                     );
                     if (yes == true) {
-                      for (final k
-                          in p
-                              .getKeys()
-                              .where(
-                                (k) =>
-                                    k.startsWith('journal.') ||
-                                    k.startsWith('reflection.'),
-                              )
-                              .toList()) {
-                        await p.remove(k);
-                      }
+                      await StreakStore(p).clearingDetails(() async {
+                        for (final k
+                            in p
+                                .getKeys()
+                                .where(
+                                  (k) =>
+                                      k.startsWith('journal.') ||
+                                      k.startsWith('reflection.'),
+                                )
+                                .toList()) {
+                          await p.remove(k);
+                        }
+                      });
                       if (mounted) setState(() {});
                     }
                   },

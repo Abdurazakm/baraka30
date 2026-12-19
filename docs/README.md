@@ -16,6 +16,7 @@ Baraka helps people build a daily rhythm of worship. A reader can divide a Khatm
 | What survives an outage or an edition withdrawal? | [Sources and resilience](EXTERNAL_SOURCES_AND_RESILIENCE.md) | Request templates, local originals, rights gaps and recovery plan |
 | What crosses the device boundary? | [Security and Google Play](SECURITY_AND_PLAY_STORE_COMPLIANCE.md) | Permissions, privacy decisions and Data safety worksheet |
 | What survives an update or restore? | [Data models and storage](DATA_MODELS_AND_STORAGE.md) | Key formats, protection, archive allowlist and migration invariants |
+| How is a library book published, and how does the streak count? | [Islamic Library and streak](ISLAMIC_LIBRARY_AND_STREAK.md) | Permissions, three reviewers, source register and counting rules |
 | How do we qualify and ship a build? | [Testing and release](TESTING_AND_RELEASE_RUNBOOK.md) | Reproducible checks, device tests, signing, staged rollout and recovery |
 
 ## System boundaries

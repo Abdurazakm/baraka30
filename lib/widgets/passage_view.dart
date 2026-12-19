@@ -24,6 +24,7 @@ class PassageView extends StatefulWidget {
     required this.padding,
     this.restore = true,
     this.focus = false,
+    this.save = true,
     super.key,
   });
 
@@ -32,6 +33,9 @@ class PassageView extends StatefulWidget {
   final List<Widget> before, paragraphs, after;
   final EdgeInsets padding;
   final bool restore, focus;
+
+  /// Off for a passage opened from a citation, which is not the reader's place.
+  final bool save;
 
   @override
   State<PassageView> createState() => _PassageViewState();
@@ -106,7 +110,7 @@ class _PassageViewState extends State<PassageView> {
   }
 
   bool _save(ScrollEndNotification event) {
-    if (event.depth != 0 || _jumping) return false;
+    if (event.depth != 0 || _jumping || !widget.save) return false;
     final at = _position();
     final prefs = widget.prefs;
     if (at == null) {

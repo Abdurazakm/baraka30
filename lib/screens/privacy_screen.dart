@@ -9,9 +9,11 @@ class PrivacyScreen extends StatelessWidget {
     (
       'Your records',
       'Baraka saves reading progress, prayer settings, reminders, bookmarks, '
-          'notes, journal entries and charity records on this device. There is no '
+          'highlights, notes, streak history, journal entries and charity records '
+          'on this device. There is no '
           'Baraka account or automatic cloud sync. Android encrypts selected records '
-          'including journal entries, notes, saved location and charity amounts. '
+          'including journal entries, notes, streak history, Islamic Library '
+          'records, saved location and charity amounts. '
           'Reading progress, reminder text and downloaded media can remain in '
           'app storage without separate encryption.',
     ),
@@ -26,7 +28,8 @@ class PrivacyScreen extends StatelessWidget {
     (
       'Study, audio and speech',
       'When available, online study and recitation features request content '
-          'from QuranEnc, Quran.com, jsDelivr, GitHub and EveryAyah. The provider can see '
+          'from QuranEnc, Quran.com, jsDelivr, GitHub and EveryAyah. Islamic '
+          'Library downloads come from GitHub. The provider can see '
           'your IP address and the edition or passage requested. Typed search runs '
           'locally. Voice search opens your device’s speech service, which may send '
           'audio to its provider even when offline recognition is preferred.',

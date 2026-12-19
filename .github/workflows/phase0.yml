@@ -9,7 +9,11 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+          # library.py check compares published files with the commit it names.
+          fetch-depth: 0
       - run: python3 tool/test_phase0.py
       - run: python3 tool/phase0.py check
+      - run: python3 tool/test_library.py
+      - run: python3 tool/library.py check
       - if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
         run: python3 tool/phase0.py release

@@ -1,0 +1,1229 @@
+{
+ "version": 1,
+ "checked": "2026-12-18",
+ "note": "Candidates only. A listing, a free file or a purchased book does not give permission to republish. A null value has not been confirmed. A permission stays null until written evidence is recorded for that exact use.",
+ "candidates": [
+  {
+   "id": "learning-islam-am",
+   "area": "essentials",
+   "kind": "lesson",
+   "title": "Learning Islam, Amharic lessons",
+   "author": null,
+   "translator": null,
+   "publisher": null,
+   "edition": null,
+   "provider": "Learning Islam – Taa Platform",
+   "source": "https://learningislam.com/am",
+   "languages": [
+    "am"
+   ],
+   "covers": "Four topics and one lesson were opened. Other topics and languages were not checked.",
+   "evidence": [
+    {
+     "url": "https://learningislam.com/en/api-documentation",
+     "date": "2026-12-18",
+     "finding": "Names a public integration reference for Osoul API v1. No reuse terms, license, publisher or authors were found on the integration page."
+    },
+    {
+     "url": "https://learningislam.com/am/topic/13/lessons",
+     "date": "2026-12-18",
+     "finding": "Shahadah. 3 lessons, 50 to 52."
+    },
+    {
+     "url": "https://learningislam.com/am/topic/1/lessons",
+     "date": "2026-12-18",
+     "finding": "Purification. 5 lessons, 16 to 20."
+    },
+    {
+     "url": "https://learningislam.com/am/topic/7/lessons",
+     "date": "2026-12-18",
+     "finding": "Salah. 12 lessons, 21 to 24 and 26 to 33."
+    },
+    {
+     "url": "https://learningislam.com/am/topic/9/lessons",
+     "date": "2026-12-18",
+     "finding": "Fasting. 6 lessons, 36 to 41."
+    },
+    {
+     "url": "https://learningislam.com/am/lesson/26",
+     "date": "2026-12-18",
+     "finding": "Pillars, obligations and invalidators of Salah, with a linked quiz and other language versions."
+    }
+   ],
+   "permissions": {
+    "display": null,
+    "format": null,
+    "translate": null,
+    "offline": null,
+    "chapters": null,
+    "search": null,
+    "audio": null,
+    "images": null,
+    "quiz": null
+   },
+   "next": "Ask the platform for its rights holder, lesson authors, API terms and written permission for each use.",
+   "state": "pending"
+  },
+  {
+   "id": "islamhouse-lessons",
+   "area": "essentials",
+   "kind": "lesson",
+   "title": "Supplementary books, articles and recordings",
+   "author": null,
+   "translator": null,
+   "publisher": null,
+   "edition": null,
+   "provider": "IslamHouse",
+   "source": "https://islamhouse.com/en/services",
+   "languages": [],
+   "covers": null,
+   "evidence": [
+    {
+     "url": "https://islamhouse.com/en/services",
+     "date": "2026-12-18",
+     "finding": "No reuse terms were found."
+    }
+   ],
+   "permissions": {
+    "display": null,
+    "format": null,
+    "translate": null,
+    "offline": null,
+    "chapters": null,
+    "search": null,
+    "audio": null,
+    "images": null,
+    "quiz": null
+   },
+   "next": "Choose individual works, then record the author, translator, publisher and rights notice of each one.",
+   "state": "pending"
+  },
+  {
+   "id": "islamenc-kids-am",
+   "area": "essentials",
+   "kind": "lesson",
+   "title": "What Muslim Children Must Know",
+   "author": null,
+   "translator": null,
+   "publisher": "IslamHouse.com and IslamEnc.com, from the page footer",
+   "edition": null,
+   "provider": "IslamEnc",
+   "source": "https://kids.islamenc.com/am",
+   "languages": [
+    "am"
+   ],
+   "covers": "The Amharic home page was opened. Individual answers were not checked.",
+   "evidence": [
+    {
+     "url": "https://kids.islamenc.com/am",
+     "date": "2026-12-18",
+     "finding": "The Amharic edition opens. No reuse terms were found."
+    }
+   ],
+   "permissions": {
+    "display": null,
+    "format": null,
+    "translate": null,
+    "offline": null,
+    "chapters": null,
+    "search": null,
+    "audio": null,
+    "images": null,
+    "quiz": null
+   },
+   "next": "Check age suitability, attribution and reuse terms for the Amharic edition.",
+   "state": "pending"
+  },
+  {
+   "id": "islamcontent",
+   "area": "essentials",
+   "kind": "lesson",
+   "title": "Multilingual lessons and media",
+   "author": null,
+   "translator": null,
+   "publisher": null,
+   "edition": null,
+   "provider": "IslamContent",
+   "source": "https://islamcontent.com/en",
+   "languages": [],
+   "covers": null,
+   "evidence": [
+    {
+     "url": "https://islamcontent.com/en",
+     "date": "2026-12-18",
+     "finding": "Redirects to islamenc.com/en. That page was not checked."
+    }
+   ],
+   "permissions": {
+    "display": null,
+    "format": null,
+    "translate": null,
+    "offline": null,
+    "chapters": null,
+    "search": null,
+    "audio": null,
+    "images": null,
+    "quiz": null
+   },
+   "next": "Trace each item to its original publisher and skip copies already listed elsewhere.",
+   "state": "pending"
+  },
+  {
+   "id": "iiph-abu-bakr",
+   "area": "sahaba",
+   "kind": "detailed",
+   "title": "Abu Bakr as-Siddeeq: His Life and Times",
+   "author": "Ali Muhammad As-Sallabi",
+   "translator": "Nasiruddin al-Khattab",
+   "publisher": "International Islamic Publishing House",
+   "edition": "E-book, 2014, ISBN 978-603-501-245-4",
+   "provider": "International Islamic Publishing House",
+   "source": "https://iiph.com/product/abu-bakr-as-siddeeq-his-life-and-times-2/",
+   "languages": [
+    "en"
+   ],
+   "covers": null,
+   "evidence": [
+    {
+     "url": "https://iiph.com/rights-and-permissions/",
+     "date": "2026-12-18",
+     "finding": "Written permission is required to reproduce IIPH material. Translation, audio and digital rights are handled separately. A reply can take up to six weeks."
+    }
+   ],
+   "permissions": {
+    "display": null,
+    "format": null,
+    "translate": null,
+    "offline": null,
+    "chapters": null,
+    "search": null,
+    "audio": null,
+    "images": null,
+    "quiz": null
+   },
+   "next": "Request written permission for each use. Compare chronology, sources and coverage with the Darussalam edition.",
+   "state": "pending"
+  },
+  {
+   "id": "darussalam-abu-bakr",
+   "area": "sahaba",
+   "kind": "detailed",
+   "title": "Sayedina Abu Bakr Siddique",
+   "author": "Ali Muhammad As-Sallabi",
+   "translator": null,
+   "publisher": "Darussalam",
+   "edition": "2 volumes, 1,066 pages, UPC 9786003501342",
+   "provider": "Darussalam",
+   "source": "https://darussalam.com/sayedina-abu-bakr-siddique-r-2vol-set/",
+   "languages": [
+    "en"
+   ],
+   "covers": null,
+   "evidence": [
+    {
+     "url": "https://darussalam.com/sayedina-abu-bakr-siddique-r-2vol-set/",
+     "date": "2026-12-18",
+     "finding": "No translator or reuse terms were found on the product page."
+    }
+   ],
+   "permissions": {
+    "display": null,
+    "format": null,
+    "translate": null,
+    "offline": null,
+    "chapters": null,
+    "search": null,
+    "audio": null,
+    "images": null,
+    "quiz": null
+   },
+   "next": "Confirm the translator and rights, then check for duplicate material with the IIPH edition.",
+   "state": "pending"
+  },
+  {
+   "id": "islamhouse-abu-bakr",
+   "area": "sahaba",
+   "kind": "short",
+   "title": "Abu Bakr As-Siddiq",
+   "author": "Osama Emara",
+   "translator": "Manal Qutub, as listed in NEW_FEATURES.md",
+   "publisher": null,
+   "edition": "PDF, 580.5 KB, 2019-05-02",
+   "provider": "IslamHouse",
+   "source": "https://islamhouse.com/en/books/2773250",
+   "languages": [
+    "en"
+   ],
+   "covers": null,
+   "evidence": [
+    {
+     "url": "https://islamhouse.com/en/books/2773250",
+     "date": "2026-12-18",
+     "finding": "No license statement was found. A free download does not give permission to republish."
+    }
+   ],
+   "permissions": {
+    "display": null,
+    "format": null,
+    "translate": null,
+    "offline": null,
+    "chapters": null,
+    "search": null,
+    "audio": null,
+    "images": null,
+    "quiz": null
+   },
+   "next": "Ask for written permission. Review as the short account beside a detailed edition.",
+   "state": "pending"
+  },
+  {
+   "id": "darussalam-sahaba-1",
+   "area": "sahaba",
+   "kind": "stories",
+   "title": "Stories From the Lives of the Sahaba, volume 1",
+   "author": "Abdur Rahman Rafat Pasha",
+   "translator": null,
+   "publisher": "Choudhry Mohammad Ali Charitable Trust",
+   "edition": "152 pages. Out of stock when checked.",
+   "provider": "Darussalam catalog",
+   "source": "https://darussalam.com/stories-from-the-lives-of-the-sahaba-vol-1/",
+   "languages": [
+    "en"
+   ],
+   "covers": null,
+   "evidence": [
+    {
+     "url": "https://darussalam.com/stories-from-the-lives-of-the-sahaba-vol-1/",
+     "date": "2026-12-18",
+     "finding": "The listed publisher is not Darussalam. No translator or reuse terms were found."
+    }
+   ],
+   "permissions": {
+    "display": null,
+    "format": null,
+    "translate": null,
+    "offline": null,
+    "chapters": null,
+    "search": null,
+    "audio": null,
+    "images": null,
+    "quiz": null
+   },
+   "next": "Find the rights holder of this translation.",
+   "state": "pending"
+  },
+  {
+   "id": "darussalam-great-women",
+   "area": "sahaba",
+   "kind": "stories",
+   "title": "Great Women of Islam",
+   "author": "Mahmood Ahmad Ghadanfar",
+   "translator": null,
+   "publisher": null,
+   "edition": "272 pages, UPC 9789960897271",
+   "provider": "Darussalam catalog",
+   "source": "https://darussalam.com/great-women-of-islam-who-were-given-the-good-news-of-paradise/",
+   "languages": [
+    "en"
+   ],
+   "covers": null,
+   "evidence": [
+    {
+     "url": "https://darussalam.com/great-women-of-islam-who-were-given-the-good-news-of-paradise/",
+     "date": "2026-12-18",
+     "finding": "No translator or reuse terms were found on the product page."
+    }
+   ],
+   "permissions": {
+    "display": null,
+    "format": null,
+    "translate": null,
+    "offline": null,
+    "chapters": null,
+    "search": null,
+    "audio": null,
+    "images": null,
+    "quiz": null
+   },
+   "next": "Judge the depth of each chapter before choosing a format label.",
+   "state": "pending"
+  },
+  {
+   "id": "darussalam-ali",
+   "area": "sahaba",
+   "kind": "stories",
+   "title": "Golden Stories of Ali Bin Abi Talib",
+   "author": "Abdul Malik Mujahid",
+   "translator": null,
+   "publisher": null,
+   "edition": "386 pages, 2022, UPC 9786039177265",
+   "provider": "Darussalam catalog",
+   "source": "https://darussalam.com/golden-stories-of-Ali-bin-abi-Talib/",
+   "languages": [
+    "en"
+   ],
+   "covers": null,
+   "evidence": [
+    {
+     "url": "https://darussalam.com/golden-stories-of-Ali-bin-abi-Talib/",
+     "date": "2026-12-18",
+     "finding": "No reuse terms were found on the product page."
+    }
+   ],
+   "permissions": {
+    "display": null,
+    "format": null,
+    "translate": null,
+    "offline": null,
+    "chapters": null,
+    "search": null,
+    "audio": null,
+    "images": null,
+    "quiz": null
+   },
+   "next": "Request written permission and label it as selected stories.",
+   "state": "pending"
+  },
+  {
+   "id": "iiph-prophets",
+   "area": "prophets",
+   "kind": "detailed",
+   "title": "Stories of the Prophets",
+   "author": "Ibn Kathir",
+   "translator": "Husain Maqbool",
+   "publisher": "International Islamic Publishing House",
+   "edition": "Hardcover, 624 pages, ISBN 978-603-501-408-3, 2021. The page calls it both edition 3 and the revised second edition.",
+   "provider": "International Islamic Publishing House",
+   "source": "https://iiph.com/product/stories-of-the-prophets/",
+   "languages": [
+    "en"
+   ],
+   "covers": "Adam to Isa, according to the publisher. Chapters have not been matched to individual prophets.",
+   "evidence": [
+    {
+     "url": "https://iiph.com/rights-and-permissions/",
+     "date": "2026-12-18",
+     "finding": "Written permission is required to reproduce IIPH material."
+    }
+   ],
+   "permissions": {
+    "display": null,
+    "format": null,
+    "translate": null,
+    "offline": null,
+    "chapters": null,
+    "search": null,
+    "audio": null,
+    "images": null,
+    "quiz": null
+   },
+   "next": "Request written permission, settle the edition number, then map every chapter to a prophet.",
+   "state": "pending"
+  },
+  {
+   "id": "darussalam-prophets",
+   "area": "prophets",
+   "kind": "detailed",
+   "title": "Stories of the Prophets",
+   "author": "Ibn Kathir",
+   "translator": null,
+   "publisher": null,
+   "edition": "576 pages, 9789960892269",
+   "provider": "Darussalam",
+   "source": "https://darussalam.com/stories-of-the-prophets-darussalam/",
+   "languages": [
+    "en"
+   ],
+   "covers": "Chapters have not been matched to individual prophets.",
+   "evidence": [
+    {
+     "url": "https://darussalam.com/stories-of-the-prophets-darussalam/",
+     "date": "2026-12-18",
+     "finding": "No translator or reuse terms were found on the product page."
+    }
+   ],
+   "permissions": {
+    "display": null,
+    "format": null,
+    "translate": null,
+    "offline": null,
+    "chapters": null,
+    "search": null,
+    "audio": null,
+    "images": null,
+    "quiz": null
+   },
+   "next": "Compare with the IIPH edition and keep the two separate.",
+   "state": "pending"
+  },
+  {
+   "id": "darussalam-sealed-nectar",
+   "area": "seerah",
+   "kind": "detailed",
+   "title": "The Sealed Nectar",
+   "author": "Safiur Rahman Al-Mubarakpuri",
+   "translator": null,
+   "publisher": null,
+   "edition": "Medium size, 588 pages, UPC 9782987468387",
+   "provider": "Darussalam",
+   "source": "https://darussalam.com/sealed-nectar-ar-raheequl-makhtum/",
+   "languages": [
+    "en"
+   ],
+   "covers": null,
+   "evidence": [
+    {
+     "url": "https://darussalam.com/sealed-nectar-ar-raheequl-makhtum/",
+     "date": "2026-12-18",
+     "finding": "No translator or reuse terms were found on the product page."
+    }
+   ],
+   "permissions": {
+    "display": null,
+    "format": null,
+    "translate": null,
+    "offline": null,
+    "chapters": null,
+    "search": null,
+    "audio": null,
+    "images": null,
+    "quiz": null
+   },
+   "next": "Confirm the exact edition and rights. Use one edition for both the Prophets and Seerah areas.",
+   "state": "pending"
+  },
+  {
+   "id": "darussalam-noble-life",
+   "area": "seerah",
+   "kind": "detailed",
+   "title": "The Noble Life of the Prophet",
+   "author": "Ali Muhammad As-Sallabi",
+   "translator": null,
+   "publisher": null,
+   "edition": "3 volumes, 2,024 pages, UPC 9789960967875",
+   "provider": "Darussalam",
+   "source": "https://darussalam.com/the-noble-life-of-the-prophet-3-vol-set/",
+   "languages": [
+    "en"
+   ],
+   "covers": null,
+   "evidence": [
+    {
+     "url": "https://darussalam.com/the-noble-life-of-the-prophet-3-vol-set/",
+     "date": "2026-12-18",
+     "finding": "No translator or reuse terms were found on the product page."
+    }
+   ],
+   "permissions": {
+    "display": null,
+    "format": null,
+    "translate": null,
+    "offline": null,
+    "chapters": null,
+    "search": null,
+    "audio": null,
+    "images": null,
+    "quiz": null
+   },
+   "next": "Request written permission for each volume and use.",
+   "state": "pending"
+  },
+  {
+   "id": "darussalam-biography",
+   "area": "seerah",
+   "kind": "detailed",
+   "title": "Biography of the Prophet",
+   "author": "Abdullah ibn Muhammad ibn Abdul-Wahhab",
+   "translator": "Sameh Strauch",
+   "publisher": null,
+   "edition": "2 volumes, 992 pages, ISBN 9789960980324 and 9789960980331",
+   "provider": "Darussalam Store",
+   "source": "https://darussalamstore.com/products/biography-of-the-prophet-2-volume-set-shaykh-abdullah",
+   "languages": [
+    "en"
+   ],
+   "covers": null,
+   "evidence": [
+    {
+     "url": "https://darussalamstore.com/",
+     "date": "2026-12-18",
+     "finding": "The store terms allow personal, non-commercial use only. Reproduction needs express written consent."
+    }
+   ],
+   "permissions": {
+    "display": null,
+    "format": null,
+    "translate": null,
+    "offline": null,
+    "chapters": null,
+    "search": null,
+    "audio": null,
+    "images": null,
+    "quiz": null
+   },
+   "next": "Request written consent from the rights holder.",
+   "state": "pending"
+  }
+ ],
+ "coverage": {
+  "aqeedah": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "islam": {
+   "en": [],
+   "am": [
+    "learning-islam-am/topic/13"
+   ],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "taharah": {
+   "en": [],
+   "am": [
+    "learning-islam-am/topic/1"
+   ],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "salah": {
+   "en": [],
+   "am": [
+    "learning-islam-am/topic/7"
+   ],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "fasting": {
+   "en": [],
+   "am": [
+    "learning-islam-am/topic/9"
+   ],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "zakat": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "hajj": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "situations": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "daily": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "halal": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "family": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "heart": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "calendar": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "hereafter": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "sources": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "q.rakah-count": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "q.missed-fajr": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "q.ate-fasting": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "q.joined-ruku": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "q.no-water": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "q.travel-fasting": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "q.wudu-doubt": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "q.repent": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "adam": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "idris": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "nuh": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "hud": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "salih": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "ibrahim": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "lut": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "ismail": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "ishaq": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "yaqub": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "yusuf": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "ayyub": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "shuayb": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "musa": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "harun": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "dhul-kifl": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "dawud": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "sulayman": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "ilyas": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "al-yasa": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "yunus": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "zakariya": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "yahya": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "isa": {
+   "en": [],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  },
+  "muhammad": {
+   "en": [
+    "darussalam-sealed-nectar",
+    "darussalam-noble-life",
+    "darussalam-biography"
+   ],
+   "am": [],
+   "ar": [],
+   "om": [],
+   "ti": [],
+   "so": []
+  }
+ },
+ "people": [
+  {
+   "id": "abu-bakr",
+   "candidates": [
+    "iiph-abu-bakr",
+    "darussalam-abu-bakr",
+    "islamhouse-abu-bakr"
+   ],
+   "state": "pending"
+  },
+  {
+   "id": "ali-ibn-abi-talib",
+   "candidates": [
+    "darussalam-ali"
+   ],
+   "state": "pending"
+  }
+ ],
+ "reviews": {},
+ "translations": {
+  "provider": "QuranEnc",
+  "list": "https://quranenc.com/api/v1/translations/list/?localization=en",
+  "terms": "https://quranenc.com/en/home/about",
+  "findings": [
+   "The terms allow downloading and republishing without changes, with credit to the publisher and QuranEnc.com, the version number, notice of notes to the source, updates to the latest version and no unsuitable advertising.",
+   "The terms do not mention offline storage inside an app or name a license. Ask the provider to confirm both in writing.",
+   "No Tigrinya edition is listed. Arabic is the original text and has no entry.",
+   "Three translations already offered by the app are missing from this list: english_qaribullah, french_hamidullah and somali_abdallah. This belongs to FIX-05."
+  ],
+  "candidates": [
+   {
+    "key": "amharic_sadiq",
+    "language": "am",
+    "title": "Amharic Translation - Muhammad Sadiq",
+    "version": "1.1.2",
+    "updated": "2025-06-25",
+    "source": "https://quranenc.com/en/browse/amharic_sadiq",
+    "offline": null,
+    "review": null,
+    "state": "pending"
+   },
+   {
+    "key": "amharic_zain",
+    "language": "am",
+    "title": "Amharic Translation - Africa Academy",
+    "version": "1.0.4",
+    "updated": "2026-11-28",
+    "source": "https://quranenc.com/en/browse/amharic_zain",
+    "offline": null,
+    "review": null,
+    "state": "pending"
+   },
+   {
+    "key": "oromo_rwwad",
+    "language": "om",
+    "title": "Oromo Translation - Rowwad Translation Center",
+    "version": "1.0.1",
+    "updated": "2026-11-19",
+    "source": "https://quranenc.com/en/browse/oromo_rwwad",
+    "offline": null,
+    "review": null,
+    "state": "pending"
+   },
+   {
+    "key": "oromo_ababor",
+    "language": "om",
+    "title": "Oromo Translation - Gali Ababor",
+    "version": "1.0.3",
+    "updated": "2025-07-13",
+    "source": "https://quranenc.com/en/browse/oromo_ababor",
+    "offline": null,
+    "review": null,
+    "state": "pending"
+   },
+   {
+    "key": "somali_yacob",
+    "language": "so",
+    "title": "Somali Translation - Abdullah Hasan Yaqoub",
+    "version": "1.0.27",
+    "updated": "2026-11-03",
+    "source": "https://quranenc.com/en/browse/somali_yacob",
+    "offline": null,
+    "review": null,
+    "state": "pending"
+   },
+   {
+    "key": "afar_hamza",
+    "language": "aa",
+    "title": "Afar Translation - Mahmoud Abdulqader Hamza",
+    "version": "1.0.2",
+    "updated": "2026-12-15",
+    "source": "https://quranenc.com/en/browse/afar_hamza",
+    "offline": null,
+    "review": null,
+    "state": "pending"
+   },
+   {
+    "key": "english_rwwad",
+    "language": "en",
+    "title": "English Translation - Rowwad Translation Center",
+    "version": "1.0.22",
+    "updated": "2026-12-09",
+    "source": "https://quranenc.com/en/browse/english_rwwad",
+    "offline": null,
+    "review": null,
+    "state": "pending"
+   },
+   {
+    "key": "english_saheeh",
+    "language": "en",
+    "title": "English Translation - Noor International Center",
+    "version": "1.1.2",
+    "updated": "2025-06-24",
+    "source": "https://quranenc.com/en/browse/english_saheeh",
+    "offline": null,
+    "review": null,
+    "state": "pending"
+   },
+   {
+    "key": "english_hilali_khan",
+    "language": "en",
+    "title": "English Translation - Hilali and Khan",
+    "version": "1.1.3",
+    "updated": "2026-11-04",
+    "source": "https://quranenc.com/en/browse/english_hilali_khan",
+    "offline": null,
+    "review": null,
+    "state": "pending"
+   },
+   {
+    "key": "swahili_rwwad",
+    "language": "sw",
+    "title": "Swahili Translation - Rowad Translation Center",
+    "version": "1.0.6",
+    "updated": "2026-12-09",
+    "source": "https://quranenc.com/en/browse/swahili_rwwad",
+    "offline": null,
+    "review": null,
+    "state": "pending"
+   },
+   {
+    "key": "swahili_barawani",
+    "language": "sw",
+    "title": "Swahili Translation - Ali Mohsin Al-Barwani",
+    "version": "1.0.1",
+    "updated": "2025-06-25",
+    "source": "https://quranenc.com/en/browse/swahili_barawani",
+    "offline": null,
+    "review": null,
+    "state": "pending"
+   },
+   {
+    "key": "hausa_gummi",
+    "language": "ha",
+    "title": "Hausa Translation - Abu Bakr Jumi",
+    "version": "1.2.3",
+    "updated": "2026-12-17",
+    "source": "https://quranenc.com/en/browse/hausa_gummi",
+    "offline": null,
+    "review": null,
+    "state": "pending"
+   },
+   {
+    "key": "french_rashid",
+    "language": "fr",
+    "title": "French Translation - Rachid Maach",
+    "version": "1.0.3",
+    "updated": "2026-06-21",
+    "source": "https://quranenc.com/en/browse/french_rashid",
+    "offline": null,
+    "review": null,
+    "state": "pending"
+   },
+   {
+    "key": "french_montada",
+    "language": "fr",
+    "title": "French translation - Noor International Center",
+    "version": "1.0.0",
+    "updated": "2025-06-24",
+    "source": "https://quranenc.com/en/browse/french_montada",
+    "offline": null,
+    "review": null,
+    "state": "pending"
+   },
+   {
+    "key": "turkish_rwwad",
+    "language": "tr",
+    "title": "Turkish Translation - Rowwad Translation Center",
+    "version": "1.0.4",
+    "updated": "2025-09-28",
+    "source": "https://quranenc.com/en/browse/turkish_rwwad",
+    "offline": null,
+    "review": null,
+    "state": "pending"
+   },
+   {
+    "key": "turkish_shaban",
+    "language": "tr",
+    "title": "Turkish Translation - Shaaban British",
+    "version": "1.1.0",
+    "updated": "2019-12-25",
+    "source": "https://quranenc.com/en/browse/turkish_shaban",
+    "offline": null,
+    "review": null,
+    "state": "pending"
+   },
+   {
+    "key": "turkish_shahin",
+    "language": "tr",
+    "title": "Turkish Translation - Dr. Ali Ozek and others",
+    "version": "1.0.1",
+    "updated": "2026-12-17",
+    "source": "https://quranenc.com/en/browse/turkish_shahin",
+    "offline": null,
+    "review": null,
+    "state": "pending"
+   },
+   {
+    "key": "urdu_junagarhi",
+    "language": "ur",
+    "title": "Urdu Translation - Muhammad Junagarhi",
+    "version": "1.1.3",
+    "updated": "2025-08-13",
+    "source": "https://quranenc.com/en/browse/urdu_junagarhi",
+    "offline": null,
+    "review": null,
+    "state": "pending"
+   },
+   {
+    "key": "indonesian_sabiq",
+    "language": "id",
+    "title": "Indonesian Translation - Sabiq Company",
+    "version": "1.1.3",
+    "updated": "2025-06-02",
+    "source": "https://quranenc.com/en/browse/indonesian_sabiq",
+    "offline": null,
+    "review": null,
+    "state": "pending"
+   },
+   {
+    "key": "indonesian_affairs",
+    "language": "id",
+    "title": "Indonesian Translation - Ministry of Religious Affairs",
+    "version": "1.0.1",
+    "updated": "2025-06-23",
+    "source": "https://quranenc.com/en/browse/indonesian_affairs",
+    "offline": null,
+    "review": null,
+    "state": "pending"
+   },
+   {
+    "key": "indonesian_complex",
+    "language": "id",
+    "title": "Indonesian Translation - The Complex",
+    "version": "1.0.1",
+    "updated": "2025-06-26",
+    "source": "https://quranenc.com/en/browse/indonesian_complex",
+    "offline": null,
+    "review": null,
+    "state": "pending"
+   }
+  ]
+ }
+}
